@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Number Card Planner: Apply, Pick Up, Renew or Extend | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Number Card planner: apply, pick up, renew or extend</h1>
+  <p class="lead">Choose your situation and enter the date. You see what this step is called, your window or deadline, what to do before you go, what to bring to the city office, and the warnings for your case. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your situation</h2>
+    <label class="f" for="sit">What do you need?</label>
+    <select id="sit">
+      <option value="new">I want my first My Number Card</option>
+      <option value="stay">My visa was extended (or I applied), and my card ends with my old period of stay</option>
+      <option value="renew">My card's validity date is coming (10-year or 5-year card)</option>
+      <option value="cert">Only the electronic certificate (5 years) is ending</option>
+      <option value="lost">I lost my card, or it was stolen</option>
+    </select>
+    <label class="f" for="st">Your residence status</label>
+    <select id="st">
+      <option value="mid">A status with a period of stay (work, student, spouse...)</option>
+      <option value="pr">Permanent resident / Highly Skilled Professional (ii) / special permanent resident</option>
+    </select>
+  </div>
+
+  <div class="card" id="dates">
+    <h2>2. The date</h2>
+    <div id="boxApp">
+      <label class="f" for="ap">Day you apply (or applied)</label>
+      <input type="date" id="ap">
+    </div>
+    <div id="boxExp">
+      <label class="f" for="exp"><span id="expT">Card valid until</span><span class="hint">The date printed (or written) on your My Number Card</span></label>
+      <input type="date" id="exp">
+    </div>
+    <div id="boxNew">
+      <label class="f" for="nc">Do you have the new residence card yet?</label>
+      <select id="nc">
+        <option value="yes">Yes, I have the new residence card</option>
+        <option value="no">No, my application is still pending</option>
+      </select>
+    </div>
+    <div id="boxLost">
+      <label class="f" for="where">Where did you lose it?</label>
+      <select id="where">
+        <option value="out">Outside (station, shop, street...)</option>
+        <option value="home">Probably at home</option>
+      </select>
+    </div>
+  </div>
+  <button id="make" type="button">Show my plan</button>
+  <p class="err" id="err" hidden>Please enter the date for your situation.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Your window or deadline</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>Before you go</h3>
+    <div id="before"></div>
+    <h3>At the city office</h3>
+    <div id="office"></div>
+    <h3>After</h3>
+    <div id="after"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on pages of the Digital Agency (validity and renewal of the card and the electronic certificate), the Immigration Services Agency, the Ministry of Internal Affairs and Communications (call centers), and city pages (Yokohama: pickup and PINs; Sendai, Funabashi and Edogawa: extending the card after a visa renewal), checked November 2026. Each city can differ in booking, hours and papers. The fee for a new card after loss or expiry is the city example (1,000 yen in total). This page does not decide your case. Confirm with your city office or the My Number call center in English (0120-0178-26).<br>
+  Last updated: November 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addM(d, k) { var t = new Date(d.getFullYear(), d.getMonth() + k, 1); var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(); return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last)); }
+  function addD(d, k) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + k); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  function show() {
+    var s = $("sit").value;
+    $("boxApp").hidden = s !== "new";
+    $("boxExp").hidden = !(s === "stay" || s === "renew" || s === "cert");
+    $("expT").textContent = s === "cert" ? "Electronic certificate valid until" : "Card valid until";
+    $("boxNew").hidden = s !== "stay";
+    $("boxLost").hidden = s !== "lost";
+  }
+  $("sit").addEventListener("change", show);
+
+  var ID = "ID: your residence card (with photo) counts as one photo ID. Without a photo ID, cities ask for 2 other papers (for example, a health insurance paper and an employee or student ID).";
+  var PIN = "Decide your PINs first: 4-digit number PINs (they can be the same) and one 6-16 character PIN mixing letters and numbers (signature certificate).";
+
+  function make() {
+    var s = $("sit").value, st = $("st").value;
+    var need = { "new": "ap", stay: "exp", renew: "exp", cert: "exp" }[s];
+    if (need && !$(need).value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["before","office","after"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [], route = "", byText = "";
+
+    if (s === "new") {
+      var A = parse($("ap").value), n1 = addM(A, 1), n2 = addD(addM(A, 1), 15);
+      route = "First application for the My Number Card (マイナンバーカード交付申請, kofu shinsei). You apply (smartphone, PC, photo booth or mail), the city sends a notice postcard, and you pick up the card in person. The first card is free.";
+      byText = "Notice postcard around " + fmt(n1) + " to " + fmt(n2) + " (about 1 to 1.5 months; it differs by city)";
+      put("before", "By " + fmt(A), "Get the application form with the QR code", "交付申請書 (kofu shinseisho). Lost it? Ask your city office for a new one.");
+      put("before", "By " + fmt(A), "Take a face photo", "Taken within 6 months. The Digital Agency recommends the smartphone route: fewer items, and the card is ready sooner.");
+      put("before", "Around " + fmt(n1), "Wait for the notice postcard (交付通知書)", "The city sends it to your registered address. Yokohama sends it as mail that is not forwarded.");
+      put("before", "", "Book the pickup if your city asks", "Many cities use web or phone booking.");
+      put("office", "", "Bring the notice postcard", "Fill in the reply part on the back if your city asks.");
+      put("office", "", "Bring your residence card", ID);
+      put("office", "", "Bring the old paper notice card if you have one", "通知カード (tsuchi kado). It is collected in exchange for the card.");
+      put("office", "", "Set your PINs at the counter", PIN);
+      put("after", "", "Note the certificate validity", "The card shows its own validity date. The certificate date is written on the card at the counter, or you can check it in Mynaportal.");
+      if (st === "mid") warn.push("- Your card will be valid only until the end of your period of stay. Each time your visa is extended, extend the card at the city office.");
+      else warn.push("- Your card will be valid until your 10th birthday after issue (5th if you are under 18). The electronic certificate: 5th birthday.");
+      warn.push("- Under 15? A parent or legal guardian comes with the child.");
+      warn.push("- Cards that are not picked up for a long time can be destroyed (Yokohama). Go when the postcard comes.");
+    } else if (s === "stay") {
+      var E = parse($("exp").value);
+      if ($("nc").value === "yes") {
+        route = "Extending the validity of your card (有効期間の変更・延長, yuko kikan no henko). The card does not change by itself when you get a new residence card.";
+        byText = "Before " + fmt(E) + " (the date on your card)";
+        put("before", "", "Wait a few days after you get the new residence card", "The city gets the new data from immigration a few days later (Funabashi). Sendai: not on the same day.");
+        put("office", "Before " + fmt(E), "Bring your My Number Card", "You need the 4-digit PIN. If you forgot it, it can be reset at the counter.");
+        put("office", "Before " + fmt(E), "Bring your new residence card", "The card with the new period of stay.");
+        put("office", "", "Update the electronic certificate at the same visit", "Funabashi: the certificate also needs updating when you extend the card.");
+        put("after", "", "Check the new date written on the card", "If the space on the card is full, you need a new card.");
+        warn.push("- If you miss " + fmt(E) + ", the card ends the next day. A new card costs money (Sendai, Funabashi: 1,000 yen) and takes about 1.5 months (Funabashi).");
+        warn.push("- The card can be extended only up to your 10th birthday after issue (5th if issued under 18).");
+      } else {
+        route = "Special 2-month extension of your card while your visa application is pending (特例延長, tokurei encho).";
+        byText = "Before " + fmt(E) + " (the date on your card)";
+        put("office", "Before " + fmt(E), "Bring your My Number Card", "With the 4-digit PIN.");
+        put("office", "Before " + fmt(E), "Bring proof that you applied", "Paper application: the residence card with the 'application in progress' stamp on the back. Online: the receipt email (shown or printed; Funabashi does not accept screenshots).");
+        put("after", "", "Go again after you get the new residence card", "The 2-month extension cannot be extended again. Then extend the card to the new period of stay.");
+        warn.push("- A receipt from an agent (gyoseishoshi) or from your company is not accepted as proof (Sendai, Funabashi).");
+        warn.push("- Immigration asks people to file a renewal from 3 months to 45 days before the period of stay ends.");
+        warn.push("- Banks may limit your account after your period of stay ends if you do not tell them about the new one.");
+      }
+    } else if (s === "renew") {
+      var R = parse($("exp").value), o = addM(R, -3);
+      route = "Renewal of the My Number Card (マイナンバーカードの更新). You apply for a new card, like the first time, then pick it up. Free.";
+      byText = "From " + fmt(o) + " to " + fmt(R);
+      put("before", "Around " + fmt(addM(R, -3)) + " to " + fmt(addM(R, -2)), "Look for the notice from J-LIS", "有効期限通知書 (yuko kigen tsuchisho). It comes about 2 to 3 months before the date, with a form.");
+      put("before", "From " + fmt(o), "Apply: smartphone, PC, photo booth or mail", "Photo taken within 6 months.");
+      put("before", "About 1 month later", "Wait for the notice postcard from the city", "Then book the pickup if your city asks.");
+      put("office", "", "Bring your current My Number Card", "Without it, Yokohama treats it as a reissue for loss, with a fee.");
+      put("office", "", "Bring the notice postcard and the items listed on it", ID);
+      put("office", "", "Set your PINs", PIN);
+      put("after", "", "Re-link services if needed", "Yokohama: some services may need to be linked again to the new card.");
+      if (st === "mid") warn.push("- If your card ends with your period of stay, this is not a renewal: extend it after your visa renewal (choose that situation above).");
+      warn.push("- An expired card cannot be used as ID. Yokohama accepts it as photo ID for the renewal pickup for 6 months after the date.");
+    } else if (s === "cert") {
+      var C = parse($("exp").value), co = addM(C, -3);
+      route = "Renewal of the electronic certificate (電子証明書の更新). Only in person at the city office, because the certificate needs a face-to-face ID check. Free.";
+      byText = "From " + fmt(co) + " to " + fmt(C);
+      put("office", "From " + fmt(co), "Bring your My Number Card", "Some cities use booking.");
+      put("office", "", "Know your PINs", "If you forgot them, ask the counter to reset them.");
+      put("after", "", "Smartphone certificate users: renew it in Mynaportal", "After the city renews the card certificate.");
+      warn.push("- With an expired certificate you cannot use online ID or file taxes online. As a health insurance card it still works for 3 months after the end of the month it expired (insurance data only).");
+      if (st === "mid") warn.push("- If your period of stay ends before this date, extend the card first (choose that situation above).");
+    } else if (s === "lost") {
+      route = "Lost card: stop it first, then apply for a new card (再交付, saikofu).";
+      byText = "Today: call to stop the card";
+      put("before", "Today", "Call to suspend the card", "0120-0178-27 (free). English, Chinese, Korean, Spanish, Portuguese: 24 hours. Thai, Nepali, Indonesian, Vietnamese, Tagalog: 9:00-18:00.");
+      if ($("where").value === "out") put("before", "Today", "Report it to the police", "At a police station or police box (koban). Keep the report number (受理番号, juri bango).");
+      else put("before", "", "Search at home first", "If it may have been lost outside, file a police report before you go to the city office.");
+      put("office", "", "Apply for a new card at the city office", "Bring your residence card and the police report number. Fee in city examples: 1,000 yen (card 800 + certificate 200).");
+      put("after", "About 1.5 months", "Pick up the new card", "With the notice postcard and your residence card.");
+    }
+    warn.push("- Booking, hours and papers differ by city. My Number call center in English: 0120-0178-26.");
+
+    $("route").textContent = route;
+    $("by").textContent = byText;
+    lines.unshift("Window / deadline: " + byText);
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My Number Card: my plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  show();
+  if (DEMO) { $("sit").value = "stay"; $("st").value = "mid"; $("exp").value = "2027-02-20"; $("nc").value = "yes"; show(); make(); }
+})();
+</script>
+</body>
+</html>
