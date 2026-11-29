@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Foreign Driver's License in Japan: Conversion Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  label.c:first-of-type { border-top: 0; }
+  label.c input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  label.c small { display: block; color: var(--sub); font-size: .82rem; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Foreign driver's license in Japan: conversion checker</h1>
+  <p class="lead">For foreign residents in Japan who drive with a license from another country and want a Japanese license (外国免許切替, <i>gaimen kirikae</i>). Enter where your license is from, when you got it, when you came to Japan and when it expires. You get the tests you will likely take, the dates to watch, the order of the steps and the papers. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your license</h2>
+    <label class="f" for="co">Where your license is from</label>
+    <select id="co">
+      <option value="tr">Switzerland, Germany, France, Belgium, Monaco or Taiwan</option>
+      <option value="ex">Another place on the 29 list (UK, Ireland, Italy, Spain, Netherlands, Sweden, Canada, Australia, New Zealand, South Korea...)</option>
+      <option value="usx">USA: Ohio, Oregon, Colorado, Virginia, Hawaii, Maryland or Washington</option>
+      <option value="usi">USA: Indiana</option>
+      <option value="us">USA: another state</option>
+      <option value="ot">Another country or region</option>
+    </select>
+    <span class="hint">The full 29 list is in the note and on your prefecture's police license page.</span>
+    <label class="f" for="got">Date you first got this license<span class="hint">The first issue date, not the last renewal</span></label>
+    <input type="date" id="got">
+    <label class="f" for="exp">Date your license expires</label>
+    <input type="date" id="exp">
+    <label class="f" for="land">Date you last entered Japan<span class="hint">If that trip abroad was shorter than 3 months, use the entry before it</span></label>
+    <input type="date" id="land">
+  </div>
+
+  <div class="card">
+    <h2>2. Your situation</h2>
+    <label class="c"><input type="checkbox" id="stay"><span>After getting the license, I stayed in that country for 3 months or more in total<small>Your passport or other papers must show it</small></span></label>
+    <label class="c"><input type="checkbox" id="reg"><span>I am registered as a resident in Japan<small>You have a residence card and a resident record (住民票) at your city office</small></span></label>
+    <label class="c"><input type="checkbox" id="stamp"><span>My passport has entry and exit stamps for that country<small>There are no stamps if you used automatic gates or moved inside the EU</small></span></label>
+    <label class="c"><input type="checkbox" id="idp"><span>I have an International Driving Permit in the Geneva 1949 format<small>Permits in other formats (for example, Vienna) cannot be used in Japan</small></span></label>
+  </div>
+  <button id="make" type="button">Check my case</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Dates to watch</h3>
+    <div id="dates"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>Papers to bring</h3>
+    <div id="papers"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the pages of the Tokyo Metropolitan Police Department and the Osaka Prefectural Police (rules in force from October 1, 2025), checked November 2026. Papers, booking and test days differ by prefecture. Not legal advice. Always confirm with the license center in your prefecture.<br>
+  Last updated: November 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function pd(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  function addM(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); if (r.getDate() !== d.getDate()) r = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return r; }
+  function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title);
+  }
+  function make(now) {
+    ["dates","steps","papers"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    var T = now || today();
+    var co = $("co").value, stay = $("stay").checked, reg = $("reg").checked, stamp = $("stamp").checked, idp = $("idp").checked;
+    var G = $("got").value ? pd($("got").value) : null, E = $("exp").value ? pd($("exp").value) : null, L = $("land").value ? pd($("land").value) : null;
+    var exempt = co === "tr" || co === "ex" || co === "usx";
+    var test = exempt ? "No knowledge test and no driving test." : (co === "usi" ? "Knowledge test only (no driving test)." : "Knowledge test and driving test.");
+    var vt, vs;
+    if (!reg) {
+      vt = "First, register as a resident.";
+      vs = "Since October 1, 2025, a foreign resident needs a copy of the resident record (住民票) with the residence details. Most people without a resident record (for example, short-term visitors) can no longer get a Japanese license. Diplomats and a few others use other papers.";
+    } else if (!stay) {
+      vt = "You probably cannot convert this license yet.";
+      vs = "You must have stayed in the country that issued the license for 3 months or more in total after getting it, and show it with your passport or other papers. Ask the license center what counts in your case.";
+    } else if (E && E <= T) {
+      vt = "Your license has expired.";
+      vs = "The conversion is for a valid foreign license. Ask the license center, or renew the license in the issuing country first.";
+    } else {
+      vt = "You can likely apply for the conversion. " + test;
+      vs = exempt ? "Your license is from a place on the list that skips both tests. You still need all the papers and the eye test." :
+        (co === "usi" ? "Indiana licenses skip only the driving test. The knowledge test since October 2025: 50 questions, 45 correct to pass." :
+        "Since October 2025 the knowledge test has 50 questions and you need 45 correct (90%). The driving test is stricter, with crosswalks and other new checks. Book early: the wait can be long.");
+    }
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.push(vt);
+
+    if (G) {
+      put("dates", fmt(G), "First issue date of your license", "The 3 months of stay in that country are counted after this day, using your passport and other papers.");
+      if (T < addM(G, 12)) warn.push("- Your license is less than 1 year old. Tokyo: if you count as a new driver (初心運転者), you must show the beginner mark (初心者マーク) for 1 year. Ask whether your history abroad counts.");
+      if (addM(G, 3) > T) warn.push("- Less than 3 months have passed since you got the license. You cannot convert it yet.");
+    }
+    if (L) {
+      var l1 = addD(addM(L, 12), -1);
+      if (co === "tr") put("dates", (T > l1 ? "Passed: " : "Up to about ") + fmt(l1), "Driving with your license + Japanese translation", "Switzerland, Germany, France, Belgium, Monaco and Taiwan: up to 1 year from the day you entered Japan, with an approved translation. After that, you need a Japanese license.");
+      else if (idp) put("dates", (T > l1 ? "Passed: " : "Up to about ") + fmt(l1), "Driving with the International Driving Permit", "Only within 1 year from the day you entered Japan AND within 1 year from the permit's issue date. A trip abroad of less than 3 months does not restart the year.");
+      else warn.push("- Without a Geneva-format International Driving Permit (or, for six places, a translation), you cannot drive in Japan on your foreign license.");
+      if (T > l1 && (co === "tr" || idp)) warn.push("- The 1-year period has passed. Do not drive until you have a Japanese license.");
+    }
+    if (E) {
+      put("dates", fmt(E), "Your foreign license expires", "Osaka: you must pass the driving test before this date.");
+      if (!exempt && co !== "usi" && E < addM(T, 6)) warn.push("- Your license expires within 6 months. Osaka warns that the driving test date can be far away. Start now.");
+    }
+    put("dates", "Issued after " + fmt(addM(T, -6)), "Resident record (住民票) copy", "Tokyo and Osaka: issued within 6 months before the day you apply. If you apply later, it must be newer.");
+
+    put("steps", "First", "Get the Japanese translation of your license", "Only from the embassy or consulate of the issuing country, JAF, or other bodies the police list (for example, ALADDIN; ZIPLUS for some places).");
+    put("steps", "Next", "Get the resident record (住民票) at your city office", "With nationality, residence status, period of stay, expiry date and residence card number. Osaka: without your My Number.");
+    put("steps", "Next", "Book the application", "Tokyo: web booking for people living in Tokyo. Osaka: phone booking on set days and hours, in Japanese only. Have all papers ready before you call.");
+    put("steps", "Center", "Document check and eye test", "Tokyo centers: Fuchu, Samezu (all countries), Koto (only the 29 list). Weekdays only.");
+    if (!exempt) put("steps", "Test", "Knowledge test", "50 questions, 45 to pass, no picture questions. Tokyo: 20 languages, afternoons. Osaka: you get the date after the document check.");
+    if (!exempt && co !== "usi") put("steps", "Test", "Driving test", "By booking, not on the same day. Practice first: crosswalks, railroad crossings and Japanese road rules are checked.");
+    put("steps", "Last", "Pay and get your Japanese license", "Tokyo, regular car: 2,500 yen to apply + 2,350 yen to issue. The new license is valid until 1 month after your third birthday.");
+
+    put("papers", "Bring", "Foreign driver's license (original)", "Plus a copy of both sides (Osaka). If the issue date is not on it, a driving record that shows it.");
+    put("papers", "Bring", "Japanese translation of the license", "From the embassy, JAF or another listed body.");
+    put("papers", "Bring", "Passport", stamp ? "Osaka: also a copy of every page that is not blank." : "Your passport alone may not show the 3 months. Bring other proof of your stay, such as an official entry and exit record.");
+    put("papers", "Bring", "Resident record (住民票) copy", "Original, issued within 6 months, with the residence details.");
+    put("papers", "Bring", "1 photo, 3 cm x 2.4 cm", "Taken within 6 months, no hat, facing front, plain background (Osaka).");
+    put("papers", "If you have them", "Old passports, old licenses, a Japanese license", "Osaka asks for these too.");
+
+    warn.push("- Bring originals. Tokyo does not accept copies in place of the required papers.");
+    warn.push("- Tokyo: people who do not speak Japanese may be asked to come with an interpreter.");
+    if (co === "us") warn.push("- Most US states are not on the exempt list. Only seven states skip both tests, and Indiana skips the driving test.");
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My license conversion plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("co").value = "ot"; $("got").value = "2019-06-15"; $("exp").value = "2027-03-10"; $("land").value = "2026-04-01";
+    $("stay").checked = true; $("reg").checked = true; $("stamp").checked = false; $("idp").checked = true;
+    make(new Date(2026, 10, 29));
+  }
+})();
+</script>
+</body>
+</html>
