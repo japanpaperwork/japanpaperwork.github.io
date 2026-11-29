@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bank Account Checker: What to Bring and When You Can Open One | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bank account checker: when you can open one and what to bring</h1>
+  <p class="lead">Answer a few questions about your stay. You see whether banks are likely to treat you as a resident yet, the dates that matter, what to bring to the counter, and what to do after the account is open. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your stay</h2>
+    <label class="f" for="st">Your residence status</label>
+    <select id="st">
+      <option value="work">Work status (engineer, skilled worker, SSW...)</option>
+      <option value="study">Student (留学)</option>
+      <option value="tit">Technical Intern Training (技能実習)</option>
+      <option value="fam">Spouse, dependent or other family status</option>
+      <option value="pr">Permanent resident / long-term resident</option>
+      <option value="short">Temporary visitor (短期滞在) / no residence card</option>
+    </select>
+    <label class="f" for="job">Do you work for an office in Japan?<span class="hint">A company, shop or branch in Japan that pays you</span></label>
+    <select id="job">
+      <option value="yes">Yes, I work for an office in Japan</option>
+      <option value="no">No (not yet, or I study / stay with family)</option>
+    </select>
+    <label class="f" for="ent">Day you entered Japan (this stay)</label>
+    <input type="date" id="ent">
+    <label class="f" for="exp">Period of stay ends<span class="hint">"Period of stay" date on the front of your residence card</span></label>
+    <input type="date" id="exp">
+    <label class="f" for="ap">Day you plan to go to the bank</label>
+    <input type="date" id="ap">
+  </div>
+
+  <div class="card">
+    <h2>2. What you have</h2>
+    <label class="f" for="addr">Is your address written on your residence card?<span class="hint">On the back, after you register at the city office</span></label>
+    <select id="addr">
+      <option value="yes">Yes</option>
+      <option value="no">No, not yet</option>
+    </select>
+    <label class="f" for="ph">Do you have a Japanese phone number?</label>
+    <select id="ph">
+      <option value="yes">Yes</option>
+      <option value="no">No, not yet</option>
+    </select>
+    <label class="f" for="bk">Which kind of bank?</label>
+    <select id="bk">
+      <option value="yu">Japan Post Bank (ゆうちょ銀行)</option>
+      <option value="other">Another bank, shinkin bank, etc.</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter the three dates.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>Before you go</h3>
+    <div id="before"></div>
+    <h3>Bring to the counter</h3>
+    <div id="office"></div>
+    <h3>After the account is open</h3>
+    <div id="after"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Financial Services Agency's guide "Living in Japan: How to Open a Bank Account and Send Money" (revised September 2024) and its leaflet with the National Police Agency and the Immigration Services Agency, the Japanese Bankers Association's flyer for foreign customers, the Ministry of Finance's rules on residents and non-residents under the Foreign Exchange Act, Japan Post Bank's page for foreign customers, and Edogawa City's page on banks, checked November 2026. Each bank sets its own papers and checks, and a bank can refuse to open an account. This page does not decide your case. Ask the bank before you go.<br>
+  Last updated: November 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addM(d, k) { var t = new Date(d.getFullYear(), d.getMonth() + k, 1); var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(); return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last)); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+
+  function make() {
+    if (!$("ent").value || !$("exp").value || !$("ap").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["before","office","after"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var st = $("st").value, job = $("job").value, bk = $("bk").value;
+    var E = parse($("ent").value), X = parse($("exp").value), A = parse($("ap").value);
+    var six = addM(E, 6), x3 = addM(X, -3);
+    var warn = [], route = "", by = [];
+    var resident = st === "pr" || job === "yes" || A >= six;
+
+    if (st === "short") {
+      route = "Without a residence card, an ordinary account is unlikely. Japan Post Bank says it does not open accounts for people whose period of stay at entry is 3 months or less and who have no residence card.";
+    } else if (resident) {
+      route = "Under the Foreign Exchange Act rules, a foreign national who works for an office in Japan, or who has been in Japan for 6 months or more, counts as a resident. On that point you should be able to ask for an ordinary account. Each bank still checks your papers and can refuse.";
+    } else {
+      route = "You do not work for an office in Japan and it has not been 6 months since you entered. Under the Foreign Exchange Act rules you may count as a non-resident, and some banks will not open an ordinary account until " + fmt(six) + ". Ask the bank how it treats your case.";
+      if (st === "fam") route += " If you live with a family member who is a resident (for example, works for an office in Japan) and they mainly pay your living costs, the same rules treat you like them. Tell the bank.";
+      if (bk === "yu") route += " Japan Post Bank's page for foreign customers does not mention a 6-month line; it checks your residence card and the 3-month line before the end of your period of stay.";
+    }
+    if (st !== "pr" && job !== "yes") by.push("6 months after entry: " + fmt(six));
+    if (st !== "short" && st !== "pr") by.push("Period of stay ends: " + fmt(X));
+    if (bk === "yu" && st !== "short" && st !== "pr") {
+      by.push("Japan Post Bank: apply before " + fmt(x3) + " (3 months before the end)");
+      if (A >= x3) warn.push("- Japan Post Bank does not open an account when your period of stay ends within 3 months of the application day. Renew your visa first, then apply with the new residence card.");
+    }
+
+    if ($("addr").value === "no") put("before", "First", "Register your address at the city office", "Moving-in notice (転入届, tennyu todoke). The address goes on the back of your residence card. Banks check name, address and date of birth on your ID.");
+    if ($("ph").value === "no") put("before", "", "Get a Japanese phone number if you can", "Edogawa City lists a phone number among the things banks need. Ask the bank what it accepts.");
+    put("before", "", "Check the bank's own list", "The FSA and the Japanese Bankers Association say the papers differ by bank. Look at the bank's page or ask at the counter.");
+    if (st === "study" || st === "tit") put("before", "", "Ask your school or company for a paper if you have no ID card", "Japan Post Bank has a form for school or company to fill in (在籍・在学証明書) when you have no student or employee ID.");
+    put("before", "", "Ask someone who speaks Japanese to come with you", "The FSA, the bankers' flyer and Japan Post Bank suggest it if you need help in Japanese.");
+
+    put("office", "", "Residence card", "Photo ID with your name, address and date of birth. The bank also checks your status and period of stay.");
+    put("office", "", "Passport", "Some banks ask to see it as well. Bring it.");
+    put("office", "", "Hanko (seal) or be ready to sign", "Many banks accept a signature instead. If you make a hanko, tell the shop it is for a bank.");
+    if (st === "study") put("office", "", "Student ID", "Japan Post Bank asks students for it. The bank may call your school.");
+    else if (st === "tit") put("office", "", "Employee ID", "Japan Post Bank asks technical intern trainees for it. The bank may call your company.");
+    else if (job === "yes") put("office", "", "Employee ID or a paper from your company", "The bankers' flyer asks for it, and the bank may call your workplace.");
+    put("office", "", "Your phone number and the purpose of the account", "Banks ask about your job and why you open the account (salary, bills...). Answer simply and honestly.");
+
+    put("after", "When it comes", "Passbook and cash card", "Japan Post Bank may mail the passbook to your home later instead of giving it on the day.");
+    if (st !== "pr") put("after", "By " + fmt(X), "Tell the bank about your visa renewal", "Do it by the end of your period of stay, also while your renewal is pending. If not, transactions may be limited from the next day (FSA, NPA and Immigration leaflet).");
+    put("after", "", "Tell the bank when your address changes", "Also when you quit your job or school, or lose your card (FSA).");
+    put("after", "Before you leave", "Close the account when you leave Japan", "The FSA, the bankers' association and Japan Post Bank all ask for this.");
+
+    warn.push("- Selling, giving or lending your account, passbook or cash card is a crime for both sides. The FSA warns that you may not be able to stay in or enter Japan after doing something illegal like this.");
+    warn.push("- A bank can refuse or take time to open the account. If one bank says no, ask what is missing, or try another bank.");
+    warn.push("- Papers and checks differ by bank. Confirm with the bank before you go.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.length ? by.join("\n") : "No date limit from your period of stay.";
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Bank account: my check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("st").value = "study"; $("job").value = "no"; $("ent").value = "2026-10-01"; $("exp").value = "2028-04-01"; $("ap").value = "2026-12-07"; $("addr").value = "yes"; $("ph").value = "yes"; $("bk").value = "yu"; make(); }
+})();
+</script>
+</body>
+</html>
