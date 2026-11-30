@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phone Contract Checker: ID Rules, the 8-Day Cancel and Leaving Japan | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Phone contract checker: the ID check, the 8-day cancel and leaving</h1>
+  <p class="lead">Answer a few questions about the phone line you want. You see how the ID check works for you, what to bring, the last day for the 8-day cancel, and what to do before you leave Japan. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The contract</h2>
+    <label class="f" for="how">How will you sign up?</label>
+    <select id="how">
+      <option value="store">At a shop (counter)</option>
+      <option value="online">Online (website or app)</option>
+    </select>
+    <label class="f" for="kind">What kind of line?</label>
+    <select id="kind">
+      <option value="voice">Phone number with calls (voice SIM)</option>
+      <option value="sms">Data SIM with SMS</option>
+      <option value="data">Data-only SIM, no SMS</option>
+    </select>
+    <label class="f" for="co">Which company?<span class="hint">The five companies named for the "confirmation measure"</span></label>
+    <select id="co">
+      <option value="big">docomo, au, SoftBank, Okinawa Cellular or UQ</option>
+      <option value="other">Another company (other brands, MVNOs...)</option>
+    </select>
+    <label class="f" for="cd">Day you plan to sign up</label>
+    <input type="date" id="cd">
+  </div>
+
+  <div class="card">
+    <h2>2. Your ID and your plans</h2>
+    <label class="f" for="id">Which ID do you have?</label>
+    <select id="id">
+      <option value="rc">Residence card (在留カード)</option>
+      <option value="mn">My Number Card (and residence card)</option>
+      <option value="pp">Passport only (short-term visitor)</option>
+    </select>
+    <label class="f" for="pin">Do you know the PIN for the card?<span class="hint">Some IC chip checks ask for it</span></label>
+    <select id="pin">
+      <option value="yes">Yes</option>
+      <option value="no">No / not sure</option>
+    </select>
+    <label class="f" for="lv">Day you leave Japan for good<span class="hint">Leave empty if you are not leaving</span></label>
+    <input type="date" id="lv">
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter the day you plan to sign up.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>Bring or have ready</h3>
+    <div id="office"></div>
+    <h3>The first 8 days</h3>
+    <div id="eight"></div>
+    <h3>Later, and before you leave</h3>
+    <div id="after"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Ministry of Internal Affairs and Communications' pages on the phone ID rules and their FAQ, the Mobile Phone Improper Use Prevention Act (e-Gov), and the consumer pages of Osaka Prefecture and Kitakyushu City on the 8-day cancel, checked November 2026. Each company sets its own papers, fees and steps. This page does not decide your case. Ask the phone company, or call the consumer hotline 188 (Japanese).<br>
+  Last updated: November 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addD(d, k) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + k); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  var ONLINE = new Date(2026, 3, 1), STORE = new Date(2027, 3, 1);
+
+  function make() {
+    if (!$("cd").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["office","eight","after"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var how = $("how").value, kind = $("kind").value, co = $("co").value, id = $("id").value, pin = $("pin").value;
+    var C = parse($("cd").value), L = $("lv").value ? parse($("lv").value) : null;
+    var warn = [], route = "", by = [];
+    var ic = how === "online" ? C >= ONLINE : C >= STORE;
+    var checked = kind !== "data" || C >= STORE;
+
+    if (!checked) {
+      route = "Data-only SIMs without SMS have not been covered by the ID check so far. The ministry says they will be covered from April 2027. The company may still ask for ID.";
+    } else if (id === "pp") {
+      route = "The ministry's FAQ says a visitor who signs a contract with a Japanese company for a SIM with calls or SMS needs an ID check, and can use a passport for it.";
+    } else if (ic) {
+      route = (how === "online" ? "Online contracts: since April 1, 2026, the company reads the IC chip of your ID card, in principle." : "Shop contracts: from April 1, 2027, the ID check reads the IC chip of your ID card, in principle.") + " The ministry's FAQ lists the residence card and the My Number Card among the IC chip cards you can use.";
+    } else {
+      route = "You sign up at a shop before April 1, 2027, when the IC chip check starts at shops. The shop checks your ID card. Bring your residence card.";
+    }
+    if (kind === "data" && C < STORE) by.push("Data-only SIMs come under the ID check: April 2027");
+    if (how === "store" && C < STORE) by.push("IC chip check at shops starts: " + fmt(STORE));
+    var D8 = addD(C, 7);
+    by.push("8-day cancel, to be safe act by: " + fmt(D8) + " (if you get the papers on " + M[C.getMonth()] + " " + C.getDate() + ")");
+    if (L) by.push("Cancel the line before: " + fmt(L));
+
+    if (id === "pp") put("office", "", "Passport", "The ministry's FAQ says visitors can use a passport for the ID check.");
+    else put("office", "", "Residence card", "The ministry's FAQ lists it among the IC chip cards. Check the address on the back is current.");
+    if (id === "mn") put("office", "", "My Number Card", "Also an IC chip card in the ministry's list.");
+    if (ic && id !== "pp") put("office", "", pin === "yes" ? "Your card's PIN" : "Find out your card's PIN first", "The ministry says a PIN may be needed when the IC chip is read.");
+    put("office", "", "A way to pay", "Ask the company which cards or bank accounts it accepts for monthly bills.");
+    if (id !== "pp") put("office", "", "No card with a chip?", "The ministry says another paper, such as a copy of your resident record (住民票), can be used. Then the company sends you registered mail. Be there to receive it.");
+
+    if (co === "big") {
+      put("eight", "Until " + fmt(D8), "Confirmation measure (確認措置)", "For these five companies, within 8 days of getting the contract papers you can cancel only if the signal is poor, or the explanation or papers were not good enough. Then the phone itself may be cancelled too. Follow the steps in your contract papers.");
+    } else {
+      put("eight", "Until " + fmt(D8), "Initial contract cancellation (初期契約解除)", "Within 8 days of getting the contract papers, you can cancel the line for any reason without a penalty. Send a written notice, such as a postcard. You still pay the use until then and fees such as the SIM fee and the admin fee. Buying the phone itself often cannot be cancelled.");
+    }
+    put("eight", "Day 1", "Keep the contract papers and write the date you got them", "The 8 days count from the day you receive the papers.");
+    put("eight", "First days", "Check the signal at home and at work", "Poor signal is one of the reasons named for the confirmation measure.");
+
+    put("after", "When you move", "Tell the phone company your new address", "Bills and registered mail go to the address on file.");
+    if (L) {
+      put("after", "Before " + fmt(L), "Cancel the line", "Bills keep coming while the line is open. Ask how to pay any phone installments left.");
+      put("after", "Before " + fmt(L), "Move logins off the phone number", "Bank, city office and other sites that send codes by SMS.");
+    } else {
+      put("after", "If you leave Japan", "Cancel the line before you go", "Bills keep coming while the line is open.");
+    }
+
+    warn.push("- Giving a phone or SIM from your contract to another person needs the company's consent first, except family or someone you live with (Mobile Phone Improper Use Prevention Act). Giving away a SIM from a contract not in your name can bring a fine of up to 500,000 yen.");
+    warn.push("- The ministry says a company may stop the service if the ID check is not completed.");
+    warn.push("- Papers, fees and steps differ by company. Confirm before you sign. Trouble? Consumer hotline 188 (Japanese).");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Phone contract: my check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("how").value = "online"; $("kind").value = "voice"; $("co").value = "other"; $("cd").value = "2026-12-05"; $("id").value = "rc"; $("pin").value = "no"; $("lv").value = ""; make(); }
+})();
+</script>
+</body>
+</html>
