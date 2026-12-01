@@ -146,12 +146,12 @@
     lines = [];
     var by = [], warn = [], route;
     // Normal period: from the day after leaving, 1 year (+30 / +60 days)
-    var normEnd = add(addM(L, 12), extra);
-    var maxEnd = addM(L, 48);           // 1 year + up to 3 years (330/360: 3 years minus 30/60 days)
+    var normEnd = add(add(addM(day1, 12), -1), extra);
+    var maxEnd = add(addM(day1, 48), -1);          // 1 year + up to 3 years (330/360: 3 years minus 30/60 days)
 
     if (why === "retire") {
-      var dl = addM(L, 2);
-      var retEnd = add(addM(L, 24), extra);
+      var dl = add(addM(day1, 2), -1);
+      var retEnd = add(add(addM(day1, 24), -1), extra);
       route = "Your reason is a rest after retiring at 60 or older (age limit). Apply within 2 months after leaving. The period can be extended by the rest you choose, up to 1 year. No benefit is paid during the rest.";
       by.push("Normal period ends: " + fmt(normEnd));
       by.push("Apply by: " + fmt(dl));
@@ -170,12 +170,11 @@
       if ($("rt").value) {
         var R = parse($("rt").value);
         var gone = diff(S, R);
-        if (gone > 0) {
+        if (gone >= 30) {
           var est = add(normEnd, gone);
           if (est > maxEnd) est = maxEnd;
           by.push("If you can work from " + fmt(R) + ": about " + fmt(est) + " (estimate)");
-          if (gone < 30) warn.push("- You expect to be able to work within 30 days. The extension needs 30 days in a row of being unable to work." + (proc === "yes" ? " After the procedure, 15 days or more of illness can mean the injury and sickness allowance (傷病手当) instead; ask Hello Work." : ""));
-        }
+        } else if (gone > 0) warn.push("- You expect to be able to work within 30 days. The extension needs 30 days in a row of being unable to work.");
       }
       if (S >= normEnd) warn.push("- The first day you could not work is after your normal period ends. The extension may not apply. Ask Hello Work.");
       put("todo", "From " + fmt(S), "Keep proof of why you cannot work", why === "sick" ? "A doctor's certificate (医師の証明書) that shows the illness, that you cannot work, and the doctor's name. Ask Hello Work for its form first." : "Proof such as a doctor's certificate or what Hello Work asks for. Ask them what they accept for your reason.");
