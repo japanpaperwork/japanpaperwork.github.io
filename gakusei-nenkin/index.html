@@ -196,7 +196,8 @@
     if (qt === "yes") put("ready", "", "Proof that you left your job", "Needed each year if you apply under the job-loss rule. Ask which paper is accepted.");
 
     fys.forEach(function (f) {
-      put("back", "School year " + f.fy, "No extra charge if paid back by Mar 31, " + (f.fy + 3), "From Apr " + (f.fy + 3) + ", an extra amount (加算額) is added. Months can be paid back for up to 10 years.");
+      if (A >= new Date(f.fy + 3, 3, 1)) put("back", "School year " + f.fy, "An extra amount (加算額) already applies", "It is added from Apr " + (f.fy + 3) + ". Months can be paid back for up to 10 years.");
+      else put("back", "School year " + f.fy, "No extra charge if paid back by Mar 31, " + (f.fy + 3), "From Apr " + (f.fy + 3) + ", an extra amount (加算額) is added. Months can be paid back for up to 10 years.");
     });
 
     warn.push("- Not applying = unpaid (未納). Unpaid months count neither toward the 10-year minimum nor toward your pension.");
