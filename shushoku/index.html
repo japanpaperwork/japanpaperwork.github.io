@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Found a Job While on Unemployment Benefit: Hello Work Planner (Japan) | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Found a job: telling Hello Work</h1>
+  <p class="lead">You are receiving the basic allowance (unemployment benefit) and you found a job or some part-time work. Enter your start date and a few answers. You see whether it counts as a job, the day to go to Hello Work for the last recognition, what to bring, and what happens to the payment. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The new job</h2>
+    <label class="f" for="sd">Start date in the contract (就職日)<span class="hint">The day the employment contract starts. It can differ from your first shift</span></label>
+    <input type="date" id="sd">
+    <label class="f" for="hrs">Hours in the contract<span class="hint">The weekly hours written in the contract, not the hours you expect to work</span></label>
+    <select id="hrs">
+      <option value="job">20 hours a week or more, expected to last 31 days or more</option>
+      <option value="short">20 hours or more, but shorter than 31 days</option>
+      <option value="part">Under 20 hours a week (part-time, side work)</option>
+      <option value="self">My own business, or a company officer (役員)</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Your benefit now</h2>
+    <label class="f" for="st">Where are you in the benefit?</label>
+    <select id="st">
+      <option value="pay">Benefit is being paid (after the waiting period)</option>
+      <option value="wait">Still in the waiting period or the restriction period (給付制限)</option>
+    </select>
+    <label class="f" for="nr">Next recognition day (認定日), if you know it<span class="hint">Printed on your benefit certificate (受給資格者証). Leave empty if not sure</span></label>
+    <input type="date" id="nr">
+    <label class="f" for="cert">Has the employer filled in the hiring certificate (採用証明書)?</label>
+    <select id="cert">
+      <option value="no">Not yet</option>
+      <option value="yes">Yes, or I have a contract that shows the start date</option>
+    </select>
+  </div>
+  <button id="make" type="button">Plan</button>
+  <p class="err" id="err" hidden>Please enter the start date.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Have ready</h3>
+    <div id="ready"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Ministry of Health, Labour and Welfare's Q&amp;A for workers on the basic allowance (Q24, Q31, Q35 to Q37, Q39), Hello Work's leaflet on the re-employment allowance, and the pages of Hello Work offices in Sapporo, Ikebukuro, Sumida, Higashi-Osaka and Hirakata, checked December 2026. Open days skip weekends, national holidays to 2028 and Dec 29 to Jan 3. Local offices can differ. Follow what your Hello Work tells you.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var HOL = ["2026-01-01","2026-01-12","2026-02-11","2026-02-23","2026-03-20","2026-04-29","2026-05-03","2026-05-04","2026-05-05","2026-05-06","2026-07-20","2026-08-11","2026-09-21","2026-09-22","2026-09-23","2026-10-12","2026-11-03","2026-11-23",
+    "2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05","2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23",
+    "2028-01-01","2028-01-10","2028-02-11","2028-02-23","2028-03-20","2028-04-29","2028-05-03","2028-05-04","2028-05-05","2028-07-17","2028-08-11","2028-09-18","2028-09-22","2028-10-09","2028-11-03","2028-11-23"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function key(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function closed(d) {
+    var m = d.getMonth(), dd = d.getDate();
+    return d.getDay() === 0 || d.getDay() === 6 || HOL.indexOf(key(d)) >= 0 || (m === 11 && dd >= 29) || (m === 0 && dd <= 3);
+  }
+  function openBefore(d) { var x = add(d, -1); while (closed(x)) x = add(x, -1); return x; }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+
+  function make() {
+    if (!$("sd").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    var S = parse($("sd").value), hrs = $("hrs").value, st = $("st").value, cert = $("cert").value;
+    var R = $("nr").value ? parse($("nr").value) : null;
+    ["todo","ready"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var by = [], warn = [], route;
+    var V = openBefore(S);
+    var gap = closed(S);
+
+    if (hrs === "part") {
+      route = "Under 20 hours a week is not a job (就職) for the benefit. If you keep looking for work, the benefit can continue. But you must write every day you worked on the unemployment recognition form (失業認定申告書), paid or not, even helping out or volunteering.";
+      if (R) by.push("Next recognition day: " + fmt(R) + " (report the work on that day)");
+      else by.push("Report at your next recognition day");
+      by.push("Work starts: " + fmt(S));
+      put("todo", "Every day you work", "Note the date, the hours and the pay", "You will copy this onto the form.");
+      put("todo", R ? fmt(R) : "Next recognition day", "Write the work on the unemployment recognition form (失業認定申告書)", "Days from the last recognition day to the day before this one. Write it whether you were paid or not.");
+      put("todo", "Later", "Report the pay when you receive it", "Hello Work explains how to write income on the form.");
+      put("ready", "", "Unemployment recognition form (失業認定申告書)", "");
+      put("ready", "", "Benefit certificate (受給資格者証)", "");
+      put("ready", "", "Your notes: dates, hours and pay", "");
+      warn.push("- Local Hello Work pages say: a day of 4 hours or more of work is not paid (the day is carried over, not lost). Under 4 hours, the day can be reduced or not paid, depending on the pay.");
+      warn.push("- If the hours in your contract change to 20 or more a week, it becomes a job. Tell Hello Work before the new contract starts.");
+      warn.push("- Not reporting work and receiving the benefit is fraud (不正受給). The Ministry's Q&A says payment stops and you can be ordered to pay up to 3 times the amount.");
+    } else if (hrs === "self") {
+      route = "Your own business or a company officer post is handled differently from an employee job. Local Hello Work pages say to contact Hello Work before you start. Do it before your start date.";
+      by.push("Start: " + fmt(S));
+      by.push("Contact Hello Work by: " + fmt(V) + " (the open day before)");
+      put("todo", "Before " + fmt(S), "Call or visit the Hello Work for your address", "Tell them the start date and what you will do. Ask what to bring and when to come.");
+      put("todo", "On the day they say", "Bring the papers they ask for", "");
+      put("ready", "", "Benefit certificate (受給資格者証)", "");
+      put("ready", "", "Unemployment recognition form (失業認定申告書)", "");
+      put("ready", "", "Papers about the business or the post", "Ask Hello Work which ones.");
+      warn.push("- Starting a business can also affect the benefit period (a separate exception). Ask Hello Work about it at the same time.");
+      warn.push("- Not reporting work and receiving the benefit is fraud (不正受給).");
+    } else {
+      route = hrs === "job"
+        ? "20 hours a week or more with 31 days or more expected counts as a job (就職), even if it is part-time, a trial period or a dispatch job. Go to Hello Work before your start date for the last recognition: the benefit is paid up to the day before the start, within your days left."
+        : "Under 31 days: the Ministry's Q&A says a contract of 7 days or more with 20 hours and 4 days or more a week is treated as a job while it lasts. Check with Hello Work before the start date, and go on the day below to be safe.";
+      var both = R && R < V;
+      if (both) by.push("Recognition day (go as usual): " + fmt(R));
+      by.push("Go to Hello Work: " + fmt(V));
+      by.push("Start date: " + fmt(S));
+      if (R && R >= S) by.push("Your next recognition day (" + fmt(R) + ") is on or after the start date. Go on " + fmt(V) + " instead.");
+      if (both) put("todo", fmt(R), "Go to your recognition day as usual and say you found a job", "Tell them the start date. Ask them to confirm the day to come for the last recognition.");
+      put("todo", fmt(V), "Go to Hello Work for the last recognition", "The open day just before your start date. Hand in the recognition form for the days up to the day before the start.");
+      put("todo", "At that visit", "Ask for the re-employment allowance papers (再就職手当)", "If you may qualify, Hello Work gives you the application form. Hello Work's leaflet says to apply within 1 month from the day after the start date (by post is possible).");
+      put("todo", "A few business days later", "The last payment arrives", "Up to the day before the start, within your days left. Local pages say it is paid after Hello Work confirms the start date.");
+      if (cert === "no") put("todo", "As soon as you have it", "Send the hiring certificate (採用証明書)", "Local pages say you can mail it later. Payment waits until the start date is confirmed.");
+      put("todo", "On your first day", "Give your employment insurance card (雇用保険被保険者証) to the new employer", "A Sapporo Hello Work page lists this.");
+      put("ready", "", "Benefit certificate (受給資格者証)", "");
+      put("ready", "", "Unemployment recognition form (失業認定申告書)", "Write the job and the start date.");
+      put("ready", "", "Hiring certificate (採用証明書)", "The form is at the back of the benefit guide (受給資格者のしおり). Some offices accept a contract or a working-conditions notice (労働条件通知書) that shows the start date, the hours and employment insurance.");
+      if (st === "wait") warn.push("- You are in the waiting or restriction period. The Ministry's Q&A says the 'day before the start' rule does not apply then. Still go before the start date and ask Hello Work.");
+      if (gap) warn.push("- Your start date is a weekend or holiday. If your first shift is later, the days between the start date and the first shift are not recognized (a Sapporo Hello Work example).");
+      warn.push("- Could not go before the start? Local pages say: go after you start, by the day before the recognition day that comes after the next one. Going late can reduce the days paid.");
+      warn.push("- You cannot move a recognition day earlier, except for procedures such as a new job (Ikebukuro Hello Work).");
+      warn.push("- Not reporting the job and receiving the benefit is fraud (不正受給). Payment stops and you can be ordered to pay up to 3 times the amount.");
+    }
+    warn.push("- Your visa is a separate question. A new job can mean a notice to immigration.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Found a job: my Hello Work plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("sd").value = "2027-05-06"; $("hrs").value = "job"; $("st").value = "pay"; $("nr").value = "2027-04-22"; $("cert").value = "no"; make(); }
+})();
+</script>
+</body>
+</html>
