@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paying Back National Pension in Japan (Tsuino): Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=month], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #sum { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Paying back National Pension: your plan</h1>
+  <p class="lead">You had months of National Pension exempted, deferred or covered by the student exception. Now you want to pay them back (追納, tsuino). Enter when you will apply, the type of approval and the months. You see which months you can still pay back, the oldest month and when it falls out of the 10-year window, the monthly amounts in the official table, the dates before an extra amount is added, what to do and what to bring. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. When</h2>
+    <label class="f" for="ad">Date you will hand in the form<span class="hint">Today, or the day you plan to send it to the pension office</span></label>
+    <input type="date" id="ad">
+  </div>
+
+  <div class="card">
+    <h2>2. Your approved months</h2>
+    <label class="f" for="tp">Type of approval<span class="hint">See the approval notice you received by post</span></label>
+    <select id="tp">
+      <option value="stu">Student exception (学生納付特例)</option>
+      <option value="def">Deferral (納付猶予)</option>
+      <option value="full">Full exemption (全額免除)</option>
+      <option value="q3">3/4 exemption (4分の3免除)</option>
+      <option value="half">Half exemption (半額免除)</option>
+      <option value="q1">1/4 exemption (4分の1免除)</option>
+    </select>
+    <label class="f" for="fm">First approved month</label>
+    <input type="month" id="fm">
+    <label class="f" for="lm">Last approved month</label>
+    <input type="month" id="lm">
+    <label class="f" for="pr" id="prl">For a partial exemption: did you pay the remaining part in those months?</label>
+    <select id="pr">
+      <option value="yes">Yes</option>
+      <option value="no">No / not sure</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. About you</h2>
+    <label class="f" for="ob">Can you already receive the old-age basic pension (老齢基礎年金)?</label>
+    <select id="ob">
+      <option value="no">No</option>
+      <option value="yes">Yes</option>
+    </select>
+  </div>
+  <button id="make" type="button">Plan</button>
+  <p class="err" id="err" hidden>Please enter the date and both months.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>Months you can pay back, by fiscal year (oldest first)</h3>
+    <div id="years"></div>
+    <div class="ng" id="sum" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Have ready</h3>
+    <div id="ready"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Japan Pension Service page on paying back premiums (国民年金保険料の追納制度, updated April 2026, including its table of amounts when paying back in fiscal 2026), the page on the premium for fiscal 2026, and the English page on exemptions, checked December 2026. A fiscal year here is April to the next March. The 10-year window is counted back from the month your application is approved; this page uses the month you hand in the form, so the real window can end a little earlier. Amounts are the monthly figures in the official table and are shown only when you pay within fiscal 2026 (April 2026 to March 2027). The pension office sends the payment slip with the exact amount. Follow what the pension office tells you.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +(p[2] || 1)); }
+  function idx(y, m) { return y * 12 + m; }
+  function fromIdx(i) { return { y: Math.floor(i / 12), m: i % 12 }; }
+  function ymI(i) { var a = fromIdx(i); return M[a.m] + " " + a.y; }
+  function yen(n) { return n.toLocaleString("en-US") + " yen"; }
+  function fyOf(i) { var a = fromIdx(i); return a.m >= 3 ? a.y : a.y - 1; }
+  // Japan Pension Service table: monthly amount when paying back during fiscal 2026 (Apr 2026 - Mar 2027)
+  // columns: full/deferral/student, 3/4, half, 1/4
+  var T = {
+    2016: [16850, 12630, 8420, 4210], 2017: [17070, 12800, 8530, 4260], 2018: [16900, 12670, 8450, 4220],
+    2019: [16950, 12720, 8470, 4240], 2020: [17070, 12800, 8530, 4260], 2021: [17110, 12830, 8550, 4270],
+    2022: [16990, 12740, 8490, 4250], 2023: [16770, 12580, 8380, 4190], 2024: [16980, 12730, 8490, 4240],
+    2025: [17510, 13130, 8750, 4380],
+    2026: [17920, 13440, 8960, 4480]   // fiscal 2026 premium 17,920 yen; exempted part = premium minus the remaining part on the English page
+  };
+  var COL = { stu: 0, def: 0, full: 0, q3: 1, half: 2, q1: 3 };
+  var NAME = { stu: "student exception", def: "deferral", full: "full exemption", q3: "3/4 exemption", half: "half exemption", q1: "1/4 exemption" };
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : "") + (sub && box === "years" ? " - " + sub : ""));
+  }
+  function partial() { var t = $("tp").value; return t === "q3" || t === "half" || t === "q1"; }
+  function togglePr() { var p = partial(); $("pr").hidden = !p; $("prl").hidden = !p; }
+  $("tp").addEventListener("change", togglePr);
+
+  function make() {
+    if (!$("ad").value || !$("fm").value || !$("lm").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    var A = parse($("ad").value), tp = $("tp").value, ob = $("ob").value, pr = $("pr").value;
+    var F = parse($("fm").value), L = parse($("lm").value);
+    var fi = idx(F.getFullYear(), F.getMonth()), li = idx(L.getFullYear(), L.getMonth());
+    if (fi > li) { var x = fi; fi = li; li = x; }
+    ["years","todo","ready"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var by = [], warn = [], route, sumTxt = "";
+    var ai = idx(A.getFullYear(), A.getMonth());
+    var oldest = ai - 120;               // within 10 years before the approval month
+    var payFY = fyOf(ai);
+    var useT = payFY === 2026;
+    var lastOK = Math.min(li, ai);       // a month in the future cannot be paid back yet
+    var from = Math.max(fi, oldest);
+    var blocked = ob === "yes" || (partial() && pr === "no");
+
+    if (ob === "yes") {
+      route = "The Japan Pension Service page says people who can receive the old-age basic pension cannot pay back (追納). Ask the pension office about your case before doing anything else.";
+    } else if (partial() && pr === "no") {
+      route = "For a partial exemption, the page says you cannot pay back months where the remaining part was not paid. Those months count as unpaid. Check at the pension office which months had the remaining part paid; only those can be paid back.";
+    } else if (from > lastOK) {
+      route = "None of the months you entered is inside the 10-year window (or they are still in the future). Months older than 10 years cannot be paid back any more. Check the months on your approval notice.";
+    } else {
+      route = "Months approved under the " + NAME[tp] + " can be paid back (追納) within 10 years. Hand in the application form (追納申込書) to a pension office (年金事務所), in person or by post. The office then sends payment slips. Pay the oldest months first.";
+    }
+
+    by.push("You hand in the form: " + ymI(ai) + " (fiscal year " + payFY + ")");
+    by.push("10-year window reaches back to: " + ymI(oldest));
+    if (fi < oldest) by.push("Your months before " + ymI(oldest) + " can no longer be paid back");
+    if (!blocked && from <= lastOK) by.push("Your oldest month that can still be paid: " + ymI(from) + " (falls out after about " + ymI(from + 120) + ")");
+
+    var total = 0, cnt = 0, missing = false;
+    if (!blocked && from <= lastOK) {
+      for (var fy = fyOf(from); fy <= fyOf(lastOK); fy++) {
+        var s = Math.max(idx(fy, 3), from), e = Math.min(idx(fy + 1, 2), lastOK);
+        if (s > e) continue;
+        var n = e - s + 1, row = T[fy], amt = useT && row ? row[COL[tp]] : 0;
+        var extra = ai >= idx(fy + 3, 3);
+        var sub = n + " month" + (n > 1 ? "s" : "") + ". ";
+        if (amt) { sub += yen(amt) + " a month in the fiscal 2026 table = " + yen(amt * n) + ". "; total += amt * n; cnt += n; }
+        else { sub += "Amount: shown on the payment slip from the pension office. "; missing = true; }
+        sub += extra ? "An extra amount (加算額) is already included for this year (added from Apr " + (fy + 3) + ")." : "No extra amount if paid by Mar 31, " + (fy + 3) + ".";
+        put("years", "Fiscal year " + fy + " (Apr " + fy + " to Mar " + (fy + 1) + ")", ymI(s) + " to " + ymI(e), sub);
+      }
+      if (cnt) sumTxt = "All months above: " + yen(total) + " for " + cnt + " month" + (cnt > 1 ? "s" : "") + " (paying within fiscal 2026, from the official table)" + (missing ? ", plus the months without a figure" : "") + ".\nYou do not have to pay everything at once. The page says to pay from the oldest months.";
+      else sumTxt = "Amounts: the table on this page is for paying within fiscal 2026 (Apr 2026 to Mar 2027). For other years, the payment slip from the pension office shows the amount.";
+      if ((tp === "stu" || tp === "def") && cnt >= 12) sumTxt += "\nThe page says paying back 1 year of student exception or deferral months raises the yearly old-age pension by about 20,000 yen.";
+      if (tp === "full" && cnt >= 12) sumTxt += "\nThe page says paying back 1 year of fully exempted months raises the yearly old-age pension by about 10,000 yen.";
+    }
+
+    put("todo", "Before you go", "Find your approval notices", "They show the type (exemption, deferral, student) and the months. If you lost them, ask the pension office which months were approved.");
+    put("todo", ymI(ai), "Hand in the application form (国民年金保険料 追納申込書)", "To a pension office (年金事務所), at the window or by post. The page says 街角の年金相談センター (pension consultation centers in town) cannot do this. On ねんきんネット you can fill in the form and print it, but it is not an e-application: you still send the printed form.");
+    put("todo", "After that", "Wait for the payment slips (納付書)", "Japan Pension Service sends them. Pay at a bank, post office, convenience store, Pay-easy or a smartphone app. Not by account transfer (口座振替), credit card, or the no-slip payment on ねんきんネット.");
+    put("todo", "Each payment", "Pay the oldest months first", "If you have both exemption months and student or deferral months, the page says to ask the pension office about the order.");
+    put("todo", "Tax time", "Keep the deduction certificate", "Paid-back premiums can be deducted as social insurance (社会保険料控除). The page links to the deduction certificate for National Pension premiums.");
+
+    put("ready", "", "The application form (追納申込書)", "From the Japan Pension Service forms page, or made on ねんきんネット and printed.");
+    put("ready", "", "My Number Card", "At the window: show the card. Without it: a paper with your number (notice card with your current address, or a resident record showing the number) plus ID such as your residence card (在留カード) or passport.");
+    put("ready", "", "By post: copies instead", "Copies of both sides of the My Number Card, or copies of the papers above.");
+
+    warn.push("- Do not wait until the last month. The page says a form sent just before the limit may not be processed in time.");
+    warn.push("- The 10-year window counts from the month the application is approved, not the month you send it.");
+    warn.push("- Extra amount (加算額): added when you pay from the 3rd fiscal year after the approved year. The fiscal 2026 table has no extra amount for fiscal 2024 and 2025 months.");
+    warn.push("- Student exception and deferral months count toward the 10-year minimum even if not paid back, but they are not in the pension amount unless paid back.");
+    if (partial()) warn.push("- Partial exemption: only months where you paid the remaining part can be paid back.");
+    warn.push("- Leaving Japan later? Ask the pension office how paid-back months are treated for the lump-sum withdrawal. This page does not cover it.");
+    if (lastOK < li) warn.push("- Months after " + ymI(ai) + " are not counted here.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    $("sum").textContent = sumTxt; $("sum").hidden = !sumTxt;
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    if (sumTxt) lines.push(sumTxt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Paying back National Pension: my plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  togglePr();
+  if (DEMO) { $("ad").value = "2026-12-10"; $("tp").value = "stu"; $("fm").value = "2017-04"; $("lm").value = "2021-03"; $("ob").value = "no"; togglePr(); make(); }
+  else { var t = new Date(); $("ad").value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+})();
+</script>
+</body>
+</html>
