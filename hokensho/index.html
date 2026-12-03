@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Health Insurance Card in Japan: What to Show Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=month], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; } .row > div { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #ready { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Health insurance card: what to show</h1>
+  <p class="lead">Japan stopped using the old paper health insurance card (健康保険証). Now you show a My Number Card registered for health insurance (マイナ保険証), or a paper "certificate of eligibility" (資格確認書). Answer a few questions. You see what to show at a hospital or pharmacy, what paper you should have received, the dates that matter, and what to do. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your My Number Card</h2>
+    <label class="f" for="mc">Do you have a My Number Card?</label>
+    <select id="mc">
+      <option value="have">Yes, I have it</option>
+      <option value="none">No, I never got one</option>
+      <option value="lost">Lost, or being renewed or reissued</option>
+    </select>
+    <label class="f" for="rg">Is it registered for health insurance?<span class="hint">In マイナポータル: 健康保険証の利用登録. Many people did it at a hospital card reader or a Seven Bank ATM</span></label>
+    <select id="rg">
+      <option value="yes">Yes, registered</option>
+      <option value="no">No, not registered</option>
+      <option value="cancel">I applied to cancel it</option>
+      <option value="unsure">Not sure</option>
+    </select>
+    <label class="f" for="ce">Electronic certificate expiry date (optional)<span class="hint">電子証明書の有効期限: printed in the box on the card or on the note given with it. Not the card's own date</span></label>
+    <input type="date" id="ce">
+  </div>
+
+  <div class="card">
+    <h2>2. Your situation</h2>
+    <label class="f" for="td">Today, or the day you will see a doctor</label>
+    <input type="date" id="td">
+    <label class="f" for="ch">Did your health insurance change recently?<span class="hint">New job, quit and joined National Health Insurance, joined a family member's insurance</span></label>
+    <select id="ch">
+      <option value="no">No</option>
+      <option value="yes">Yes, in the last 2 months</option>
+    </select>
+    <label class="f" for="cd">If you applied to cancel: the date you applied (optional)</label>
+    <input type="date" id="cd">
+    <label class="f" for="op">Do you still have an old paper health insurance card?</label>
+    <select id="op">
+      <option value="no">No</option>
+      <option value="yes">Yes</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter today's date.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>What to show at the counter</h3>
+    <div id="ready"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Ministry of Health, Labour and Welfare pages on the マイナ保険証 (latest notice October 2026), on the certificate of eligibility (資格確認書について), on how eligibility is checked (資格確認方法について), and the Ministry's notice on cancelling the registration (October 2024), checked December 2026. Each insurer decides the form of its certificate and its validity (up to 5 years). Follow what your insurer, hospital or city office tells you.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addM(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); if (r.getDate() !== d.getDate()) r = new Date(r.getFullYear(), r.getMonth(), 0); return r; }
+  function endNext(d) { return new Date(d.getFullYear(), d.getMonth() + 2, 0); }
+  var lines = [];
+  function put(b, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(b).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+
+  function make() {
+    if (!$("td").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["ready","todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var T = parse($("td").value), mc = $("mc").value, rg = $("rg").value, ch = $("ch").value === "yes";
+    var by = [], warn = [], route, state;
+    var ce = $("ce").value ? parse($("ce").value) : null, ceEnd = ce ? addM(ce, 3) : null;
+
+    // decide the state
+    if (mc === "none") state = "noCard";
+    else if (mc === "lost") state = "lost";
+    else if (rg === "no") state = "notReg";
+    else if (rg === "cancel") state = "cancel";
+    else if (rg === "unsure") state = "unsure";
+    else if (ce && T > ceEnd) state = "expiredOver";
+    else if (ce && T > ce) state = "expired3";
+    else state = "maina";
+
+    if (state === "maina") route = "You use your My Number Card as your health insurance card (マイナ保険証). Put it on the face-recognition card reader at the counter. Your insurer also sends a paper called 資格情報のお知らせ: keep it with the card. It cannot be used alone.";
+    else if (state === "expired3") route = "Your card's electronic certificate has expired, but the Ministry says the card can still be used as a health insurance card for 3 months after the expiry date. Renew the certificate at your city office now. People whose certificate expired are among those who get a certificate of eligibility (資格確認書) without applying.";
+    else if (state === "expiredOver") route = "More than 3 months have passed since the electronic certificate expired, so the card no longer works as a health insurance card. The Ministry lists people with an expired certificate among those who get a certificate of eligibility (資格確認書) without applying. Show that, and renew the certificate at your city office.";
+    else if (state === "noCard" || state === "notReg") route = "You do not have a マイナ保険証. The Ministry says your insurer gives you a certificate of eligibility (資格確認書) free of charge, without an application, for the time being. Show that paper at the hospital or pharmacy, the way you used the old card.";
+    else if (state === "lost") route = "Your card is lost or being renewed. The Ministry lists this case as one where you apply to your insurer for a certificate of eligibility (資格確認書). Ask your insurer now, so you have something to show.";
+    else if (state === "cancel") route = "You applied to cancel the health insurance registration. The Ministry's notice says your insurer gives you a certificate of eligibility (資格確認書) if you have no other valid card, and the cancellation takes effect at the end of the month after your insurer registers it. Until then, the card still works.";
+    else route = "Check first whether your card is registered: in マイナポータル (健康保険証の利用登録の申込状況), or at a hospital card reader. If it is registered, use the card. If not, your insurer should send a certificate of eligibility (資格確認書).";
+
+    by.push("Old paper health insurance cards: ended Dec 1, 2025");
+    if (ce) {
+      by.push("Electronic certificate expires: " + fmt(ce));
+      by.push("Card works as health insurance until about: " + fmt(ceEnd));
+      by.push("Renewal reminder at card readers: from about " + fmt(addM(ce, -3)));
+    }
+    if (state === "cancel" && $("cd").value) {
+      var cd = parse($("cd").value);
+      by.push("Cancellation takes effect: end of the month after your insurer registers it (if registered the same month: " + fmt(endNext(cd)) + ")");
+    }
+
+    // what to show
+    if (state === "maina" || state === "expired3") {
+      put("ready", "", "My Number Card (マイナ保険証)", "On the face-recognition card reader. Face check or a 4-digit PIN.");
+      put("ready", "If the reader does not work", "Card + 資格情報のお知らせ (paper)", "The Ministry says the paper must be printed; a phone screen of it is not accepted. Or: the card plus the マイナポータル eligibility screen (資格情報画面) on your phone or a PDF of it.");
+      put("ready", "If you have neither", "Fill in 被保険者資格申立書 at the counter", "A form for the first visit at a hospital or pharmacy when your eligibility cannot be checked. The Ministry says you then pay your usual share.");
+    } else if (state === "cancel") {
+      put("ready", "Until the cancellation takes effect", "My Number Card (マイナ保険証)", "It still works until the end of the month after your insurer registers the cancellation.");
+      put("ready", "After that", "Certificate of eligibility (資格確認書)", "From your insurer. Check that it has arrived before the cancellation takes effect.");
+    } else {
+      put("ready", "", "Certificate of eligibility (資格確認書)", "From your insurer: the company's health insurance, or your city for National Health Insurance. The form differs by insurer: a card or a sheet.");
+    }
+    if (state === "lost") put("ready", "Until it arrives", "Ask the hospital before you go", "Tell them your card is lost and the certificate is not here yet. Each hospital explains what it accepts.");
+
+    // to-do
+    if (state === "maina") {
+      put("todo", "Now", "Keep 資格情報のお知らせ with the card", "Your insurer sends it without an application to people with a マイナ保険証. Print it if you only have a PDF.");
+      if (ce) put("todo", "By " + fmt(ce), "Renew the electronic certificate at your city office", "The renewal notice comes from the city. Foreign residents: when your period of stay is extended, ask the city about the card too.");
+    }
+    if (state === "expired3") put("todo", "By " + fmt(ceEnd), "Renew the electronic certificate at your city office", "After that, the card no longer works as a health insurance card. The Ministry says to renew quickly; other card functions already stopped.");
+    if (state === "expiredOver") {
+      put("todo", "Now", "Check that a certificate of eligibility (資格確認書) has arrived", "If not, ask your insurer.");
+      put("todo", "Now", "Renew the electronic certificate at your city office", "The card then works as a マイナ保険証 again.");
+    }
+    if (state === "noCard" || state === "notReg") {
+      put("todo", "Now", "Check that the certificate of eligibility has arrived", "Look at the validity date on it. Each insurer sets it, up to 5 years. If nothing came, ask your insurer.");
+      put("todo", "Optional", "Register your card for health insurance, if you want to", "At a hospital card reader, in マイナポータル, or at a Seven Bank ATM. It is your choice.");
+    }
+    if (state === "lost") {
+      put("todo", "Now", "Ask your insurer for a certificate of eligibility (資格確認書)", "The Ministry lists lost cards and cards being renewed as a case where you apply.");
+      put("todo", "Now", "Report the lost card and ask about a new one", "Ask your city office how to report it and get a new My Number Card.");
+    }
+    if (state === "cancel") {
+      put("todo", "Now", "Check that the certificate of eligibility will come", "Ask your insurer when it will be sent.");
+      put("todo", "About a month later", "Check the cancellation in マイナポータル", "健康保険証の利用登録の申込状況. The notice says insurers do not have to tell you it is done.");
+      put("todo", "If you change jobs before it is done", "Tell the new insurer you applied to cancel", "The notice asks people to say so and to ask for a certificate. Company insurance: the 資格確認書 box on the enrollment form (資格取得届).");
+    }
+    if (state === "unsure") {
+      put("todo", "Now", "Check in マイナポータル", "健康保険証の利用登録の申込状況. Or try the card at a hospital card reader.");
+      put("todo", "If not registered", "Check that a certificate of eligibility has arrived", "Insurers send it without an application to people with no マイナ保険証.");
+    }
+    if (ch) {
+      put("todo", "After the change", "Ask the new insurer when your data is ready", "Company insurance: through your employer. National Health Insurance: at the city office when you join. The new insurer sends its own 資格情報のお知らせ or 資格確認書.");
+      put("todo", "If you see a doctor in the gap", "Tell the counter your insurance just changed", "If the reader cannot confirm you, the Ministry lists the マイナポータル screen, 資格情報のお知らせ, or the 被保険者資格申立書 form.");
+    }
+
+    // warnings
+    if ($("op").value === "yes") warn.push("- Your old paper health insurance card cannot be used: the Ministry says all old cards ended on December 1, 2025.");
+    warn.push("- 資格情報のお知らせ alone is not enough at a hospital. It is used together with the My Number Card.");
+    if (state === "noCard" || state === "notReg" || state === "expiredOver") warn.push("- A certificate of eligibility has a validity date set by your insurer. Look at it.");
+    if (ch) warn.push("- After a job change, return the old insurer's certificate of eligibility if you have one, as your old insurer tells you.");
+    warn.push("- The details differ by insurer. Your insurer's notice comes first.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Health insurance card: my check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("mc").value = "have"; $("rg").value = "yes"; $("ce").value = "2026-10-20";
+    $("td").value = "2026-12-10"; $("ch").value = "yes"; $("op").value = "yes";
+    make();
+  } else { var t = new Date(); $("td").value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+})();
+</script>
+</body>
+</html>
