@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>National Health Insurance Low-Income Reduction in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; } .row > div { flex: 1; min-width: 0; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon #p3, .mihon #p4, .mihon #p5, .mihon .lead, .mihon .hint, .mihon .note, .mihon #p2 .more, .mihon #p1 .more > label.f:nth-last-of-type(-n+2), .mihon #r1, .mihon #u1 { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NHI low-income reduction: your check</h1>
+  <p class="lead">Your city reduces the per-person and per-household parts of National Health Insurance (国民健康保険) by 70%, 50% or 20% when the household income is low (7割・5割・2割軽減). Enter who is in your household and last year's income (所得) of each person. You see the three income lines for fiscal 2026, which reduction your household falls in, what makes it fail, and what to do. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your household</h2>
+    <label class="f" for="hd">Is the head of the household (世帯主) in National Health Insurance?<span class="hint">The head on your resident record. If the head is on company insurance, their income still counts, but they are not counted as an insured person</span></label>
+    <select id="hd">
+      <option value="yes">Yes</option>
+      <option value="no">No (company insurance, etc.)</option>
+    </select>
+  </div>
+
+  <div class="card" id="people">
+    <h2>2. Each person, income in 2025</h2>
+    <p class="note" style="margin-top:0">Fiscal 2026 (Apr 2026 to Mar 2027) uses income from Jan to Dec 2025. Income here means 所得 (after the employment income deduction), as on a tax certificate (課税証明書) or your tax return. Leave a person as "Not used" if you do not need them.</p>
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter at least one person.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Your numbers</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>The three lines</h3>
+    <div id="lines"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Have ready</h3>
+    <div id="ready"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the fiscal 2026 (令和8年度) NHI reduction rules as published by several cities (Sendai, Setagaya, Nagoya and Sakai), checked December 2026: 430,000 yen + 100,000 yen x (salary or pension earners - 1); plus 310,000 yen per insured person for 50%; plus 570,000 yen per insured person for 20%. Which parts of the premium are reduced, and the amounts, depend on your city. This page does not calculate your premium. Follow your city's notice and what the NHI counter tells you.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function yen(n) { return Math.round(n).toLocaleString("en-US") + " yen"; }
+  var BASE = 430000, ADD = 100000, P5 = 310000, P2 = 570000;
+
+  var box = $("people");
+  for (var k = 1; k <= 5; k++) {
+    var h = '<div id="p' + k + '"><h3>Person ' + k + '</h3>' +
+      '<label class="f" for="w' + k + '">Who</label><select id="w' + k + '">' +
+      '<option value="">Not used</option>' +
+      '<option value="head">The head of the household</option>' +
+      '<option value="mem">Another NHI member</option>' +
+      '<option value="old">Moved from NHI to the 75+ system, same household (特定同一世帯所属者)</option></select>' +
+      '<label class="f" for="a' + k + '">Age</label><select id="a' + k + '">' +
+      '<option value="mid">18 to 64</option><option value="kid">Child, before elementary school</option>' +
+      '<option value="teen">Child, school age to 17</option><option value="old">65 or over on Dec 31, 2025</option></select>' +
+      '<div class="more"><div class="row"><div><label class="f" for="s' + k + '">Salary 所得</label><input type="number" id="s' + k + '" min="0" step="1000" placeholder="0"></div>' +
+      '<div><label class="f" for="n' + k + '">Pension 所得</label><input type="number" id="n' + k + '" min="0" step="1000" placeholder="0"></div></div>' +
+      '<label class="f" for="o' + k + '">Other 所得 (business, side jobs, etc.)</label><input type="number" id="o' + k + '" min="0" step="1000" placeholder="0">' +
+      '<label class="f" for="g' + k + '">Salary or pension earner?<span class="hint">Salary income (before deductions) over 550,000 yen, or public pension income over 600,000 yen (under 65) or 1,250,000 yen (65 or over)</span></label>' +
+      '<select id="g' + k + '"><option value="no">No</option><option value="yes">Yes</option></select>' +
+      '<label class="f" for="r' + k + '">Income declared to the city for 2025?<span class="hint">A tax return, a city tax form, or salary or pension reported by the employer or the pension service</span></label>' +
+      '<select id="r' + k + '"><option value="yes">Yes</option><option value="ns">Not sure</option><option value="no">No (no income, or came from abroad)</option></select>' +
+      '<label class="f" for="u' + k + '">NHI reduction for losing a job (company reasons, etc.)?</label>' +
+      '<select id="u' + k + '"><option value="no">No</option><option value="yes">Yes, approved</option></select></div></div>';
+    var d = document.createElement("div"); d.innerHTML = h; box.appendChild(d.firstChild);
+  }
+  var out = [];
+  function put(b, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(b).appendChild(el);
+    out.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+
+  function make() {
+    var ps = [];
+    for (var k = 1; k <= 5; k++) {
+      var w = $("w" + k).value; if (!w) continue;
+      ps.push({ k: k, w: w, a: $("a" + k).value, s: num("s" + k), n: num("n" + k), o: num("o" + k),
+        g: $("g" + k).value === "yes", r: $("r" + k).value, u: $("u" + k).value === "yes" });
+    }
+    if (!ps.length) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["lines","todo","ready"].forEach(function (id) { $(id).innerHTML = ""; });
+    out = [];
+    var headIn = $("hd").value === "yes";
+    var total = 0, earners = 0, insured = 0, kids = 0, notFiled = [], unsure = [], unemp = false, old65 = false, hasHead = false, warn = [];
+    ps.forEach(function (p) {
+      var sal = p.u ? p.s * 0.3 : p.s;
+      var pen = p.a === "old" ? Math.max(0, p.n - 150000) : p.n;
+      if (p.u) unemp = true;
+      if (p.a === "old" && p.n > 0) old65 = true;
+      total += sal + pen + p.o;
+      if (p.g) earners++;
+      if (p.w === "head") { hasHead = true; if (headIn) insured++; }
+      else insured++;
+      if (p.a === "kid" && !(p.w === "head" && !headIn)) kids++;
+      if (p.r === "no") notFiled.push("Person " + p.k);
+      if (p.r === "ns") unsure.push("Person " + p.k);
+    });
+    var extra = Math.max(0, earners - 1) * ADD;
+    var L7 = BASE + extra, L5 = L7 + P5 * insured, L2 = L7 + P2 * insured;
+    var lvl = total <= L7 ? 7 : total <= L5 ? 5 : total <= L2 ? 2 : 0;
+    var name = { 7: "70% reduction (7割軽減)", 5: "50% reduction (5割軽減)", 2: "20% reduction (2割軽減)", 0: "no low-income reduction" };
+    var route;
+    if (insured === 0) route = "No one in National Health Insurance is entered. Add the NHI members of your household.";
+    else if (notFiled.length) route = "By income, your household falls in: " + name[lvl] + ". But " + notFiled.join(", ") + " has no income declared for 2025. Cities say the reduction is applied only when the income of everyone counted is known. Declare it first.";
+    else route = "By income, your household falls in: " + name[lvl] + ". " + (lvl ? "Cities apply it without an application when everyone's income is declared. It reduces the per-person part (均等割) and, where your city has one, the per-household part (平等割). The income-based part (所得割) is not reduced by this." : "The low-income reduction does not apply at this income. Other reductions (for job loss, for children, around childbirth) are separate.");
+
+    var by = [];
+    by.push("Household income for the check: " + yen(total));
+    by.push("Insured people counted: " + insured + (hasHead && !headIn ? " (the head is not counted, but their income is)" : ""));
+    by.push("Salary or pension earners: " + earners + (earners > 1 ? " (adds " + yen(extra) + " to each line)" : ""));
+    by.push("Result: " + name[lvl] + (notFiled.length ? " (only after everyone's income is declared)" : ""));
+
+    put("lines", "70% line", (total <= L7 ? "Within" : "Over") + " the line: " + yen(L7), "Income at or below this. 430,000 yen + 100,000 yen x (earners " + earners + " - 1, not below 0).");
+    put("lines", "50% line", (total <= L5 ? "Within" : "Over") + " the line: " + yen(L5), "The 70% line + 310,000 yen x " + insured + " insured.");
+    put("lines", "20% line", (total <= L2 ? "Within" : "Over") + " the line: " + yen(L2), "The 70% line + 570,000 yen x " + insured + " insured.");
+
+    if (notFiled.length || unsure.length) put("todo", "First", "Declare 2025 income for " + notFiled.concat(unsure).join(", "), "A tax return, or the city's income form (住民税の申告 / 国民健康保険の所得申告) at city hall. Cities ask this even when there was no income. If you came from abroad, ask the city how to declare it.");
+    put("todo", "Spring", "Check your household on the reference date", "Cities check the household on April 1 (or the day you joined NHI, if later). Changes during the year are usually not counted again.");
+    put("todo", "When the bill comes", "Look for the reduction on your NHI notice", "The notice (納入通知書) shows the per-person and per-household amounts after the reduction. If it is missing, ask the NHI counter with this result.");
+    if (kids) put("todo", "Children", kids + " child(ren) before elementary school", "Cities also halve the per-person part for these children, on top of the low-income reduction. No application.");
+    put("todo", "If your income drops this year", "Ask about a reduction or exemption (減免)", "This check uses last year's income. Cities have separate reductions on application, for example after losing a job.");
+
+    put("ready", "", "Residence card (在留カード) and My Number Card", "For the city counter.");
+    put("ready", "", "Proof of 2025 income", "Withholding slip (源泉徴収票), tax return copy, or pension slip. With no income: the city's form, filled in.");
+    if (unemp) put("ready", "", "Unemployment insurance papers (雇用保険受給資格者証)", "For the NHI reduction after losing a job.");
+
+    if (unemp) warn.push("- Job-loss reduction: this page counts that person's salary income at 30%, as the cities describe for the check. The city decides who qualifies.");
+    if (old65) warn.push("- 65 or over on Dec 31, 2025: this page takes 150,000 yen off their pension income, as the cities describe.");
+    warn.push("- Every person in the household counts: the head, NHI members, and anyone who moved from NHI to the 75+ system and still lives with you. Their income is added.");
+    warn.push("- Income (所得) is after the employment and pension deductions, not the salary itself. Check your tax certificate.");
+    warn.push("- The lines are for fiscal 2026. The 50% and 20% amounts per person change some years.");
+    warn.push("- This page does not calculate your premium. The amount depends on your city.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    out.unshift(by.join(" / "));
+    out.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "NHI low-income reduction: my check\n" + out.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("w1").value = "head"; $("a1").value = "mid"; $("s1").value = "1200000"; $("g1").value = "yes";
+    $("w2").value = "mem"; $("a2").value = "mid";
+    $("w3").value = "mem"; $("a3").value = "kid";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
