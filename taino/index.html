@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Late Residence Tax in Japan: Dates and Next Steps Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=month], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; } .row > div { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Late residence tax: dates and next steps</h1>
+  <p class="lead">If a residence tax (住民税) installment was not paid by its due date, the city sends a reminder (督促状), a late charge (延滞金) starts, and if nothing happens, the city can look into your salary and bank account. Enter the due date you missed and your situation. You see the dates that matter, the late-charge rate that applies today, and what to do, in order. It does not calculate any amount. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The payment you missed</h2>
+    <label class="f" for="due">Due date (納期限) of the unpaid installment<span class="hint">On the payment slip (納付書) or the reminder. Many cities: end of June, August, October and January</span></label>
+    <input type="date" id="due">
+    <label class="f" for="tok">Date on the reminder (督促状), if you got one (optional)<span class="hint">The 発付日 / 発送日 printed on it</span></label>
+    <input type="date" id="tok">
+    <label class="f" for="sai">Did you also get a 催告書 (final notice), a call or a visit?</label>
+    <select id="sai">
+      <option value="no">No</option>
+      <option value="yes">Yes</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Your situation</h2>
+    <label class="f" for="sit">Which is closest?</label>
+    <select id="sit">
+      <option value="full">I can pay the full amount now</option>
+      <option value="split">I can pay, but only a part each month</option>
+      <option value="hard">I cannot pay: illness, injury, disaster, theft, or my business stopped</option>
+      <option value="leave">I am leaving Japan</option>
+    </select>
+    <label class="f" for="td">Today</label>
+    <input type="date" id="td">
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter the due date and today's date.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the late-payment pages of Setagaya, Bunkyo, Nerima and Edogawa wards (Tokyo) and Fukuoka City, checked December 2026. The late-charge rates shown are the 2026 rates (2.8% / 9.1% a year). Rates are reset each year, and the rules for reminders, installments and postponement differ by city: your city's tax office (納税課) comes first. This page does not calculate the tax or the late charge.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addM(d, n) {
+    var t = new Date(d.getFullYear(), d.getMonth() + n, 1);
+    var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last));
+  }
+  function days(a, b) { return Math.round((b - a) / 86400000); }
+  var lines = [];
+  function put(date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $("todo").appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+
+  function make() {
+    if (!$("due").value || !$("td").value) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    $("todo").innerHTML = "";
+    lines = [];
+    var D = parse($("due").value), T = parse($("td").value);
+    var K = $("tok").value ? parse($("tok").value) : null;
+    var sit = $("sit").value, sai = $("sai").value === "yes";
+    var late = days(D, T);
+    // the first-month period: from the day after the due date until one month has passed
+    var start = addD(D, 1);
+    var oneM = addD(addM(start, 1), -1);
+    var by = [], warn = [], route;
+
+    if (late <= 0) {
+      route = "The due date has not passed yet (" + (late === 0 ? "it is today" : (-late) + " days to go") + "). No late charge so far. If you cannot pay by then, talk to the city's tax office (納税課) before the due date.";
+    } else if (!K && !sai) {
+      route = "This installment is " + late + " days late. A late charge (延滞金) is running from " + fmt(start) + ". If you have not had a reminder (督促状) yet, it is likely on its way. " + (T <= oneM ? "Paying by " + fmt(oneM) + " keeps it in the lower first-month rate." : "The lower first-month rate is over, and every day still adds to it.");
+    } else if (K && !sai) {
+      route = "This installment is " + late + " days late and the reminder (督促状) has been sent. Setagaya says that if it is still not paid 10 days after the reminder, the city can start the steps to collect it (滞納処分): checking your employer and bank, then seizure.";
+    } else {
+      route = "This installment is " + late + " days late and you have had a final notice, call or visit. The next steps are a check of your property (財産調査: employer, bank, insurance) and seizure (差押え). Contact the tax office now, even if you cannot pay everything.";
+    }
+
+    by.push("Due date: " + fmt(D));
+    if (late > 0) by.push("Late charge counts from: " + fmt(start));
+    by.push("First-month band ends: " + fmt(oneM));
+    var yr = T.getFullYear();
+    if (late > 0) {
+      var band = T <= oneM ? "first month" : "after the first month";
+      var rate = (yr === 2026) ? (T <= oneM ? "2.8% a year" : "9.1% a year") : "the rate for " + yr + " is set each year; 2026 was 2.8% / 9.1%";
+      by.push("Today: " + late + " days late, " + band + " (" + rate + ")");
+      if (yr === 2026 && T <= oneM) by.push("From " + fmt(addD(oneM, 1)) + ": 9.1% a year");
+    }
+    if (K) by.push("10 days after the reminder: " + fmt(addD(K, 10)));
+    var p3 = addM(D, 3), p6 = addM(D, 6);
+    function pas(d) { return T > d ? " (passed)" : ""; }
+    by.push("換価の猶予 request line: 3 months after the due date: " + fmt(p3) + pas(p3) + " (Bunkyo) / 6 months: " + fmt(p6) + pas(p6) + " (Setagaya)");
+
+    // to-do
+    if (sit === "full") {
+      put(late > 0 ? "Today" : "By " + fmt(D), "Pay with the slip from the reminder, or ask for a new slip", late > 0 ? "Edogawa says a payment slip comes with the reminder. If you lost it, or it is past the date printed on it, ask the tax office for a new one." : "Use the slip you have.");
+      if (late > 0) put("After paying", "Ask whether a late-charge bill will come", "Ask the office how the late charge is paid. It is not charged if the tax is under 2,000 yen or the late charge is under 1,000 yen; it is rounded down to 100 yen.");
+      put("After paying", "Keep the receipt", "Bunkyo says a payment at a bank or post office can take about 2 weeks to show. If a reminder still comes, show the receipt.");
+    } else if (sit === "split") {
+      put(late > 0 ? "Now" : "Before " + fmt(D), "Call or visit the tax office (納税課) and ask about paying in parts (分割納付)", "Say how much you can pay each month. Edogawa says it checks your living situation in a payment talk (納付相談). Setagaya has an online request form, open until the end of December and closed January to May.");
+      put("For the talk", "Bring your notices, your residence card, and a note of your income and costs", "Pay slips, rent and bills help to explain how much you can pay. (A suggestion: the pages checked do not list what to bring.)");
+      put("While paying in parts", "Pay every month as agreed", "Setagaya says reminders keep coming during installments and the late charge counts from each original due date. If a month will be short, call before it.");
+    } else if (sit === "hard") {
+      put(late > 0 ? "Now" : "Before " + fmt(D), "Ask the tax office about postponement (猶予)", "Setagaya and Bunkyo: tax can be postponed for up to 1 year if paying is hard because of disaster, theft, illness or injury, or the business stopping or losing a lot (徴収猶予).");
+      put("By " + fmt(addM(D, 3)) + " or " + fmt(addM(D, 6)), "If paying at once would make daily life hard: ask about 換価の猶予", "Setagaya: request within 6 months of the due date, and no other unpaid ward tax. Bunkyo: within 3 months. Up to 1 year. Ask which line your city uses.");
+      put("For the request", "Prepare the forms the office asks for", "Bunkyo lists a statement of property and income (財産収支状況書); for larger amounts a property list, an income detail, and security (担保). Proof such as a doctor's note may help: ask.");
+      put("While postponed", "Pay as the plan says", "Setagaya says no new reminders or seizure during the postponement, and the late charge is fully or half waived; the 2026 rate during postponement is 1.3%.");
+    } else {
+      put("Before you leave", "Pay the unpaid installments, or ask the tax office what to do", "Setagaya says tax for the year must still be paid to the ward even if you leave Japan after January 2.");
+      put("Before you leave", "If you cannot finish paying: name a tax representative (納税管理人)", "A person in Japan who receives the notices and pays for you. Bunkyo and Setagaya have pages on this. Ask for the form at the tax office.");
+      put("Before you leave", "Keep the receipts, and ask for a tax certificate if you need one later", "Visa papers may ask for a tax certificate (納税証明書). Ask the office for one once everything is paid.");
+    }
+    if (late > 0 && sit !== "full") put("Any time", "Pay what you can while you talk", "Each payment lowers the amount the late charge is counted on.");
+
+    // warnings
+    warn.push("- The late charge counts from the day after the due date, by the day, until the day you pay.");
+    if (late > 0 && T > oneM) warn.push("- You are past the first month: the higher rate now applies to each extra day.");
+    warn.push("- Ignoring the notices is what leads to seizure. The pages checked all say: talk to the tax office early.");
+    warn.push("- Seizure can reach salary, bank savings, pension, life insurance and property (Setagaya, Nerima).");
+    warn.push("- Tax deducted by your employer (特別徴収) that stopped when you quit turns into bills you pay yourself (普通徴収). Check those slips too.");
+    warn.push("- This page does not calculate the tax or the late charge. Ask the office for the exact amount on your payment day.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Late residence tax: my check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("due").value = "2026-10-31"; $("tok").value = "2026-11-19"; $("sai").value = "no";
+    $("sit").value = "split"; $("td").value = "2026-12-04";
+    make();
+  } else { var t = new Date(); $("td").value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+})();
+</script>
+</body>
+</html>
