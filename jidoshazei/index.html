@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Car Tax in Japan: May Bill and Refund Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=month], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; } .row > div { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #ready { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Car tax: the May bill checker</h1>
+  <p class="lead">In Japan, the person registered as the owner of a car on April 1 pays the car tax for the whole year (April to March). Regular cars pay the prefecture's car tax (自動車税, called 自動車税種別割 until March 2026). Kei cars pay the city's light vehicle tax (軽自動車税). Enter your car and what happened. You see who gets which bill, the months that count, whether money comes back, and what to do. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your car</h2>
+    <label class="f" for="vt">Which kind of car?<span class="hint">Kei cars have a yellow (or white with a yellow frame) number plate. Your 車検証 also says 軽自動車</span></label>
+    <select id="vt">
+      <option value="reg">Regular car (普通自動車 / 小型自動車)</option>
+      <option value="kei">Kei car (軽自動車)</option>
+    </select>
+    <label class="f" for="ev">What happened, or will happen?</label>
+    <select id="ev">
+      <option value="keep">Nothing. I keep the car</option>
+      <option value="buy">I bought a car (it was registered in my name)</option>
+      <option value="sell">I sold it or gave it away (name changed)</option>
+      <option value="scrap">I scrapped it or it was exported (deregistered)</option>
+      <option value="move">I moved to a new address</option>
+      <option value="leave">I am leaving Japan</option>
+    </select>
+    <label class="f" for="ed">Date of the registration<span class="hint">The day the change was registered at the transport office (運輸支局) or 軽自動車検査協会. Not the day you handed over the car. Leave empty if nothing happened</span></label>
+    <input type="date" id="ed">
+  </div>
+
+  <div class="card">
+    <h2>2. Dates</h2>
+    <label class="f" for="td">Today</label>
+    <input type="date" id="td">
+    <label class="f" for="ins">Next inspection (車検) due date (optional)<span class="hint">有効期間の満了する日 on your 車検証</span></label>
+    <input type="date" id="ins">
+    <label class="f" for="pd">The day you paid this year's car tax (optional)</label>
+    <input type="date" id="pd">
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter today's date, and the registration date for this change.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="ng" id="route" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3>Dates and months that matter</h3>
+    <div class="ng" id="by" style="background:var(--accent-soft);color:var(--text);font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Tokyo Metropolitan Bureau of Taxation pages on the car tax (自動車税) and its Q&amp;A, and the light vehicle tax Q&amp;A pages of Nagoya City (updated August 2026) and Nagano City (updated May 2026), checked December 2026. It does not calculate the tax amount. Due dates and procedures differ by prefecture and city: the bill and your tax office come first.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MF = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  // fiscal year (April-March) a date belongs to, named by the April year
+  function fy(d) { return d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; }
+  function fyName(y) { return "April " + y + " to March " + (y + 1); }
+  // months from the month after d up to March of d's fiscal year
+  function monthsAfter(d) { var endM = (fy(d) + 1) * 12 + 2; var startM = d.getFullYear() * 12 + d.getMonth() + 1; return Math.max(0, endM - startM + 1); }
+  function nextMonthName(d) { return MF[(d.getMonth() + 1) % 12]; }
+  var lines = [];
+  function put(b, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(b).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+
+  function make() {
+    var ev = $("ev").value, needDate = (ev === "buy" || ev === "sell" || ev === "scrap");
+    if (!$("td").value || (needDate && !$("ed").value)) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    $("todo").innerHTML = "";
+    lines = [];
+    var T = parse($("td").value), reg = $("vt").value === "reg";
+    var E = $("ed").value ? parse($("ed").value) : null;
+    var by = [], warn = [], route;
+    var office = reg ? "the prefecture's car tax office (自動車税事務所)" : "your city's tax office (市区町村の税務課)";
+    var taxName = reg ? "car tax (自動車税)" : "light vehicle tax (軽自動車税)";
+    var thisFY = fy(T);
+    var billLine = reg ? "Bill (納税通知書): early May. Due: end of May (Tokyo)" : "Bill (納税通知書): from your city. Due date: printed on the bill";
+    var nextApr = new Date(thisFY + 1, 3, 1);
+
+    if (ev === "keep") {
+      route = "You were the owner on April 1, so you pay the " + taxName + " for the whole fiscal year " + fyName(thisFY) + ". The next bill is for " + fyName(thisFY + 1) + ", for whoever is the owner on " + fmt(nextApr) + ".";
+      by.push("Owner day: " + fmt(new Date(thisFY, 3, 1)));
+      by.push(billLine);
+      by.push("Next owner day: " + fmt(nextApr));
+    } else if (ev === "buy") {
+      var bFY = fy(E);
+      if (reg) {
+        var bm = monthsAfter(E);
+        route = "A regular car registered during the year is taxed by the month: from the month after registration to March. For you that is " + bm + " month" + (bm === 1 ? "" : "s") + " of " + fyName(bFY) + ". From the next fiscal year, you get the full-year bill in May as the April 1 owner.";
+        by.push("Registered: " + fmt(E));
+        by.push("Months taxed this year: " + bm + (bm ? " (" + nextMonthName(E) + " to March)" : ""));
+        by.push("First full-year bill: May " + (bFY + 1));
+      } else {
+        var onApr1 = E.getMonth() === 3 && E.getDate() === 1;
+        route = onApr1 ? "You were the owner on April 1, so you pay the light vehicle tax for " + fyName(bFY) + "." : "Kei cars have no monthly tax. You became the owner after April 1, so there is no light vehicle tax for " + fyName(bFY) + ". Your first bill is for " + fyName(bFY + 1) + ".";
+        by.push("Registered: " + fmt(E));
+        by.push("Tax this fiscal year: " + (onApr1 ? "yes, full year" : "none"));
+        by.push("First bill: for " + fyName(onApr1 ? bFY : bFY + 1));
+      }
+    } else if (ev === "sell") {
+      var sFY = fy(E);
+      route = "A change of owner does not move this year's tax. As the April 1 owner, you pay the whole fiscal year " + fyName(sFY) + ", and there is no refund" + (reg ? " (refunds are only for deregistration)" : "") + ". The new owner is taxed from the next fiscal year. The new owner must register the change, or the bill keeps coming to you.";
+      by.push("Name change registered: " + fmt(E));
+      by.push("Your last bill: for " + fyName(sFY));
+      by.push("New owner taxed from: " + fyName(sFY + 1));
+    } else if (ev === "scrap") {
+      var dFY = fy(E);
+      if (reg) {
+        var rm = monthsAfter(E);
+        route = "A regular car that is deregistered (抹消登録) gets the car tax back by the month: from the month after deregistration to March. For you that is " + rm + " month" + (rm === 1 ? "" : "s") + " of " + fyName(dFY) + ". Tokyo says the date that counts is the deregistration date, not the day you handed the car to a dealer.";
+        by.push("Deregistered: " + fmt(E));
+        by.push("Months refunded: " + rm + (rm ? " (" + nextMonthName(E) + " to March)" : ""));
+        by.push("Next year's bill: none");
+      } else {
+        route = "Kei cars have no monthly tax and no refund. As the April 1 owner, you pay the whole fiscal year " + fyName(dFY) + ". Because the car was scrapped before the next April 1, there is no bill for " + fyName(dFY + 1) + ".";
+        by.push("Scrapped (registered): " + fmt(E));
+        by.push("Refund: none");
+        by.push("Next year's bill: none");
+      }
+    } else if (ev === "move") {
+      route = "Moving does not change who pays. Tokyo says you need to change the address on the 車検証 at the transport office, separately from the move at the city office. A notice to the tax office only changes where the bill is sent.";
+      by.push(billLine);
+      by.push("Next owner day: " + fmt(nextApr));
+    } else {
+      route = "If the car is still registered in your name on April 1, the " + taxName + " bill for that year comes to you, even if you are abroad. Sell it (name change) or scrap it (deregistration) before you leave, and leave someone who can receive tax mail.";
+      by.push("Next owner day: " + fmt(nextApr));
+      by.push(billLine);
+    }
+
+    // to-do
+    if (ev === "keep") {
+      put("todo", "Early May", "Check the bill arrives at your address", "From " + office + ". If it does not come by mid-May, ask the office.");
+      put("todo", reg ? "By the end of May" : "By the due date on the bill", "Pay the " + taxName, "Convenience store, bank, or the payment ways printed on the bill. Keep the receipt.");
+    }
+    if (ev === "buy") {
+      if (reg) put("todo", "At registration", "Ask the dealer or office how this year's months are paid", "The months from " + nextMonthName(E) + " to March are taxed for the first year.");
+      put("todo", "May " + ((reg ? fy(E) : (E.getMonth() === 3 && E.getDate() === 1 ? fy(E) - 1 : fy(E))) + 1), "Watch for the first full-year bill", "It comes from " + office + " to the address on the 車検証.");
+    }
+    if (ev === "sell") {
+      put("todo", "Now", "Check that the new owner registered the change", "Ask for a copy of the new 車検証. Without the registration, the bill keeps coming to you.");
+      if (reg) put("todo", "After the registration", "Check the change reached the car tax office", "Tokyo says the change is filed with the 自動車税事務所 after the registration at the transport office. Ask the dealer or the car tax office.");
+      put("todo", reg ? "By the end of May" : "By the due date on the bill", "Pay this year's bill in full", "As the April 1 owner. Agree with the buyer if they will pay you back; that is between you and them.");
+    }
+    if (ev === "scrap") {
+      if (reg) {
+        put("todo", "About a month later", "Watch for the refund notice (還付通知書)", "The prefecture sends it after the deregistration is confirmed, to the address it has. Have this year's tax paid first.");
+        put("todo", "If you move or leave Japan", "Tell the car tax office where to send the notice", "Ask how the refund is paid if you will be abroad.");
+      } else {
+        put("todo", "Now", "Keep the paper showing the scrapping", "The 軽自動車検査協会 or city paper. Nagano says scrapping must be done by April 1 to stop the next year's tax.");
+      }
+      put("todo", reg ? "By the end of May" : "By the due date on the bill", "Pay this year's bill if not paid", reg ? "The refund is worked out on the paid tax." : "Kei car tax is not refunded.");
+    }
+    if (ev === "move") {
+      put("todo", "Now", "Change the 車検証 address", reg ? "At the transport office (運輸支局)." : "At the 軽自動車検査協会.");
+      put("todo", "Now", "Tell the tax office the new address for the bill", reg ? "Tokyo: online form, the postcard that comes with the bill, or the car tax call center." : "Ask your city. Nagano says this is only for limited cases, and the 車検証 change is still needed.");
+    }
+    if (ev === "leave") {
+      put("todo", "Before you leave", "Sell the car (name change) or scrap it (deregistration)", "Ask the buyer or scrap dealer for a copy of the new 車検証 or the deregistration paper.");
+      put("todo", "Before you leave", "If the car is still yours: name a tax representative", "Tokyo asks people living abroad long-term to name a 納税管理人 in Japan (納税管理人申告書).");
+      if (reg) put("todo", "Before you leave", "If you scrapped it: tell the office where to send the refund notice", "Ask how a refund is paid to someone abroad.");
+    }
+    if ($("ins").value) {
+      var I = parse($("ins").value);
+      var lag = reg ? 10 : 14;
+      var pd = $("pd").value ? parse($("pd").value) : null;
+      if (pd && I < addD(pd, lag) && I >= pd) {
+        put("todo", "Before " + fmt(I), "Bring the paid tax certificate to the inspection", (reg ? "Tokyo says the inspection office may need up to about 10 days to see your payment." : "Nagano says the payment may not show for about 2 weeks.") + " Use the 納税証明 on the bill or the receipt from a counter or convenience store.");
+      } else {
+        put("todo", "Before " + fmt(I), "Have this year's tax paid before the inspection", (reg ? "Tokyo: the inspection office checks payment electronically, so showing the certificate can be skipped." : "Kei cars: since January 2023 payment is checked online (軽JNKS), so the certificate is usually not needed.") + " Paid only a few days before? Bring the receipt.");
+      }
+    }
+
+    // warnings
+    warn.push("- The day that counts is the registration date at the transport office or 軽自動車検査協会, not the day you handed over the keys.");
+    if (reg) warn.push("- Refunds by the month are only for deregistration (抹消登録). A name change gives no refund.");
+    else warn.push("- Kei cars: no monthly tax and no refund. Sell or scrap before April 1 to avoid the next year's bill.");
+    warn.push("- Paying by app, card or bank transfer does not give you a stamped certificate on the spot. Keep the receipt if an inspection is soon.");
+    warn.push("- If you cannot pay by the due date, ask the office before it.");
+    warn.push("- This page does not calculate the tax amount. It is on the bill.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Car tax: my check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("vt").value = "reg"; $("ev").value = "scrap"; $("ed").value = "2026-11-18";
+    $("td").value = "2026-12-04"; $("ins").value = ""; $("pd").value = "2026-05-20";
+    make();
+  } else { var t = new Date(); $("td").value = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+})();
+</script>
+</body>
+</html>
