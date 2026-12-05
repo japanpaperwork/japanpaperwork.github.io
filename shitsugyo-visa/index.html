@@ -179,7 +179,7 @@
       put("Before " + fmt(S), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
         wk === "diff" ? "ISA Q&A 35: if the work changes from your status, apply for a change of status, by your period of stay at the latest. Ask ISA before starting the new work." :
         "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.");
-      put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.");
+      if (S > D14) put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.");
     }
     put("From " + fmt(R) + past(R, T), "Renewal opens (3 months before the end)", "ISA Q&A 22: you can apply for renewal from 3 months before your period of stay ends. With a new job in the same kind of work, Q35 says renewal is the route.");
     put(fmt(C) + " (period of stay ends)", "Apply before this date", "Art. 20(6): if you apply before the end and no decision comes by then, you can stay until the decision, or until 2 months after the end, whichever comes first." + (nj !== "yes" ? " If you have no job by then, ask ISA what to do before the date." : ""));
