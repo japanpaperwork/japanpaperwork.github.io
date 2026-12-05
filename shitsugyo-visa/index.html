@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lost Your Job on an Engineer/Humanities Visa: Dates and Steps | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row select { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .box { background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .ja { font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #phr { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lost your job on an Engineer/Humanities visa: your dates and steps</h1>
+  <p class="lead">For "Engineer/Specialist in Humanities/International Services" (技術・人文知識・国際業務) and similar work statuses. Enter your last day, your card's end date and where you are with the next job. You see the 14-day notice, the 3-month line, when renewal opens, and a to-do list in order. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your job now</h2>
+    <label class="f" for="sit">Where are you now?</label>
+    <select id="sit">
+      <option value="soon">Still working; my last day is coming</option>
+      <option value="left">I have left</option>
+    </select>
+    <label class="f" for="ld" id="ldl">Your last day (planned)</label>
+    <input type="date" id="ld">
+    <label class="f" for="ce">Residence card: period of stay ends (在留期間満了日)</label>
+    <input type="date" id="ce">
+  </div>
+
+  <div class="card">
+    <h2>2. The next job</h2>
+    <label class="f" for="nj">Next job</label>
+    <select id="nj">
+      <option value="look">Not yet, I am looking</option>
+      <option value="yes">I have an offer, with a start date</option>
+      <option value="rest">I am not looking for now (illness, rest, going home)</option>
+    </select>
+    <div id="offerBox">
+      <label class="f" for="sd">Start date</label>
+      <input type="date" id="sd">
+      <label class="f" for="wk">The new work</label>
+      <select id="wk">
+        <option value="same">Same kind of work as now (same status fits)</option>
+        <option value="diff">A different kind of work</option>
+        <option value="unk">Not sure if my status covers it</option>
+      </select>
+    </div>
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter the dates.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="box" id="route"></div>
+    <h3>Your dates</h3>
+    <div class="box" id="by" style="font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Phrases (Japanese)</h3>
+    <div class="box ja" id="phr"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Immigration Services Agency's pages (cancellation of status under Art. 22-4, the notice about your contracting organization, the certificate of authorized employment, and the immigration Q&amp;A Q22, Q35, Q36, Q68 and Q77) and the Immigration Control and Refugee Recognition Act, checked December 2026. It does not judge whether your status will be kept or an application granted, and it is not legal advice. ISA comes first.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addM(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, 1); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
+  var lines = [];
+  function put(date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $("todo").appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  function boxes() {
+    $("ldl").textContent = $("sit").value === "soon" ? "Your last day (planned)" : "Your last day (退職日)";
+    $("offerBox").hidden = $("nj").value !== "yes";
+  }
+  ["sit", "nj"].forEach(function (id) { $(id).addEventListener("change", boxes); });
+  function fail(msg) { $("err").textContent = msg; $("err").hidden = false; $("result").hidden = true; return false; }
+  function past(d, T) { return d < T ? " - passed" : ""; }
+
+  function make() {
+    var sit = $("sit").value, nj = $("nj").value, wk = $("wk").value;
+    if (!$("ld").value || !$("ce").value || (nj === "yes" && !$("sd").value)) return fail("Please enter the dates.");
+    var L = parse($("ld").value), C = parse($("ce").value), S = nj === "yes" ? parse($("sd").value) : null;
+    var T = new Date(); T = new Date(T.getFullYear(), T.getMonth(), T.getDate());
+    if (sit === "soon" && L < T) return fail("The planned last day is in the past. If you have already left, choose \"I have left\".");
+    if (sit === "left" && L > T) return fail("The last day is in the future. If you have not left yet, choose \"Still working\".");
+    if (S && S <= L) return fail("The new start date is on or before your last day. Please check the dates.");
+    if (C < T) return fail("The period of stay on your card has already ended. Please check the date. If it has passed, contact ISA (0570-013904) now.");
+    if (C <= L) return fail("Your period of stay ends on or before your last day. Please check the dates, and talk to ISA (0570-013904) about the renewal first.");
+    $("err").hidden = true; $("todo").innerHTML = ""; lines = [];
+    var by = [], warn = [], route, phr;
+    var D14 = add(L, 14), M3 = addM(L, 3), R = addM(C, -3), N14 = S ? add(S, 14) : null;
+    var show3 = !S || S > M3;
+
+    if (nj === "look") route = "You can stay while you look for work. ISA's Q&A (Q77) says that if, after leaving a job, you are doing concrete job hunting (for example visiting companies to find the next job), that can be a \"proper reason\", and the 3-month rule may not lead to cancellation. ISA decides case by case, so keep proof of your job hunting.";
+    else if (nj === "rest") route = "Without job hunting, the 3-month line matters. Not doing the activity of your status for 3 months or more without a proper reason is a ground for cancellation (Art. 22-4). ISA decides case by case. If you plan to rest for a long time or change your plans, talk to ISA early.";
+    else if (wk === "same") route = "Same kind of work: ISA's Q&A (Q35) says that if the work after the job change is the same activity as your status, you apply for renewal when your period of stay is ending. If it is far away, you can ask for a certificate of authorized employment (就労資格証明書) to confirm the new job fits (Q36). It is optional.";
+    else if (wk === "diff") route = "A different kind of work: ISA's Q&A (Q35) says that if the activity after the job change is different from your status, you apply for a change of status (在留資格変更許可). Ask ISA before you start the new work.";
+    else route = "Not sure: the certificate of authorized employment (就労資格証明書) is how ISA confirms whether the new job fits your status (Q36). If it does not fit, the change of status application is the route (Q35).";
+
+    by.push("Notice: contract ended - by " + fmt(D14) + past(D14, T));
+    if (S) by.push("Notice: new contract - by " + fmt(N14) + past(N14, T));
+    if (show3) by.push("3 months from your last day: " + fmt(M3));
+    by.push("Renewal can be filed from: " + fmt(R));
+    by.push("Period of stay ends: " + fmt(C));
+
+    if (sit === "soon") put("Before " + fmt(L), "Ask for your papers before you leave", "For example a leaving certificate (退職証明書) and your withholding slip (源泉徴収票). They help with the next job and with later applications.");
+    if (S && S <= D14) {
+      put("By " + fmt(D14) + past(D14, T), "File both notices together: contract ended + new contract", (D14 < T ? "This date has passed. File it now. " : "") + "ISA: within 14 days of each event. ISA has one form for both (参考様式1の7), and the online system works too (no proof papers needed online). You cannot file a notice before the day happens.");
+    } else {
+      put(fmt(D14) + " (14 days" + past(D14, T) + ")", "File the notice: contract ended (契約の終了)", (D14 < T ? "This date has passed. File it now and add a short note on why it is late. " : "") + "ISA: within 14 days. Online (24 hours, no proof papers needed), at a counter, or by mail with a copy of your card; by mail ISA recommends a trackable way. You cannot file it before the day happens.");
+    }
+    if (nj === "look") put("Every week", "Keep proof of your job hunting", "ISA Q&A 77: concrete job hunting, such as visiting companies, can be a proper reason. Keep application emails, interview invitations, agency records and notes with dates.");
+    if (nj === "rest") put("Soon", "Talk to ISA about your plan", "If you are ill, keep the doctor's papers. If you are going home, the 3-month rule is about staying in Japan; leaving is a different step.");
+    if (show3) put(fmt(M3) + " (3 months" + past(M3, T) + ")", "The 3-month line", "Art. 22-4(1)(vi): not doing the activity of your status for 3 months or more, without a proper reason, can be a ground for cancellation. Before a cancellation, ISA hears your side; you can give your opinion and evidence.");
+    if (S) {
+      put("Before " + fmt(S), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
+        wk === "diff" ? "ISA Q&A 35: if the work changes from your status, apply for a change of status, by your period of stay at the latest. Ask ISA before starting the new work." :
+        "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.");
+      put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.");
+    }
+    put("From " + fmt(R) + past(R, T), "Renewal opens (3 months before the end)", "ISA Q&A 22: you can apply for renewal from 3 months before your period of stay ends. With a new job in the same kind of work, Q35 says renewal is the route.");
+    put(fmt(C) + " (period of stay ends)", "Apply before this date", "Art. 20(6): if you apply before the end and no decision comes by then, you can stay until the decision, or until 2 months after the end, whichever comes first." + (nj !== "yes" ? " If you have no job by then, ask ISA what to do before the date." : ""));
+
+    phr = "契約が終わったので、届出をしたいです。\n= My contract ended. I want to file the notice.\n\n就職活動中です。\n= I am looking for a job.";
+    if (S) phr += "\n\n就労資格証明書を申請したいです。\n= I want to apply for a certificate of\n  authorized employment.";
+    phr += "\n\n在留期間の更新について相談したいです。\n= I want to ask about renewing my period\n  of stay.";
+
+    if (show3 && C < M3) warn.push("- Your period of stay ends before the 3-month line. The date on your card comes first: apply or talk to ISA before " + fmt(C) + ".");
+    if (S && C < S) warn.push("- Your period of stay ends before the new start date. Talk to ISA before " + fmt(C) + ".");
+    warn.push("- Job hunting can be a proper reason, but ISA decides case by case (Q77). Keep proof.");
+    warn.push("- A notice is not an application. The notice does not extend your period of stay.");
+    warn.push("- If you moved, the address notice at the city office is a separate step.");
+    warn.push("- ISA's information center: 0570-013904.");
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    $("phr").textContent = phr;
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  function copyText(b, txt) {
+    var label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
+  $("copy").addEventListener("click", function () { copyText(this, "Lost my job on a work visa\n" + lines.join("\n")); });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    var t = new Date(), y = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    $("sit").value = "soon"; $("ld").value = y(addM(t, 1)); $("ce").value = y(addM(t, 7)); $("nj").value = "look";
+    boxes(); make();
+  } else { boxes(); }
+})();
+</script>
+</body>
+</html>
