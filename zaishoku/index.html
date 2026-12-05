@@ -156,14 +156,15 @@
 
   function make() {
     var sit = $("sit").value, use = $("use").value, wv = $("wv").value;
-    if ((sit !== "work" && !$("ld").value) || (sit === "notice" && !$("nd").value)) { $("err").hidden = false; return false; }
+    $("err").textContent = "Please enter the date.";
+    if ((sit !== "work" && !$("ld").value) || (sit === "notice" && !$("nd").value)) { $("err").hidden = false; $("result").hidden = true; return false; }
     $("err").hidden = true;
     $("todo").innerHTML = "";
     lines = [];
     var L = sit !== "work" ? parse($("ld").value) : null;
     var N = sit === "notice" ? parse($("nd").value) : null;
-    if (N && L < N) { $("err").textContent = "The dismissal day is before the day you were told. Please check the dates."; $("err").hidden = false; return false; }
-    $("err").textContent = "Please enter the date.";
+    if (N && L < N) { $("err").textContent = "The dismissal day is before the day you were told. Please check the dates."; $("err").hidden = false; $("result").hidden = true; return false; }
+    var T = new Date(); T = new Date(T.getFullYear(), T.getMonth(), T.getDate());
     var picked = NAMES.filter(function (n) { return $(n[0]).checked; });
     var by = [], warn = [], route, letter;
 
@@ -198,10 +199,11 @@
         put(fmt(N) + " - " + fmt(L), "Ask for the dismissal reason in writing", "Ask before the dismissal day. MHLW says the reason has to be specific; if it is based on a work rule, the rule and the facts are written.");
         put("If you leave for another reason first", "The dismissal reason certificate is then not required", "Article 22(2): if you leave for a reason other than the dismissal after the notice, the employer does not have to issue it after that day. Think before you sign a resignation.");
       }
-      if (sit === "soon") put("Before " + fmt(L), "Ask for it on or before your last day", "You can ask on your last day or later, but asking early makes it easier to get the paper before you start a new job.");
-      put(sit === "left" ? "Now" : "From " + fmt(L), sit === "notice" ? "After leaving: ask for the leaving certificate too, if you need it" : "Ask in writing, with the items you want", "Write the items you want. You can leave out items. Keep a copy or a photo of the request.");
-      if (wv === "other") put(fmt(add(L, 14)) + " (14 days)", "Check whether your status needs a notice to ISA", "ISA asks many statuses (work statuses, Business Manager, Intra-company Transferee, Student and others) to file a notice within 14 days when they leave their employer or school. Check the ISA page for yours.");
-      if (wv === "work") put(fmt(add(L, 14)) + " (14 days)", "File the notice about your employer with ISA", "ISA: for work statuses such as Engineer/Humanities, Skilled Labor and Specified Skilled Worker, a notice within 14 days when a contract ends or a new one starts. Online, at a counter or by mail. ISA says no proof papers are needed online.");
+      if (sit === "soon") put("Around " + fmt(L), "Ask in writing, with the items you want", "Article 22 is about a request when you leave. You can ask on your last day or later; asking around your last day makes it easier to have the paper before a new job. Write the items you want, and keep a copy or a photo of the request.");
+      else put(sit === "left" ? (limit < T ? "Now (over 2 years)" : "Now") : "From " + fmt(L), sit === "notice" ? "After leaving: ask for the leaving certificate too, if you need it" : "Ask in writing, with the items you want", (sit === "left" && limit < T) ? "More than 2 years have passed since you left. MHLW says you may not get it after 2 years. You can still ask; the company may issue one." : "Write the items you want. You can leave out items. Keep a copy or a photo of the request.");
+      var D14 = add(L, 14), late = D14 < T ? " - passed" : "";
+      if (wv === "other") put(fmt(D14) + " (14 days" + late + ")", "Check whether your status needs a notice to ISA", "ISA asks many statuses (work statuses, Business Manager, Intra-company Transferee, Student and others) to file a notice within 14 days when they leave their employer or school. Check the ISA page for yours.");
+      if (wv === "work") put(fmt(D14) + " (14 days" + late + ")", "File the notice about your employer with ISA", (late ? "This date has passed. If you have not filed it yet, ask ISA (0570-013904) what to do. " : "") + "ISA: for work statuses such as Engineer/Humanities, Skilled Labor and Specified Skilled Worker, a notice within 14 days when a contract ends or a new one starts. Online, at a counter or by mail. ISA says no proof papers are needed online.");
       if (use === "job") put("When the new employer asks", "Give a copy, not the original", "Keep the original. Your new employer may ask for other papers too (for example the withholding slip, 源泉徴収票).");
       if (use === "visa") put("Before you apply", "Check your status's ISA list", "Each application has its own list of papers. Check whether it asks for a leaving certificate, and which other papers.");
       put("If it does not come", "Ask the Labour Standards Inspection Office (労働基準監督署)", "MHLW: if you asked and it was not issued, consult the Labour Standards Inspection Office.");
