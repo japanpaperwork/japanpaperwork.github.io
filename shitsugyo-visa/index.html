@@ -122,14 +122,19 @@
   function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function addM(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, 1); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
   var lines = [];
-  function put(date, title, sub) {
-    var el = document.createElement("div"); el.className = "item";
-    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
-    el.querySelector(".d").textContent = date;
-    el.querySelector(".t").textContent = title;
-    el.querySelector(".s").textContent = sub || "";
-    $("todo").appendChild(el);
-    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  var items = [];
+  function put(date, title, sub, k) { items.push({ d: date, t: title, s: sub || "", k: k, i: items.length }); }
+  function render() {
+    items.sort(function (a, b) { return a.k - b.k || a.i - b.i; });
+    items.forEach(function (it) {
+      var el = document.createElement("div"); el.className = "item";
+      el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+      el.querySelector(".d").textContent = it.d;
+      el.querySelector(".t").textContent = it.t;
+      el.querySelector(".s").textContent = it.s;
+      $("todo").appendChild(el);
+      lines.push("[ ] " + it.t + (it.d ? " (" + it.d + ")" : ""));
+    });
   }
   function boxes() {
     $("ldl").textContent = $("sit").value === "soon" ? "Your last day (planned)" : "Your last day (退職日)";
@@ -149,7 +154,7 @@
     if (S && S <= L) return fail("The new start date is on or before your last day. Please check the dates.");
     if (C < T) return fail("The period of stay on your card has already ended. Please check the date. If it has passed, contact ISA (0570-013904) now.");
     if (C <= L) return fail("Your period of stay ends on or before your last day. Please check the dates, and talk to ISA (0570-013904) about the renewal first.");
-    $("err").hidden = true; $("todo").innerHTML = ""; lines = [];
+    $("err").hidden = true; $("todo").innerHTML = ""; lines = []; items = [];
     var by = [], warn = [], route, phr;
     var D14 = add(L, 14), M3 = addM(L, 3), R = addM(C, -3), N14 = S ? add(S, 14) : null;
     var show3 = !S || S > M3;
@@ -166,23 +171,23 @@
     by.push("Renewal can be filed from: " + fmt(R));
     by.push("Period of stay ends: " + fmt(C));
 
-    if (sit === "soon") put("Before " + fmt(L), "Ask for your papers before you leave", "For example a leaving certificate (退職証明書) and your withholding slip (源泉徴収票). They help with the next job and with later applications.");
+    if (sit === "soon") put("Before " + fmt(L), "Ask for your papers before you leave", "For example a leaving certificate (退職証明書) and your withholding slip (源泉徴収票). They help with the next job and with later applications.", +L - 1);
     if (S && S <= D14) {
-      put("By " + fmt(D14) + past(D14, T), "File both notices together: contract ended + new contract", (D14 < T ? "This date has passed. File it now. " : "") + "ISA: within 14 days of each event. ISA has one form for both (参考様式1の7), and the online system works too (no proof papers needed online). You cannot file a notice before the day happens.");
+      put("By " + fmt(D14) + past(D14, T), "File both notices together: contract ended + new contract", (D14 < T ? "This date has passed. File it now. " : "") + "ISA: within 14 days of each event. ISA has one form for both (参考様式1の7), and the online system works too (no proof papers needed online). You cannot file a notice before the day happens.", +D14);
     } else {
-      put(fmt(D14) + " (14 days" + past(D14, T) + ")", "File the notice: contract ended (契約の終了)", (D14 < T ? "This date has passed. File it now and add a short note on why it is late. " : "") + "ISA: within 14 days. Online (24 hours, no proof papers needed), at a counter, or by mail with a copy of your card; by mail ISA recommends a trackable way. You cannot file it before the day happens.");
+      put(fmt(D14) + " (14 days" + past(D14, T) + ")", "File the notice: contract ended (契約の終了)", (D14 < T ? "This date has passed. File it now and add a short note on why it is late. " : "") + "ISA: within 14 days. Online (24 hours, no proof papers needed), at a counter, or by mail with a copy of your card; by mail ISA recommends a trackable way. You cannot file it before the day happens.", +D14);
     }
-    if (nj === "look") put("Every week", "Keep proof of your job hunting", "ISA Q&A 77: concrete job hunting, such as visiting companies, can be a proper reason. Keep application emails, interview invitations, agency records and notes with dates.");
-    if (nj === "rest") put("Soon", "Talk to ISA about your plan", "If you are ill, keep the doctor's papers. If you are going home, the 3-month rule is about staying in Japan; leaving is a different step.");
-    if (show3) put(fmt(M3) + " (3 months" + past(M3, T) + ")", "The 3-month line", "Art. 22-4(1)(vi): not doing the activity of your status for 3 months or more, without a proper reason, can be a ground for cancellation. Before a cancellation, ISA hears your side; you can give your opinion and evidence.");
+    if (nj === "look") put("Every week", "Keep proof of your job hunting", "ISA Q&A 77: concrete job hunting, such as visiting companies, can be a proper reason. Keep application emails, interview invitations, agency records and notes with dates.", +D14 + 1);
+    if (nj === "rest") put("Soon", "Talk to ISA about your plan", "If you are ill, keep the doctor's papers. If you are going home, the 3-month rule is about staying in Japan; leaving is a different step.", +D14 + 1);
+    if (show3) put(fmt(M3) + " (3 months" + past(M3, T) + ")", "The 3-month line", "Art. 22-4(1)(vi): not doing the activity of your status for 3 months or more, without a proper reason, can be a ground for cancellation. Before a cancellation, ISA hears your side; you can give your opinion and evidence.", +M3);
     if (S) {
-      put("Before " + fmt(S), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
+      put((S <= T ? "Now (you have started)" : "Before " + fmt(S)), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
         wk === "diff" ? "ISA Q&A 35: if the work changes from your status, apply for a change of status, by your period of stay at the latest. Ask ISA before starting the new work." :
-        "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.");
-      if (S > D14) put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.");
+        "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.", +S - 1);
+      if (S > D14) put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.", +N14);
     }
-    put("From " + fmt(R) + past(R, T), "Renewal opens (3 months before the end)", "ISA Q&A 22: you can apply for renewal from 3 months before your period of stay ends. With a new job in the same kind of work, Q35 says renewal is the route.");
-    put(fmt(C) + " (period of stay ends)", "Apply before this date", "Art. 20(6): if you apply before the end and no decision comes by then, you can stay until the decision, or until 2 months after the end, whichever comes first." + (nj !== "yes" ? " If you have no job by then, ask ISA what to do before the date." : ""));
+    put("From " + fmt(R) + past(R, T), "Renewal opens (3 months before the end)", "ISA Q&A 22: you can apply for renewal from 3 months before your period of stay ends. With a new job in the same kind of work, Q35 says renewal is the route.", +R);
+    put(fmt(C) + " (period of stay ends)", "Apply before this date", "Art. 20(6): if you apply before the end and no decision comes by then, you can stay until the decision, or until 2 months after the end, whichever comes first." + (nj !== "yes" ? " If you have no job by then, ask ISA what to do before the date." : ""), +C);
 
     phr = "契約が終わったので、届出をしたいです。\n= My contract ended. I want to file the notice.\n\n就職活動中です。\n= I am looking for a job.";
     if (S) phr += "\n\n就労資格証明書を申請したいです。\n= I want to apply for a certificate of\n  authorized employment.";
@@ -190,11 +195,13 @@
 
     if (show3 && C < M3) warn.push("- Your period of stay ends before the 3-month line. The date on your card comes first: apply or talk to ISA before " + fmt(C) + ".");
     if (S && C < S) warn.push("- Your period of stay ends before the new start date. Talk to ISA before " + fmt(C) + ".");
-    warn.push("- Job hunting can be a proper reason, but ISA decides case by case (Q77). Keep proof.");
+    if (show3 && M3 < T) warn.push("- The 3-month line has passed. Talk to ISA now about your situation and the reason.");
+    if (nj !== "yes") warn.push("- Job hunting can be a proper reason, but ISA decides case by case (Q77). Keep proof.");
     warn.push("- A notice is not an application. The notice does not extend your period of stay.");
     warn.push("- If you moved, the address notice at the city office is a separate step.");
     warn.push("- ISA's information center: 0570-013904.");
 
+    render();
     $("route").textContent = route;
     $("by").textContent = by.join("\n");
     $("phr").textContent = phr;
