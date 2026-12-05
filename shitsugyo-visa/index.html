@@ -181,9 +181,10 @@
     if (nj === "rest") put("Soon", "Talk to ISA about your plan", "If you are ill, keep the doctor's papers. If you are going home, the 3-month rule is about staying in Japan; leaving is a different step.", +D14 + 1);
     if (show3) put(fmt(M3) + " (3 months" + past(M3, T) + ")", "The 3-month line", "Art. 22-4(1)(vi): not doing the activity of your status for 3 months or more, without a proper reason, can be a ground for cancellation. Before a cancellation, ISA hears your side; you can give your opinion and evidence.", +M3);
     if (S) {
-      put((S <= T ? "Now (you have started)" : "Before " + fmt(S)), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
+      var A = C < S ? C : S;
+      put((S <= T ? "Now (you have started)" : "Before " + fmt(A) + (A === C ? " (period of stay ends)" : "")), wk === "diff" ? "Apply for a change of status (在留資格変更許可)" : (wk === "unk" ? "Ask for a certificate of authorized employment (就労資格証明書)" : "Optional: certificate of authorized employment (就労資格証明書)"),
         wk === "diff" ? "ISA Q&A 35: if the work changes from your status, apply for a change of status, by your period of stay at the latest. Ask ISA before starting the new work." :
-        "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.", +S - 1);
+        "ISA: it shows the work you can do on your status. It is issued only if you want it, and work is not forbidden without it (Q68). Standard time: same day, or 1 to 3 months when you changed employer. A fee is charged when it is issued.", +A - 1);
       if (S > D14) put("By " + fmt(N14) + past(N14, T), "File the notice: new contract (新たな契約の締結)", "ISA: within 14 days of the new contract. If you file both together, one form covers both.", +N14);
     }
     put("From " + fmt(R) + past(R, T), "Renewal opens (3 months before the end)", "ISA Q&A 22: you can apply for renewal from 3 months before your period of stay ends. With a new job in the same kind of work, Q35 says renewal is the route.", +R);
