@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leaving Certificate &amp; Employment Certificate: Which One and How to Ask | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=text], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 8px; align-items: flex-start; font-size: .95rem; margin: 6px 0; }
+  label.c input { margin-top: 5px; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .box { background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .ja { font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #letter { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Leaving certificate or employment certificate: which one, by when, and how to ask</h1>
+  <p class="lead">A leaving certificate (退職証明書) is a paper from your employer about your job: how long you worked, what you did, your position, your pay, and why you left. Japan's Labor Standards Act (Article 22) says your employer must issue it without delay when you ask. Enter your situation. You see which paper to ask for, the date to ask by, what to write on it, and a request text in Japanese. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your situation</h2>
+    <label class="f" for="sit">Where are you now?</label>
+    <select id="sit">
+      <option value="soon">I have a leaving date (not left yet)</option>
+      <option value="left">I have already left</option>
+      <option value="notice">I was told I will be dismissed (解雇予告), not left yet</option>
+      <option value="work">I still work there and am not leaving</option>
+    </select>
+    <div id="leaveBox">
+      <label class="f" for="ld" id="ldl">Your last day (退職日)</label>
+      <input type="date" id="ld">
+    </div>
+    <div id="noticeBox" hidden>
+      <label class="f" for="nd">The day you were told (解雇予告の日)</label>
+      <input type="date" id="nd">
+    </div>
+    <label class="f" for="use">What do you need it for?</label>
+    <select id="use">
+      <option value="job">A new employer asks for it</option>
+      <option value="visa">Immigration papers (my own status)</option>
+      <option value="dep">My family's Dependent visa (I am the supporter)</option>
+      <option value="other">Renting, a bank, a school or similar</option>
+      <option value="keep">To keep, or to check the reason for leaving</option>
+    </select>
+    <label class="f" for="wv">Your status (在留資格)<span class="hint">For the immigration notice after leaving a job</span></label>
+    <select id="wv">
+      <option value="work">A work status (Engineer/Humanities, Skilled Labor, Specified Skilled Worker, etc.)</option>
+      <option value="free">Permanent Resident, Spouse, Long-Term Resident (no job limits)</option>
+      <option value="other">Another status / not sure</option>
+    </select>
+  </div>
+
+  <div class="card" id="itemsCard">
+    <h2>2. What should it show?</h2>
+    <p class="note" style="margin-top:0">Under Article 22 the employer writes only the items you ask for. Leave out what you do not want shown.</p>
+    <label class="c"><input type="checkbox" id="i1" checked> How long you worked (使用期間)</label>
+    <label class="c"><input type="checkbox" id="i2" checked> Your type of work (業務の種類)</label>
+    <label class="c"><input type="checkbox" id="i3"> Your position (その事業における地位)</label>
+    <label class="c"><input type="checkbox" id="i4"> Your pay (賃金)</label>
+    <label class="c"><input type="checkbox" id="i5"> Why you left (退職の事由)<span class="hint">&nbsp;if dismissed, the reason is included</span></label>
+  </div>
+  <button id="make" type="button">Check</button>
+  <p class="err" id="err" hidden>Please enter the date.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="box" id="route"></div>
+    <h3>The paper and the dates</h3>
+    <div class="box" id="by" style="font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Request text (Japanese)</h3>
+    <div class="box ja" id="letter"></div>
+    <button type="button" class="copy" id="copyL">Copy the request text</button>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Labor Standards Act (Articles 22 and 115, e-Gov), the Ministry of Health, Labour and Welfare's Q&amp;A site "確かめよう労働条件" (leaving certificates and dismissal reason certificates), and the Immigration Services Agency's pages on the notices about your employer and the Dependent status, checked December 2026. It does not judge whether a dismissal is valid, and it is not legal advice. Your employer, the Labour Standards Inspection Office (労働基準監督署) and the immigration office come first.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function ja(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addY(d, n) { var x = new Date(d); x.setFullYear(x.getFullYear() + n); if (x.getMonth() !== d.getMonth()) x.setDate(0); return x; }
+  var lines = [];
+  function put(date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $("todo").appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  var NAMES = [["i1", "使用期間", "how long you worked"], ["i2", "業務の種類", "type of work"], ["i3", "地位", "position"], ["i4", "賃金", "pay"], ["i5", "退職の事由", "why you left"]];
+
+  function boxes() {
+    var sit = $("sit").value;
+    $("leaveBox").hidden = sit === "work";
+    $("noticeBox").hidden = sit !== "notice";
+    $("itemsCard").hidden = sit === "work";
+    $("ldl").textContent = sit === "notice" ? "The dismissal day (解雇の日)" : sit === "left" ? "Your last day (退職日)" : "Your last day (退職日, planned)";
+  }
+  $("sit").addEventListener("change", boxes);
+
+  function make() {
+    var sit = $("sit").value, use = $("use").value, wv = $("wv").value;
+    if ((sit !== "work" && !$("ld").value) || (sit === "notice" && !$("nd").value)) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    $("todo").innerHTML = "";
+    lines = [];
+    var L = sit !== "work" ? parse($("ld").value) : null;
+    var N = sit === "notice" ? parse($("nd").value) : null;
+    if (N && L < N) { $("err").textContent = "The dismissal day is before the day you were told. Please check the dates."; $("err").hidden = false; return false; }
+    $("err").textContent = "Please enter the date.";
+    var picked = NAMES.filter(function (n) { return $(n[0]).checked; });
+    var by = [], warn = [], route, letter;
+
+    if (sit === "work") {
+      route = "You are still working, so the leaving certificate rule (Article 22) does not apply yet. What you need is an employment certificate (在職証明書): a paper showing that you work there now. Article 22 is about leaving; for a certificate while you work, ask your company (HR or the office). Many companies have their own form.";
+      by.push("Paper: employment certificate (在職証明書)");
+      by.push("Who issues it: your company (ask HR)");
+      if (use === "dep") by.push("ISA (Dependent): 在職証明書 or a business license copy, 1 copy, showing the supporter's job");
+      put("Now", "Ask HR for an employment certificate", "Say what it is for and which items you need (for example the start date, job title, and, if asked, annual pay). Ask how many days it takes.");
+      if (use === "dep") put("Before you apply", "Check the ISA list for Dependent", "ISA asks for 在職証明書 or a business license copy (1 copy) so the supporter's job is clear, and, for many cases, the supporter's residence tax certificates too.");
+      if (use === "visa") put("Before you apply", "Check your status's ISA list", "Each status has its own list of papers. Check that it asks for an employment certificate, and how recent it should be.");
+      put("When you get it", "Check the name, the dates and the company seal or signature", "If something is wrong, ask for a corrected one before you submit it.");
+      letter = "在職証明書の発行のお願い\n\n" + (use === "dep" ? "家族の在留手続き" : use === "visa" ? "在留手続き" : "手続き") + "のため、\n在職証明書を1通\n発行していただけますか。\n\n記載をお願いしたい項目：\n・入社日\n・職種\n\n" + "（日付）\n（氏名）";
+      warn.push("- An employment certificate is not in Article 22 of the Labor Standards Act. Ask politely; how and when it is issued is up to the company.");
+      warn.push("- Ask early. Some companies take a week or more.");
+      warn.push("- This page does not judge whether an application is granted.");
+    } else {
+      var limit = addY(L, 2);
+      if (sit === "notice") {
+        route = "You were told you will be dismissed. Under Article 22(2), from the day you were told until the dismissal day, you can ask for a certificate of the dismissal reason (解雇理由証明書), and the employer must issue it without delay. After you leave, you can still ask for a leaving certificate with the reason for leaving (Article 22(1)).";
+        by.push("Paper now: dismissal reason certificate (解雇理由証明書)");
+        by.push("Ask between: " + fmt(N) + " and " + fmt(L));
+        by.push("After " + fmt(L) + ": leaving certificate (退職証明書) with the reason");
+      } else {
+        route = "Under Article 22(1), when you leave, you can ask your employer for a leaving certificate (退職証明書) showing the items you choose: period, type of work, position, pay, reason for leaving. The employer must issue it without delay. It is a different paper from the separation notice for Hello Work (離職票).";
+        by.push("Paper: leaving certificate (退職証明書)");
+      }
+      by.push("Ask by: " + fmt(limit) + " (2 years from leaving)");
+      by.push("Items: " + (picked.length ? picked.map(function (n) { return n[1]; }).join(", ") : "none chosen yet"));
+
+      if (sit === "notice") {
+        put(fmt(N) + " - " + fmt(L), "Ask for the dismissal reason in writing", "Ask before the dismissal day. MHLW says the reason has to be specific; if it is based on a work rule, the rule and the facts are written.");
+        put("If you leave for another reason first", "The dismissal reason certificate is then not required", "Article 22(2): if you leave for a reason other than the dismissal after the notice, the employer does not have to issue it after that day. Think before you sign a resignation.");
+      }
+      if (sit === "soon") put("Before " + fmt(L), "Ask for it on or before your last day", "You can ask on your last day or later, but asking early makes it easier to get the paper before you start a new job.");
+      put(sit === "left" ? "Now" : "From " + fmt(L), sit === "notice" ? "After leaving: ask for the leaving certificate too, if you need it" : "Ask in writing, with the items you want", "Write the items you want. You can leave out items. Keep a copy or a photo of the request.");
+      if (use === "visa" || wv === "work") put(fmt(add(L, 14)) + " (14 days)", "File the notice about your employer with ISA", "ISA: for work statuses such as Engineer/Humanities, Skilled Labor and Specified Skilled Worker, a notice within 14 days when a contract ends or a new one starts. Online, at a counter or by mail. ISA says no proof papers are needed online.");
+      if (use === "job") put("When the new employer asks", "Give a copy, not the original", "Keep the original. Your new employer may ask for other papers too (for example the withholding slip, 源泉徴収票).");
+      if (use === "visa") put("Before you apply", "Check your status's ISA list", "Each application has its own list of papers. Check whether it asks for a leaving certificate, and which other papers.");
+      put("If it does not come", "Ask the Labour Standards Inspection Office (労働基準監督署)", "MHLW: if you asked and it was not issued, consult the Labour Standards Inspection Office.");
+
+      var items = picked.length ? picked.map(function (n) { return "・" + n[1]; }).join("\n") : "・（項目を選んでください）";
+      if (sit === "notice") {
+        letter = "解雇理由証明書の交付のお願い\n\n（会社名）御中\n\n私は" + ja(N) + "に\n解雇の予告を受けました。\n労働基準法第22条第2項\nにもとづき、解雇の理由を\n記載した証明書の交付を\nお願いします。\n\n" + ja(new Date()) + "\n（氏名）";
+      } else {
+        letter = "退職証明書の交付のお願い\n\n（会社名）御中\n\n私は" + ja(L) + "に\n退職" + (sit === "soon" ? "します" : "しました") + "。\n労働基準法第22条第1項\nにもとづき、次の事項を\n記載した退職証明書の\n交付をお願いします。\n\n" + items + "\n\n送り先：（住所）\n\n" + ja(new Date()) + "\n（氏名）";
+      }
+      warn.push("- The employer writes only the items you ask for (Article 22(3)). If you do not want the reason shown, do not ask for it.");
+      warn.push("- The separation notice (離職票) is for Hello Work. MHLW says it does not replace a leaving certificate; you can ask for both.");
+      warn.push("- No limit on how many times you ask. After 2 years from leaving, you may not get it (Article 115).");
+      if (picked.some(function (n) { return n[0] === "i5"; })) warn.push("- If you and the employer disagree on the reason, MHLW says the employer may write its own view, but a false statement does not meet the duty. Ask the Labour Standards Inspection Office if needed.");
+      warn.push("- This page does not judge whether a dismissal or a reason is valid.");
+    }
+
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    $("letter").textContent = letter;
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  function copyText(b, txt) {
+    var label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
+  $("copy").addEventListener("click", function () { copyText(this, "Leaving / employment certificate\n" + lines.join("\n")); });
+  $("copyL").addEventListener("click", function () { copyText(this, $("letter").textContent); });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("sit").value = "left"; $("ld").value = "2026-11-30"; $("use").value = "job"; $("wv").value = "work";
+    $("i3").checked = true; $("i5").checked = true;
+    boxes(); make();
+  } else { boxes(); }
+})();
+</script>
+</body>
+</html>
