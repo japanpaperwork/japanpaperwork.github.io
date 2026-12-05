@@ -187,7 +187,8 @@
     if (show3) by.push("3 months without work from " + fmt(L) + ": " + fmt(M3));
     by.push("Period of stay ends: " + fmt(C));
     if (lv === "1") by.push("5-year total on (i): about " + left + " month" + (left === 1 ? "" : "s") + " left (around " + fmt(end5) + ")");
-    if (S) by.push(addM(S, -2) < T ? "Apply now: " + fmt(S) + " is less than 2 months away" : "Apply 1-2 months before " + fmt(S) + ": aim for " + fmt(addM(S, -2)));
+    if (S && C < addM(S, -2)) by.push("Apply before " + fmt(C) + " (your period of stay ends first)");
+    else if (S) by.push(addM(S, -2) < T ? "Apply now: " + fmt(S) + " is less than 2 months away" : "Apply 1-2 months before " + fmt(S) + ": aim for " + fmt(addM(S, -2)));
 
     if (sit === "soon") {
       put("Before " + fmt(L), "Find the new employer and get the papers started", "The change of status application is made with papers from the new employer (contract, support plan and more). Your current permission lets you keep working where you are until your last day.");
@@ -197,7 +198,7 @@
     if (fd === "other" || fd === "cat" || fd === "unk") put("Before you apply", fd === "other" ? "Pass the new field's skills test (and Japanese test if asked)" : "Check whether the new category needs another test", "ISA Q&A 13: job changes are allowed within the same work category, or between categories where tests confirm the skills are common.");
     if (S) {
       var A = addM(S, -2);
-      put((A < T ? "Now (less than 2 months left)" : "By about " + fmt(A)), "Apply for the change of status permission", "ISA's standard time for a change of status is 1 to 2 months. Apply at the regional immigration bureau with the new employer's papers. Do not start the new job until it is granted.");
+      put(C < A ? "Before " + fmt(C) + " (period of stay ends)" : (A < T ? "Now (less than 2 months left)" : "By about " + fmt(A)), "Apply for the change of status permission", (C < A ? "Your period of stay ends before the 2-month aim, so apply before it ends. " : "") + "ISA's standard time for a change of status is 1 to 2 months. Apply at the regional immigration bureau with the new employer's papers. Do not start the new job until it is granted.");
     } else {
       put("While you look", "Keep a record of your job search", "ISA Q&A: if you lose your job you do not have to go home at once, and you can stay within your period of stay while you look. But staying 3 months or more without looking may lead to the status being cancelled.");
     }
