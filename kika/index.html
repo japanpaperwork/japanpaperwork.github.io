@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Naturalization in Japan: First Consultation and Papers Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row select { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .box { background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .ja { font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #phr, .mihon #pap, .mihon #ask { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Naturalization in Japan: your first consultation and the papers</h1>
+  <p class="lead">For foreign residents thinking about Japanese nationality (帰化, kika). Enter your situation and your dates. You see which residence line in the Nationality Act matches your case, the date you reach it, how to book the first consultation at the Legal Affairs Bureau, what to ask there, and the main papers the Ministry of Justice lists. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your situation</h2>
+    <label class="f" for="sit">Which fits you best?</label>
+    <select id="sit">
+      <option value="gen">None of the below</option>
+      <option value="sp">I am married to a Japanese national</option>
+      <option value="born">I was born in Japan</option>
+      <option value="exjp">My parent was a Japanese national before (I am not adopted)</option>
+      <option value="jpc">My parent is a Japanese national now (I am not adopted)</option>
+    </select>
+    <div id="marBox">
+      <label class="f" for="md">Date of marriage</label>
+      <input type="date" id="md">
+    </div>
+    <label class="f" for="bd">Your date of birth</label>
+    <input type="date" id="bd">
+  </div>
+
+  <div class="card">
+    <h2>2. Your dates</h2>
+    <label class="f" for="sd">Since when have you lived in Japan without a break? <span class="hint">The start of your current stay.</span></label>
+    <input type="date" id="sd">
+    <label class="f" for="cd">When you hope to have the first consultation <span class="hint">A rough date is fine.</span></label>
+    <input type="date" id="cd">
+  </div>
+  <button id="make" type="button">Make my plan</button>
+  <p class="err" id="err" hidden>Please enter the dates.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="box" id="route"></div>
+    <h3>Your dates</h3>
+    <div class="box" id="by" style="font-weight:700"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Questions for the first consultation</h3>
+    <div class="box" id="ask"></div>
+    <h3>Main papers (Ministry of Justice list)</h3>
+    <div class="box" id="pap"></div>
+    <h3>Phrases (Japanese)</h3>
+    <div class="box ja" id="phr"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Ministry of Justice's pages (Nationality Q&amp;A Q8-Q11, the naturalization application page, and the list of nationality consultation desks) and the Nationality Act, Articles 4 to 10, checked December 2026. It shows only the minimum lines written in the law. It does not judge whether naturalization will be granted, it does not fill in forms for you, and it is not legal advice. Your Legal Affairs Bureau comes first.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addY(d, n) { var x = new Date(d.getFullYear() + n, d.getMonth(), 1); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
+  function addM(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, 1); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
+  var lines = [], items = [];
+  function put(date, title, sub) { items.push({ d: date, t: title, s: sub || "" }); }
+  function render() {
+    items.forEach(function (it) {
+      var el = document.createElement("div"); el.className = "item";
+      el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+      el.querySelector(".d").textContent = it.d;
+      el.querySelector(".t").textContent = it.t;
+      el.querySelector(".s").textContent = it.s;
+      $("todo").appendChild(el);
+      lines.push("[ ] " + it.t + (it.d ? " (" + it.d + ")" : ""));
+    });
+  }
+  function boxes() { $("marBox").hidden = $("sit").value !== "sp"; }
+  $("sit").addEventListener("change", boxes);
+  function fail(msg) { $("err").textContent = msg; $("err").hidden = false; $("result").hidden = true; return false; }
+
+  function make() {
+    var sit = $("sit").value;
+    if (!$("sd").value || !$("cd").value || !$("bd").value || (sit === "sp" && !$("md").value)) return fail("Please enter the dates.");
+    var S = parse($("sd").value), C = parse($("cd").value), B = parse($("bd").value);
+    var Md = sit === "sp" ? parse($("md").value) : null;
+    if (S < B) return fail("The start of your stay is before your date of birth. Please check the dates.");
+    $("err").hidden = true; $("todo").innerHTML = ""; lines = []; items = [];
+    var by = [], warn = [], pap = [], ask = [], route, phr, L = null, A18 = addY(B, 18), ageLine = true;
+
+    if (sit === "gen") {
+      L = addY(S, 5);
+      route = "General line (Nationality Act, Art. 5): you have lived in Japan without a break for 5 years or more, with a lawful status, and you are 18 or older (and an adult under your home country's law). The other conditions in Art. 5: good conduct, a stable living (your own or your household's), losing your old nationality (or having none), and the constitution rule.";
+    } else if (sit === "sp") {
+      var a = addY(S, 3), m3 = addY(Md, 3), s1 = addY(S, 1), b = m3 > s1 ? m3 : s1;
+      L = a < b ? a : b; ageLine = false;
+      route = "Spouse of a Japanese national (Art. 7): the law eases the 5-year line and the age line if (a) you have lived in Japan for 3 years or more without a break and live here now, or (b) 3 years have passed since the marriage and you have lived here for 1 year or more without a break. Good conduct, a stable living, the nationality rule and the constitution rule still apply.";
+      by.push("Line (a), 3 years in Japan: " + fmt(a));
+      by.push("Line (b), 3 years married + 1 year in Japan: " + fmt(b));
+    } else if (sit === "born") {
+      L = addY(S, 3);
+      route = "Born in Japan (Art. 6): the law eases the 5-year line to 3 years or more without a break, if you live in Japan now. The age line (18+) and the other conditions in Art. 5 still apply.";
+    } else if (sit === "exjp") {
+      L = addY(S, 3);
+      route = "Child of a former Japanese national, not adopted (Art. 6): the law eases the 5-year line to 3 years or more without a break, if you live in Japan now. The age line (18+) and the other conditions in Art. 5 still apply.";
+    } else {
+      ageLine = false;
+      route = "Child of a Japanese national, not adopted (Art. 8): if you have an address in Japan, the law eases the years line, the age line and the living line. Good conduct, the nationality rule and the constitution rule still apply. Note: a child recognized by a Japanese parent may have a separate route (a notification under Art. 3). Ask the bureau which one fits.";
+    }
+
+    if (L) by.push("The residence line in the law: " + fmt(L));
+    else by.push("The residence line: an address in Japan (no number of years in Art. 8)");
+    if (ageLine) by.push("Age 18: " + fmt(A18));
+    var R = L || S; if (ageLine && A18 > R) R = A18;
+    by.push("First consultation you hope for: " + fmt(C));
+    by.push("Earliest date by these lines: " + fmt(R));
+
+    put("Before " + fmt(C), "Call the bureau and book the consultation", "MOJ: nationality consultations are by appointment. Always call before you visit. The desk is the Legal Affairs Bureau (法務局) or District Legal Affairs Bureau, or its branch, for your address. MOJ lists the phone numbers by prefecture.");
+    put(fmt(C), "First consultation", "MOJ: the papers differ by nationality, family and job, so you get your own list at the bureau. The application form is kept at the bureau. Bring your residence card and passport, and a short note of your history (dates in Japan, jobs, family).");
+    put("After the consultation", "Collect the papers on your list", "MOJ: papers that prove your nationality and family relations must, in principle, be issued by your home country's authorities. Ask the bureau about translations.");
+    put("When the papers are ready", "Apply in person at the bureau", "MOJ: if you are 15 or older, you go yourself (under 15: a parent or legal guardian). In writing. No fee. MOJ lists no standard processing time.");
+    put("If permission is given", "Watch for the notice in the official gazette (官報)", "MOJ Q8: the Minister of Justice gives the permission, it is announced in the gazette, and it takes effect on the day of the announcement (Art. 10). Your family register (戸籍) is created.");
+
+    ask.push("- Which papers do I need, in my case?");
+    ask.push("- Which papers must come from my home country?");
+    ask.push("- Do I need Japanese translations? Who can translate?");
+    ask.push("- How many years of tax and pension papers?");
+    ask.push("- How do I lose my current nationality, and when?");
+    ask.push("- Is there a Japanese test or interview?");
+    ask.push("- Do I book again to hand in the papers?");
+
+    pap.push("[ ] Application form (with your photo)");
+    pap.push("[ ] Paper on your relatives");
+    pap.push("[ ] Statement of your reason (動機書)");
+    pap.push("[ ] Personal history (履歴書)");
+    pap.push("[ ] Paper on your living (生計の概要)");
+    pap.push("[ ] Paper on your business (if you run one)");
+    pap.push("[ ] Copy of your residence record (住民票)");
+    pap.push("[ ] Proof of nationality");
+    pap.push("[ ] Proof of family relations");
+    pap.push("[ ] Tax payment certificates");
+    pap.push("[ ] Proof of income");
+    pap.push("MOJ: the list differs by person. Ask the bureau.");
+
+    if (L && C < L) warn.push("- Your consultation date is before the residence line (" + fmt(L) + "). You can still ask questions, but the law's line is counted up to the time you apply.");
+    if (ageLine && C < A18) warn.push("- You turn 18 on " + fmt(A18) + ". The age line in Art. 5 applies to your case.");
+    if (sit === "sp" && Md > C) warn.push("- Your marriage date is after the consultation date. Please check the dates.");
+    warn.push("- MOJ Q9: meeting these lines does not mean naturalization will be granted. They are the minimum.");
+    warn.push("- MOJ Q9 also says you need enough Japanese for daily life (speaking, reading, writing).");
+    warn.push("- Your residence must be lawful, with a proper status of residence (MOJ Q9). Keep your status valid while you wait.");
+    warn.push("- The applicant goes in person. Nobody else can apply for you if you are 15 or older.");
+    warn.push("- This page does not count breaks in your stay. Tell the bureau about long trips abroad.");
+
+    phr = "帰化の相談の予約をしたいです。\n= I want to book a consultation\n  about naturalization.\n\n私の場合に必要な書類を教えてください。\n= Please tell me the papers I need\n  in my case.\n\n本国の書類は翻訳が必要ですか。\n= Do the papers from my country\n  need a translation?";
+    if (sit === "sp") phr += "\n\n日本人と結婚しています。\n= I am married to a Japanese national.";
+
+    render();
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    $("ask").textContent = ask.join("\n");
+    $("pap").textContent = pap.join("\n");
+    $("phr").textContent = phr;
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    lines.push(ask.join("\n"));
+    lines.push(pap.join("\n"));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  function copyText(b, txt) {
+    var label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
+  $("copy").addEventListener("click", function () { copyText(this, "Naturalization: first consultation\n" + lines.join("\n")); });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    var t = new Date(), y = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    $("sit").value = "sp"; $("md").value = y(addY(t, -2)); $("bd").value = "1990-06-15";
+    $("sd").value = y(addY(t, -4)); $("cd").value = y(addM(t, 1));
+    boxes(); make();
+  } else { boxes(); }
+})();
+</script>
+</body>
+</html>
