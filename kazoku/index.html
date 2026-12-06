@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Family Visa (Dependent) in Japan: Bringing Your Spouse and Children, Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row select { flex: 1; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .box { background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .ja { font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .lead { display: none; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn, .mihon #route, .mihon #by, .mihon #phr, .mihon #pap { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bringing your spouse and children to Japan (Dependent visa): your papers and dates</h1>
+  <p class="lead">For foreign residents who want to bring a spouse or children on the "Dependent" status (家族滞在, kazoku taizai). Enter your status, who is coming and your dates. You see whether Dependent fits, the papers in order, when the certificate of eligibility can be expected, the 3-month entry window, and what to do after arrival. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. You (the person in Japan)</h2>
+    <label class="f" for="st">Your status of residence</label>
+    <select id="st">
+      <option value="work">A work status (e.g. Engineer/Humanities, Skilled Labor, Business Manager, Intra-company Transferee, Nursing Care, Specified Skilled Worker (ii), Highly Skilled)</option>
+      <option value="uni">Student at a university or vocational school (留学)</option>
+      <option value="lang">Student at a Japanese language school (留学)</option>
+      <option value="ssw1">Specified Skilled Worker (i) (特定技能1号)</option>
+      <option value="tit">Technical Intern Training (技能実習)</option>
+      <option value="pr">Permanent Resident, Spouse of Japanese, Long-Term Resident</option>
+    </select>
+    <label class="f" for="jan">Did you live in Japan on January 1 this year?</label>
+    <select id="jan">
+      <option value="y">Yes (the city can issue my tax certificates)</option>
+      <option value="n">No, I came after January 1</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Who is coming</h2>
+    <label class="f" for="who">Family member(s)</label>
+    <select id="who">
+      <option value="sc">Spouse and child(ren)</option>
+      <option value="s">Spouse</option>
+      <option value="c">Child(ren)</option>
+      <option value="p">My parent(s)</option>
+    </select>
+    <div id="marBox">
+      <label class="f" for="mar">Your marriage</label>
+      <select id="mar">
+        <option value="home">Registered in our home country (we have a marriage certificate)</option>
+        <option value="jp">Registered only at a Japanese city office</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Your dates</h2>
+    <label class="f" for="fd">When you plan to apply (certificate of eligibility)</label>
+    <input type="date" id="fd">
+    <label class="f" for="ad">When you hope they arrive <span class="hint">A rough date is fine.</span></label>
+    <input type="date" id="ad">
+  </div>
+  <button id="make" type="button">Make my plan</button>
+  <p class="err" id="err" hidden>Please enter the dates.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="box" id="route"></div>
+    <h3>Your dates</h3>
+    <div class="box" id="by" style="font-weight:700"></div>
+    <h3>Papers to prepare</h3>
+    <div class="box" id="pap"></div>
+    <h3>What to do, in order</h3>
+    <div id="todo"></div>
+    <h3>Phrases (Japanese)</h3>
+    <div class="box ja" id="phr"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy result as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Immigration Services Agency's pages ("Dependent" status, the certificate of eligibility application, and the immigration Q&amp;A Q3, Q4, Q6, Q41, Q48, Q49, Q51 and Q56) and the Immigration Control and Refugee Recognition Act, checked December 2026. It does not judge whether an application will be granted, it does not fill in forms for you, and it is not legal advice. ISA comes first. ISA's information center: 0570-013904.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function addM(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, 1); var last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate(); x.setDate(Math.min(d.getDate(), last)); return x; }
+  var lines = [], items = [];
+  function put(date, title, sub) { items.push({ d: date, t: title, s: sub || "" }); }
+  function render() {
+    items.forEach(function (it) {
+      var el = document.createElement("div"); el.className = "item";
+      el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+      el.querySelector(".d").textContent = it.d;
+      el.querySelector(".t").textContent = it.t;
+      el.querySelector(".s").textContent = it.s;
+      $("todo").appendChild(el);
+      lines.push("[ ] " + it.t + (it.d ? " (" + it.d + ")" : ""));
+    });
+  }
+  function boxes() { var w = $("who").value; $("marBox").hidden = !(w === "s" || w === "sc"); }
+  $("who").addEventListener("change", boxes);
+  function fail(msg) { $("err").textContent = msg; $("err").hidden = false; $("result").hidden = true; return false; }
+
+  function make() {
+    var st = $("st").value, who = $("who").value, mar = $("mar").value, jan = $("jan").value;
+    if (!$("fd").value || !$("ad").value) return fail("Please enter the dates.");
+    var F = parse($("fd").value), A = parse($("ad").value);
+    var T = new Date(); T = new Date(T.getFullYear(), T.getMonth(), T.getDate());
+    if (A <= F) return fail("The arrival date is on or before the application date. Please check the dates.");
+    $("err").hidden = true; $("todo").innerHTML = ""; lines = []; items = [];
+    var by = [], warn = [], pap = [], route, phr, ok = false;
+    var sp = who === "s" || who === "sc", ch = who === "c" || who === "sc";
+
+    if (who === "p") route = "Parents are not covered by \"Dependent\". ISA's Q&A (Q56) says the family members who can be brought as mid- to long-term residents are, in principle, the spouse or children you support. Apart from special measures for Highly Skilled Professionals, there is no status given for being a foreigner's parent. A short visit is a different procedure.";
+    else if (st === "lang") route = "Not covered. ISA's Q&A (Q41) says that if you are a student at a Japanese language school, your family cannot be brought on \"Dependent\", whatever the type of school.";
+    else if (st === "ssw1") route = "Not covered. ISA's list of statuses whose family can get \"Dependent\" includes Specified Skilled Worker (ii), but not (i). Ask ISA about your own situation.";
+    else if (st === "tit") route = "Not covered. Technical Intern Training is not on ISA's list of statuses whose family can get \"Dependent\".";
+    else if (st === "pr") route = "Your family would apply for a different status, not \"Dependent\" (for example \"Spouse or Child of Permanent Resident\", \"Spouse or Child of Japanese National\" or \"Long-Term Resident\"). Check ISA's page for that status. The certificate of eligibility steps are similar, but the papers are different.";
+    else {
+      ok = true;
+      route = "\"Dependent\" fits: ISA's page lists " + (st === "uni" ? "Student (留学)" : "work statuses like yours") + " as a status whose spouse or child can come on Dependent, for the daily life of a spouse or child you support. ISA's Q&A (Q48) says there is no age limit for a child, as long as you support them. Usually you apply in Japan for a certificate of eligibility (在留資格認定証明書, COE) as their relative, then they get a visa at a Japanese embassy or consulate.";
+    }
+
+    if (ok) {
+      var C3 = addM(F, -3), E1 = addM(F, 1), E3 = addM(F, 3), X1 = addM(E1, 3), X3 = addM(E3, 3);
+      by.push("Japanese certificates: issued on or after " + fmt(C3));
+      by.push("Apply for the COE: " + fmt(F));
+      by.push("COE expected (standard 1-3 months): " + fmt(E1) + " to " + fmt(E3));
+      by.push("Enter Japan within 3 months of the COE date: by " + fmt(X1) + " to " + fmt(X3));
+      by.push("Hoped arrival: " + fmt(A));
+
+      pap.push("--- the form ---");
+      pap.push("[ ] COE application form, 1 per person");
+      pap.push("[ ] Photo, 1 per person (ISA size)");
+      pap.push("[ ] Return envelope with stamps (simple registered)");
+      pap.push("--- family relationship (one of) ---");
+      if (sp) pap.push(mar === "home" ? "[ ] Marriage certificate (copy) + Japanese translation" : "[ ] Certificate of acceptance of the marriage notice (婚姻届受理証明書)");
+      if (sp && mar === "jp") pap.push("[ ] If your home country will not issue a marriage certificate: a short letter explaining why (Q51)");
+      if (ch) pap.push("[ ] Birth certificate of each child (copy) + Japanese translation");
+      pap.push("--- you (the supporter) ---");
+      pap.push("[ ] Copy of your residence card or passport");
+      if (st === "uni") pap.push("[ ] Bank balance certificate in your name, or a scholarship certificate (amount and period)");
+      else {
+        pap.push("[ ] Certificate of employment (在職証明書) or business license copy");
+        pap.push(jan === "y" ? "[ ] Residence tax certificate (課税証明書) and tax payment certificate (納税証明書), 1 year, from the city where you lived on Jan 1" : "[ ] Tax certificates: you came after Jan 1, so the city may not issue them. Ask ISA what to bring instead.");
+      }
+      pap.push("[ ] Passport copy of each family member (if the name spelling may differ)");
+      pap.push("--- at the counter ---");
+      pap.push("[ ] Your own ID (to show you can file)");
+
+      put("From " + fmt(C3), "Collect the papers", "ISA: certificates issued in Japan must be within 3 months of their issue date. Papers in a foreign language need a Japanese translation; ISA's Q&A (Q24) says anyone can translate, if it is accurate and signed by the translator.");
+      put(fmt(F), "Apply for the certificate of eligibility (COE)", "Who: you, as the relative in Japan (Q3, Q49). Where: the immigration bureau for your address (Q4). Not by mail; online is possible. No fee. Counter hours: weekdays 9:00-12:00 and 13:00-16:00. One application per family member.");
+      put(fmt(E1) + " to " + fmt(E3), "Receive the COE", "ISA's standard processing time is 1 to 3 months. ISA can also send the COE by email (since March 2023); you choose this when you apply. Send it (or the email) to your family.");
+      put("After the COE", "Your family applies for the visa", "At a Japanese embassy or consulate, with the COE. The visa steps and time are set by the embassy; check its page. ISA's Q&A (Q5): the COE alone does not let them enter.");
+      put("Within 3 months of the COE date", "Arrive in Japan", "ISA's Q&A (Q6): the COE is valid for 3 months from the day it is issued. If they do not apply to land within that time, it loses its effect. This is different from the visa's own validity.");
+      put("Within 14 days of moving in", "Residence address notice at the city office", "After arrival, take each new residence card to the city office where you live and register the address, within 14 days of settling (Art. 19-7). Then ask the city about health insurance and other steps.");
+
+      if (A < E1) warn.push("- Your hoped arrival is less than 1 month after you apply. ISA's standard time is 1 to 3 months, plus the visa at the embassy. Apply earlier, or plan a later arrival.");
+      else if (A < E3) warn.push("- Your hoped arrival is inside the 1-3 month processing window. It fits only if the COE comes early. Leave room for the visa at the embassy.");
+      if (A > X3) warn.push("- Your hoped arrival is more than 6 months after you apply. A COE issued within 3 months could expire before " + fmt(A) + ". You could apply later.");
+      if (sp && mar === "jp") warn.push("- Married only in Japan: ISA's Q&A (Q51) says that if your home country will not issue a marriage certificate, write the reason on a free-form paper and submit it.");
+      if (jan === "n" && st !== "uni") warn.push("- Tax certificates come from the city where you lived on January 1. If you came later, ISA says to ask the nearest bureau.");
+      warn.push("- A COE does not guarantee entry (Q5). If things change, landing may be refused.");
+      warn.push("- On Dependent, work needs a separate permission (資格外活動許可), with limits on hours.");
+      warn.push("- ISA may ask for more papers during the review.");
+      warn.push("- Some nationalities have a pre-entry tuberculosis screening. Check ISA's COE page.");
+    } else {
+      by.push("Dependent: not the route for your case");
+      by.push("Ask ISA: 0570-013904");
+      pap.push("[ ] Ask ISA which status and papers fit your family");
+      put("Soon", "Ask ISA about your family's options", "ISA's information center: 0570-013904. You can also visit your regional bureau.");
+      warn.push("- This page does not judge other statuses. ISA comes first.");
+    }
+
+    phr = "家族を呼びたいです。\n= I want to bring my family to Japan.\n\n在留資格認定証明書を申請したいです。\n= I want to apply for a certificate of\n  eligibility.\n\n必要な書類を教えてください。\n= Could you tell me the papers I need?";
+    if (ok && jan === "n" && st !== "uni") phr += "\n\n1月1日に日本にいなかったので、課税証明書がありません。\n= I was not in Japan on January 1, so I do\n  not have a tax certificate.";
+
+    render();
+    $("route").textContent = route;
+    $("by").textContent = by.join("\n");
+    $("pap").textContent = pap.join("\n");
+    $("phr").textContent = phr;
+    lines.unshift(by.join(" / "));
+    lines.unshift(route);
+    lines.push(pap.join("\n"));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  function copyText(b, txt) {
+    var label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  }
+  $("copy").addEventListener("click", function () { copyText(this, "Bringing my family (Dependent)\n" + lines.join("\n")); });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    var t = new Date(), y = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    $("st").value = "work"; $("jan").value = "y"; $("who").value = "sc"; $("mar").value = "home";
+    $("fd").value = y(addM(t, 1)); $("ad").value = y(addM(t, 5));
+    boxes(); make();
+  } else { boxes(); }
+})();
+</script>
+</body>
+</html>
