@@ -169,7 +169,7 @@
     if (ageLine) by.push("Age 18: " + fmt(A18));
     var R = L || S; if (ageLine && A18 > R) R = A18;
     by.push("First consultation you hope for: " + fmt(C));
-    by.push("Earliest date by these lines: " + fmt(R));
+    if (L) by.push("Earliest date by these lines: " + fmt(R));
 
     put("Before " + fmt(C), "Call the bureau and book the consultation", "MOJ: nationality consultations are by appointment. Call before you visit. The desk is the Legal Affairs Bureau (法務局) or District Legal Affairs Bureau, or its branch, for your address. MOJ lists the phone numbers by prefecture.");
     put(fmt(C), "First consultation", "MOJ: the papers differ by nationality, family and job, so you get your own list at the bureau. The application form is kept at the bureau. Bring your residence card and passport, and a short note of your history (dates in Japan, jobs, family).");
