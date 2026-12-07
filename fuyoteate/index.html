@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Single-Parent Allowance (Jido Fuyo Teate) in Japan: Application Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Single-parent allowance (児童扶養手当): your application planner</h1>
+  <p class="lead">Answer a few questions. You see when to apply, the first month the allowance can count from, the first payment month, which year's income is checked, the reference amount and the August report. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your situation</h2>
+    <label class="f" for="st">Your divorce</label>
+    <select id="st">
+      <option value="done">The divorce is final (accepted at the city office, or final at the court)</option>
+      <option value="sep">We live apart, but the divorce is not final yet</option>
+    </select>
+    <label class="f" for="dv" id="dvl">Date the divorce became final<span class="hint">The date the divorce notice was accepted, or the court date on the papers</span></label>
+    <input type="date" id="dv">
+    <label class="f" for="kids">Children who live with you and are under 18<span class="hint">Until the first March 31 after the 18th birthday (under 20 with certain disabilities)</span></label>
+    <select id="kids">
+      <option value="1">1 child</option>
+      <option value="2">2 children</option>
+      <option value="3">3 children</option>
+      <option value="4">4 children</option>
+    </select>
+    <label class="f" for="pt">Do you live with a partner, or share living costs with one?</label>
+    <select id="pt">
+      <option value="n">No</option>
+      <option value="y">Yes</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Your application</h2>
+    <label class="f" for="ap">The day you will apply (or applied) at the city office<span class="hint">The allowance is not paid for months before the application month</span></label>
+    <input type="date" id="ap">
+  </div>
+  <button id="make" type="button">Show my plan</button>
+  <p class="err" id="err" hidden>Please enter both dates.</p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your plan</h2>
+    <h3>Applying</h3>
+    <div id="a1"></div>
+    <h3>When it starts and is paid</h3>
+    <div id="a2"></div>
+    <h3>Income check and amount</h3>
+    <div id="a3"></div>
+    <h3>Every year</h3>
+    <div id="a4"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy plan as text</button>
+  </div>
+
+  <p class="note">This is a guide based on the Child Rearing Allowance Act (Art. 4, 6, 7, 9), the Children and Families Agency's overview (amounts from April 2026, estimated) and city pages on the August report. It does not decide whether you qualify, it does not calculate your income or your exact amount, and it does not fill in any form. The city office decides. Always confirm with your city office.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var MF = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return W[d.getDay()] + ", " + MF[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear(); }
+  function ym(y, m) { var d = new Date(y, m, 1); return MF[d.getMonth()] + " " + d.getFullYear(); }
+  function yen(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("[ ] " + title + (date ? " (" + date + ")" : ""));
+  }
+  function label() {
+    var sep = $("st").value === "sep";
+    $("dv").disabled = sep;
+    $("dvl").style.opacity = sep ? .5 : 1;
+  }
+  $("st").addEventListener("change", label);
+  function make() {
+    var sep = $("st").value === "sep";
+    var v = $("dv").value, a = $("ap").value;
+    if ((!sep && !v) || !a) { $("err").hidden = false; return false; }
+    $("err").hidden = true;
+    ["a1","a2","a3","a4"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var A = parse(a), n = +$("kids").value, warn = [];
+
+    // 1. applying
+    if (sep) {
+      put("a1", "First", "Ask the city office before you apply", "The Act lists children whose parents have dissolved their marriage. Living apart before the divorce is final is not listed by itself. There are special cases (for example a DV protection order). Ask the city's child welfare counter about your case.");
+    } else {
+      var D = parse(v);
+      put("a1", "Divorce final: " + fmt(D), "You can apply from now", "The allowance needs a decision (認定) by the city after you apply. It does not start by itself.");
+      if (A < D) warn.push("- Your application date is before the divorce date. Check both dates.");
+      var gap = (A.getFullYear() - D.getFullYear()) * 12 + A.getMonth() - D.getMonth();
+      if (gap >= 1) warn.push("- You apply " + gap + " month(s) after the divorce month. Months before the application month are not paid (except a disaster or similar reason, with 15 days to apply after it ends).");
+    }
+    put("a1", "On " + fmt(A), "Apply at the city office (child welfare / kodomo counter)", "Ask for the checklist first. Cities list a resident record, a family register or (for foreign nationals) papers in place of it with a Japanese translation, ID, your bank account and My Number. The list differs by city.");
+
+    // 2. start and payment
+    var sy = A.getFullYear(), sm = A.getMonth() + 1; // start month index (0-11 based, may be 12)
+    var start = new Date(sy, sm, 1);
+    var s0 = start.getMonth(), syr = start.getFullYear();
+    put("a2", ym(syr, s0), "First month the allowance counts for", "The Act says payment starts the month after the month you apply.");
+    var pm = s0 + 1; while (pm % 2 !== 0) pm++; // next odd calendar month (0=Jan -> index even)
+    var pay = new Date(syr, pm, 1);
+    var covered = [];
+    for (var k = new Date(syr, s0, 1); k < pay; k = new Date(k.getFullYear(), k.getMonth() + 1, 1)) covered.push(MF[k.getMonth()].slice(0, 3));
+    put("a2", ym(pay.getFullYear(), pay.getMonth()), "First possible payment month", "Paid 6 times a year: January, March, May, July, September, November, each time for the months up to the month before. This one would cover: " + covered.join(", ") + ". If the city's decision takes longer, the earlier months are paid together later.");
+
+    // 3. income year
+    var iy = s0 >= 10 ? syr - 1 : syr - 2;
+    var ny = s0 >= 10 ? syr + 1 : syr;
+    put("a3", "Income of " + iy, "Which year's income is checked first", "Income of the year before decides the allowance from November to the next October. So your first months use your " + iy + " income. From November " + ny + ", your " + (iy + 1) + " income is used.");
+    var full = 48050 + 11350 * (n - 1);
+    put("a3", "Up to " + yen(full) + " yen a month", "Reference amount for " + n + " child" + (n > 1 ? "ren" : "") + " (full amount, from April 2026)", "Full amount: 48,050 yen, plus 11,350 yen for each child from the 2nd (Children and Families Agency, estimated). A partial amount is lower. Your income, and part of any child support you receive, are checked. Amounts are revised every April.");
+
+    // 4. every year
+    var aug = new Date(syr, 7, 1);
+    if (start > new Date(syr, 6, 31)) aug = new Date(syr + 1, 7, 1);
+    put("a4", "August " + aug.getFullYear() + " (Aug 1 to 31)", "The current status report (現況届)", "Cities ask every recipient to submit it in August, every year. If it is not submitted, payment from November can stop. Some cities need a booking.");
+    put("a4", "When things change", "Tell the city office", "Moving, a new partner, a child leaving your home, a change of name or bank. Some changes end the allowance.");
+
+    warn.push("- This is separate from the child allowance (児童手当). Apply for that one too.");
+    if ($("pt").value === "y") warn.push("- The Act counts a de facto marriage (living like a married couple without a notice) as a marriage. Ask the city office before you apply.");
+    warn.push("- You need an address in Japan. If you leave Japan, the allowance stops.");
+    if (DEMO) warn.push("- Example values are shown.");
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "Single-parent allowance: my plan\n" + lines.join("\n"), lab = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = lab; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("st").value = "done"; $("dv").value = "2026-11-20"; $("kids").value = "2"; $("pt").value = "n"; $("ap").value = "2026-12-10"; label(); make(); }
+})();
+</script>
+</body>
+</html>
