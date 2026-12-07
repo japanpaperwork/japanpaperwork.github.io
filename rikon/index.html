@@ -163,11 +163,11 @@
     if (court) {
       var e10 = add(D, 9);
       put("rk", "By " + fmt(e10), "File the divorce notice (離婚届) within 10 days", "The Family Register Act counts 10 days from the day the decision became final, that day included. Attach the court papers: judgment copy + certificate of finality, mediation record copy, or adjudication copy + certificate of finality. No ID is needed for a court divorce.");
-      put("rk", "", "Where and how", "The city, ward or town office of your registered domicile (honseki) or where you are. No fee. The form is at the city office.");
+      put("rk", "", "Where and how", "The city, ward or town office of the registered domicile (honseki, the Japanese spouse's if there is one) or of where you are. No fee. The form is at the city office.");
     } else {
       put("rk", fmt(D), "The divorce starts when the form is accepted", "A divorce by agreement has no deadline: it happens on the day the city office accepts the divorce notice (離婚届).");
-      put("rk", "Before that day", "Prepare the form", "Both spouses sign. Two adult witnesses sign (a seal is optional). Bring ID such as a residence card or passport. The city office may ask for more papers, such as a passport or a certificate from your country: ask before you go. No fee.");
-      put("rk", "", "Where", "The city, ward or town office of the registered domicile (honseki) or where you are.");
+      put("rk", "Before that day", "Prepare the form", "Both spouses sign. Two adult witnesses sign (a seal is optional). Bring ID such as a residence card or passport. The city office may ask for more papers, for example from your country: ask before you go. No fee.");
+      put("rk", "", "Where", "The city, ward or town office of the registered domicile (honseki, the Japanese spouse's if there is one) or of where you are.");
       if (!jp) warn.push("- Both of you are foreign nationals: whether a divorce by agreement can be filed at a Japanese city office depends on your nationality and where you live. Ask the city office before you prepare the form.");
     }
     put("rk", "After the divorce", "Ask your embassy about your home country", "The Immigration Services Agency's guidebook says a divorce made in Japan is valid in Japan but may not be valid in your country. Ask your embassy or consulate in Japan.");
@@ -179,7 +179,7 @@
       put("d14", "By " + fmt(e14), "Join health insurance yourself", "You leave your ex-spouse's work insurance as a dependent. Join National Health Insurance at your city office within 14 days, or your own employer's insurance if you have a job that covers you.");
       put("d14", "By " + fmt(e14), "Pension: switch from Category 3 to Category 1", "If you were a dependent spouse in the pension (Category 3), file the switch to Category 1 at the city office's national pension counter. The Japan Pension Service booklet says changes of category are filed within 14 days. Your ex-spouse's employer may also file a notice that you are no longer a dependent spouse (not needed for Kyokai Kenpo members).");
     } else if (ins === "nhi") {
-      put("d14", "", "NHI: you stay on it", "You are already on NHI. If you move, the NHI counter is handled on the same visit as the address papers.");
+      put("d14", "", "NHI: you stay on it", "You are already on NHI. If you move, update NHI on the same visit as the address papers.");
     } else {
       put("d14", "", "Your own work insurance", "No switch is needed for yourself. If your ex-spouse or children were your dependents, tell your HR so they can be removed or kept as the rules allow.");
     }
@@ -190,7 +190,8 @@
     if (kids === "no") {
       put("ch", "", "No children under 18", "No custody section or child allowance step.");
     } else {
-      put("ch", "On the form", "Custody (親権) on the divorce notice", "Since April 1, 2026, parents can be named as joint custodians or one parent as sole custodian. If you have not agreed, the form can state that a family court application about custody has been made (Family Register Act, Art. 76). This planner does not judge custody.");
+      if (D < new Date(2026, 3, 1)) put("ch", "On the form", "Custody (親権) on the divorce notice", "For divorces before April 1, 2026, the form named one parent as the custodian. This planner does not judge custody.");
+      else put("ch", "On the form", "Custody (親権) on the divorce notice", "Since April 1, 2026, parents can be named as joint custodians or one parent as sole custodian. If you have not agreed, the form can state that a family court application about custody has been made (Family Register Act, Art. 76). This planner does not judge custody.");
       if (kids === "me") put("ch", "Apply soon", "Child allowance (児童手当): apply as the parent the child lives with", "The Children and Families Agency's Q&A says that when divorced parents live apart, the parent living with the child receives it. Apply at your city office. Payment starts in principle the month after the month you apply, so a late application can lose months.");
       else put("ch", "", "Child allowance moves to the other parent", "The parent living with the child receives it. If you were the recipient, tell your city office that the reason has ended.");
     }
