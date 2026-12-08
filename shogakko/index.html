@@ -176,7 +176,11 @@
       put("dates", pass(T, oct31) + "By October 31, " + P, "By law: the city makes its school register (学齢簿)", "5 months before the school year, for the children of entry age living in the city.");
       put("dates", pass(T, nov30) + "By November 30, " + P, "Health check for new pupils (就学時健康診断)", "By law, by 4 months before the school year (3 months if it does not delay the other steps). Yokohama: weekday afternoons, late October to early December, at the school in the notice.");
       put("dates", pass(T, jan31) + "By January 31, " + E, "By law: the notice of the entry date", "The city must tell parents of pupils in the register the start date by 2 months before the school year.");
-      if (money) put("dates", "Yokohama 2027: October 23 - November 4, " + P, "Yokohama example: early application for the entry preparation money (入学準備費)", "About 91,600 yen (a guide figure), paid around mid-January " + E + ". Missed it? You can apply after entry; it is paid once.");
+      if (money) {
+        if (E === 2027) put("dates", pass(T, new Date(2026, 10, 4)) + "October 23 - November 4, 2026", "Yokohama example: early application for the entry preparation money (入学準備費)", "About 91,600 yen (a guide figure), paid around mid-January 2027. Missed it? You can apply after entry; it is paid once.");
+        else put("dates", "Autumn " + P, "Ask about early application for the entry preparation money (入学準備費)", "Yokohama example for April 2027: October 23 - November 4, 2026, about 91,600 yen, paid in mid-January. Check your city's dates for your year.");
+      }
+      if (T > sep && T < start && !(come && A > new Date(P, 7, 20))) warn.push("- The autumn guide date has passed. If you have not applied yet, contact the ward office or the board of education now.");
       put("dates", fmt(start), "School year starts", "The entrance ceremony (入学式) is in April. Check the date with the school.");
     } else if (mode === "move" && pub) {
       put("dates", fmt(A), "Moving-in notice (転入届), then the board of education", "Ask for the application form for foreign pupils (外国人児童生徒入学申請書). Right after the notice is best.");
