@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inviting Your Parents to Japan: Visit Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  label.c:first-of-type { border-top: 0; }
+  label.c input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  label.c small { display: block; color: var(--sub); font-size: .82rem; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Inviting your parents to Japan: visa or not, papers, dates</h1>
+  <p class="lead">For people living in Japan who want a parent or relative to visit for a short stay. Enter their passport, who pays, the arrival date and the length of stay. You get whether a visa is likely needed, the papers you prepare in Japan, the date window and what to check. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The visitor</h2>
+    <label class="f" for="pp">Their passport (nationality)</label>
+    <select id="pp">
+      <option value="x90">Visa-exempt, 90 days (e.g. USA, Canada, UK, Germany, France, Korea, Taiwan, Australia, Mexico)</option>
+      <option value="x30">Visa-exempt, 30 days (Brunei, Qatar)</option>
+      <option value="x15">Visa-exempt, 15 days (Thailand, Indonesia)</option>
+      <option value="cn">China</option>
+      <option value="ph" selected>Philippines</option>
+      <option value="vn">Viet Nam</option>
+      <option value="ru">Russia, CIS countries, Ukraine, Georgia</option>
+      <option value="ot">Another country that needs a visa (e.g. India, Nepal, Sri Lanka, Myanmar)</option>
+    </select>
+    <label class="f" for="rel">Who is visiting?</label>
+    <select id="rel">
+      <option value="parent">My parent(s)</option>
+      <option value="inlaw">My spouse's parent(s)</option>
+      <option value="other">Another relative or a friend</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. The trip</h2>
+    <label class="f" for="arr">Planned arrival date in Japan</label>
+    <input type="date" id="arr">
+    <label class="f" for="days">Planned length of stay (days)</label>
+    <input type="number" id="days" min="1" max="365" value="30">
+    <label class="f" for="pay">Who pays the travel and stay costs?</label>
+    <select id="pay">
+      <option value="me">I (or my family in Japan) pay</option>
+      <option value="them">The visitor pays</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Papers you prepare in Japan</h3>
+    <div id="docs"></div>
+    <h3>Dates</h3>
+    <div id="steps"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Ministry of Foreign Affairs of Japan pages: Visa (updated 2026-06-24), visa-exempt countries and regions (updated 2025-09-01), short-stay procedures by nationality (2025-2026) and the visa FAQ (updated 2023-03-31), checked December 2026. The exact list of papers depends on the visitor's nationality and the embassy or consulate. Not legal advice, and this page does not prepare or file any application. Please confirm on the MOFA page for the visitor's nationality and the embassy's own website.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(d) { return d.getFullYear() + " " + M[d.getMonth()] + " " + d.getDate(); }
+  function parse(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); if (x.getDate() !== d.getDate()) x = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return x; }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  var NAME = { cn: "China", ph: "the Philippines", vn: "Viet Nam", ru: "Russia, the CIS countries, Ukraine and Georgia", ot: "other countries that need a visa" };
+  function make() {
+    ["docs","steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    var pp = $("pp").value, rel = $("rel").value, pay = $("pay").value;
+    var days = Math.max(1, Math.round(+$("days").value || 0));
+    if (!$("arr").value) { alert("Please enter the arrival date."); return false; }
+    var arr = parse($("arr").value);
+    var exempt = pp.charAt(0) === "x";
+    var limit = pp === "x15" ? 15 : pp === "x30" ? 30 : 90;
+    var vt, vs;
+    if (exempt) {
+      vt = days <= limit ? "A visa is likely NOT needed for this visit." : "This stay is longer than the visa-free period.";
+      vs = "Japan has a visa exemption for this passport for short stays (sightseeing, visiting relatives) of up to " + limit + " days, with no paid work. The period given at the airport is " + limit + " days.";
+      if (pp === "x15") vs += "\nThailand: only for ICAO-standard IC (chip) passports. Indonesia: only for IC passports pre-registered at a Japanese embassy or consulate in Indonesia.";
+      if (pp === "x30") vs += "\nQatar: only for IC passports pre-registered at a Japanese embassy or consulate.";
+      if (pp === "x90") vs += "\nSome countries on the list have conditions (for example an IC or machine-readable passport). Check the MOFA list for the visitor's country.";
+      put("docs", "No visa", "No invitation papers are needed for the visa", "There is no visa application. Entry is still decided by the immigration officer at the airport.");
+      put("steps", fmt(arr), "Arrival", "Visa-free stay up to " + limit + " days.");
+      put("steps", fmt(addDays(arr, days - 1)), "Planned last day (" + days + " days)", days <= limit ? "Within the " + limit + "-day period." : "Over the " + limit + "-day period.");
+      if (days > limit) warn.push("- " + days + " days is over the " + limit + "-day visa-free stay. A longer stay needs a different route; ask the embassy of Japan or immigration (出入国在留管理庁).");
+    } else {
+      vt = days <= 90 ? "A short-stay visa (短期滞在査証) is likely needed." : "Over 90 days is not a short stay.";
+      vs = "Visitors from " + NAME[pp] + " need a visa before travel. Short stay covers sightseeing and visiting relatives or friends for up to 90 days, with no paid work.\nYou in Japan prepare papers and send them to the visitor. The visitor applies at the Japanese embassy or consulate (or the visa centre or agency it names) where they live. You cannot apply in Japan.";
+      if (pp === "cn" || pp === "ph" || pp === "vn" || pp === "ru") vs += "\nMOFA has a separate procedure page for " + NAME[pp] + ". Use that list.";
+      put("docs", "You (inviter)", "Letter of invitation (招へい理由書)", "MOFA form. Single-entry or multiple-entry version. No seal (押印) needed.");
+      put("docs", "You (inviter)", "Travel itinerary (滞在予定表)", "MOFA form. Day by day: where they stay and what they do.");
+      if (pay === "me") put("docs", "Guarantor", "Letter of guarantee (身元保証書)", "Needed when the Japan side pays the travel or stay costs. MOFA form, no seal needed.");
+      else put("docs", "Maybe", "Letter of guarantee (身元保証書)", "Usually when the Japan side pays. Some nationalities need it even when the visitor pays: check the list for " + NAME[pp] + ".");
+      put("docs", "Check", "Other papers on the nationality list", "MOFA's procedure outline for the nationality lists the rest (for example proof of the relationship, or papers about the inviter). The embassy may ask for more.");
+      var earliest = addMonths(arr, -3);
+      put("steps", "Before", "Download the forms and fill them in", "From the MOFA visa page. Keep copies.");
+      put("steps", "Then", "Send the papers to the visitor", "By post or email, as the embassy accepts. Do not send them to MOFA or the embassy yourself.");
+      put("steps", "From " + fmt(earliest), "Visa issued on or after this date is still valid on arrival", "A single-entry visa is valid for 3 months from the issue date, as a rule.");
+      put("steps", "Leave time", "Review: 5 working days as standard", "Counted from the day after the application is accepted, when there is no problem. Extra papers or an interview can take weeks. MOFA recommends applying early.");
+      put("steps", fmt(arr), "Arrival", "Stay up to " + Math.min(days, 90) + " days as planned. The period is decided at the airport.");
+      if (days > 90) warn.push("- Over 90 days is not a short stay. Ask the embassy of Japan.");
+      if (rel === "inlaw") warn.push("- Visiting your spouse's parents: you may be asked for papers that show the family link. Check the list.");
+      if (rel === "other") warn.push("- The purpose (relative or friend) changes some papers. Pick the right purpose on the nationality list.");
+      warn.push("- A visa is one condition for entry. It does not guarantee entry.");
+      warn.push("- A guarantor's duty is moral, not legal, says MOFA. False papers can lead to criminal charges.");
+    }
+    warn.push("- Short stay does not allow paid work in Japan.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My visit plan check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("pp").value = "ph"; $("rel").value = "parent"; $("arr").value = "2027-04-01"; $("days").value = "30"; $("pay").value = "me";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
