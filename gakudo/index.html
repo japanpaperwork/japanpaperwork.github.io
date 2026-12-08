@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>After-School Care (Gakudo) in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  label.c:first-of-type { border-top: 0; }
+  label.c input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  label.c small { display: block; color: var(--sub); font-size: .82rem; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>After-school care in Japan: which club, which hours, what it costs</h1>
+  <p class="lead">For parents whose child is in elementary school (or starts in April) and who work until the evening. Enter the grade, the time you get home and your situation. You get the type of care that fits, the hours, a fee guide (Yokohama as the example), the steps and what to ask. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The child</h2>
+    <label class="f" for="gr">School grade when care starts</label>
+    <select id="gr">
+      <option value="1">1st grade (starting school in April)</option>
+      <option value="2">2nd grade</option><option value="3">3rd grade</option>
+      <option value="4">4th grade</option><option value="5">5th grade</option><option value="6">6th grade</option>
+    </select>
+    <label class="f" for="sp">School type</label>
+    <select id="sp">
+      <option value="city">Public elementary school (市立)</option>
+      <option value="sn">Special needs school (特別支援学校)</option>
+      <option value="other">Private, national or international school</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. The parents</h2>
+    <label class="f" for="why">Why is no one at home after school?</label>
+    <select id="why">
+      <option value="work">Work (both parents, or a single parent)</option>
+      <option value="ill">Illness, caring for family, or similar</option>
+      <option value="none">Someone is at home</option>
+    </select>
+    <label class="f" for="home">Time an adult is home on weekdays</label>
+    <select id="home">
+      <option value="16">By 4 pm</option>
+      <option value="17">By 5 pm</option>
+      <option value="19" selected>By 7 pm</option>
+      <option value="20">After 7 pm</option>
+    </select>
+    <label class="c"><input type="checkbox" id="sat"><span>We need care on Saturdays</span></label>
+    <label class="c"><input type="checkbox" id="hol" checked><span>We need care in summer and other school holidays</span></label>
+    <label class="c"><input type="checkbox" id="money"><span>We get school expense help (就学援助), welfare, or pay no city income tax<small>Fees in Yokohama's kids club can be lower or free</small></span></label>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Hours and fees (Yokohama example)</h3>
+    <div id="fees"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>What to ask the club</h3>
+    <div id="ask"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Child Welfare Act, Art. 6-3 (2) (e-Gov), the Tokyo Metropolitan Government's page on after-school clubs, and Yokohama City's pages on after-school places, kids clubs, after-school children's clubs, the online system and Isogo Ward (updated 2023-2026), checked December 2026. Hours and fees marked "Yokohama" are an example; each city sets its own rules and fees. Not legal advice. Please confirm with the club and your city office.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function make() {
+    ["fees","steps","ask"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    var gr = +$("gr").value, sp = $("sp").value, why = $("why").value, home = +$("home").value;
+    var sat = $("sat").checked, hol = $("hol").checked, money = $("money").checked;
+    var away = why !== "none";
+    var vt, vs;
+    if (sp === "sn") {
+      vt = "Look at the after-school place at the special needs school (はまっ子ふれあいスクール in Yokohama).";
+      vs = "Yokohama: for pupils of that school; weekdays after school to 5 pm, long holidays 9 am to 5 pm; free (insurance 800 yen a year); closed on Saturdays. Apply directly. For later hours or Saturdays, ask your city about other options.";
+      put("fees", "Yokohama", "Special needs school place: free", "Weekdays to 5 pm. Long holidays 9 am - 5 pm. No Saturdays.");
+    } else if (!away) {
+      vt = "A free play space after school may be enough: the kids club 'wakuwaku' (Yokohama).";
+      vs = "Yokohama's kids club is in every city elementary school. The play-space type (わくわく) is free, weekdays to 4 pm, for any pupil of that school who wants it.\nThe longer types and the after-school children's club are for children with no adult at home because of work or similar.";
+      put("fees", "Yokohama", "Kids club, wakuwaku (区分1): free", "Weekdays after school to 4 pm. No Saturdays. School holidays: about 2 hours, morning or afternoon.");
+    } else {
+      var t = home <= 17 ? "2A" : "2B";
+      vt = "Your child can likely use after-school care (放課後児童クラブ / 学童保育).";
+      vs = "By law (Child Welfare Act), it is for elementary pupils whose parents are not home in the daytime because of work or similar. In Yokohama there are two kinds: the kids club in the school, and the after-school children's club in a separate building. Both are open to grades 1-6, weekdays to 7 pm.";
+      if (sp === "other") vs += "\nYokohama's kids club is for pupils of that school. For a private or national school, ask your city which clubs take your child.";
+      if (t === "2A") put("fees", "Yokohama kids club", "Sukusuku 'yuyake' (区分2A): to 5 pm", money ? "Free for families on school expense help, with no city income tax, or on welfare. Snacks and insurance (up to 800 yen a year) extra." : "2,000 yen a month (2,500 yen in July and August), plus snacks and insurance (up to 800 yen a year).");
+      else put("fees", "Yokohama kids club", "Sukusuku 'hoshizora' (区分2B): to 7 pm", money ? "Reduced: 2,500 yen a month (3,000 yen in July and August), plus snacks and insurance (up to 800 yen a year)." : "5,000 yen a month (5,500 yen in July and August), plus snacks and insurance (up to 800 yen a year).");
+      put("fees", "Kids club hours", t === "2A" ? "Weekdays to 5 pm, Sat 8:30-5, holidays 8-5" : "Weekdays to 7 pm, Sat 8:30-7, holidays 8-7", "Closed Sundays, national holidays and Dec 29 - Jan 3.");
+      put("fees", "Yokohama", "After-school children's club (放課後児童クラブ)", "Run in a house or other building. Weekdays to 7 pm; Saturdays and long holidays 10 hours or more, to 7 pm. Fees differ by club: ask each club.");
+      if (home > 19) warn.push("- Yokohama's clubs close at 7 pm. If no one can pick up by then, ask the club and the ward office what is possible.");
+      if (home <= 16) warn.push("- Home by 4 pm? The free 'wakuwaku' type (to 4 pm) may be enough. On school holidays it runs only about 2 hours.");
+    }
+
+    put("steps", "Autumn - winter", "Find the clubs near your school", "Yokohama: the kids club is in your school (only your own school zone). Ward pages list the after-school children's clubs.");
+    put("steps", "From about November", "Go to the club's briefing (入所説明会)", "Isogo Ward: briefings for April are usually from November. Ask each club for the date.");
+    put("steps", "Then", "Apply directly to the club", "Yokohama: apply directly to each club. The club gives you a leaflet with a QR code for the online system (放課後e-場所).");
+    put("steps", "April", "Care starts", gr === 1 ? "Ask whether care is possible on the days between the end of nursery and the school entrance ceremony." : "Moving or changing school? Apply again at the new club.");
+
+    put("ask", "Ask", "Which type fits our working hours?", "In Yokohama, the longer kids club types are only for children with no adult at home because of work or similar.");
+    put("ask", "Ask", "What proof of work do you need?", "The city pages do not list it. Ask the club for its form.");
+    put("ask", "Ask", "Monthly fee, snacks, insurance, and any reduction", money ? "Bring proof that you get school expense help or welfare, or a tax certificate." : "Fees of the after-school children's clubs are not on the city pages.");
+    if (sat) put("ask", "Ask", "Is it open on Saturdays?", "Yokohama's kids club 2A/2B and the after-school children's clubs open on Saturdays, but hours may differ by club.");
+    if (hol) put("ask", "Ask", "Summer hours and lunch", "Yokohama's kids club opens from 8 am on school holidays. Ask whether you bring a packed lunch.");
+    put("ask", "Ask", "Are there places left? What if it is full?", "The city pages do not say how places are decided.");
+
+    warn.push("- Care is run by each city. Rules, fees and dates differ.");
+    warn.push("- It is not automatic. Even with a place at school, you apply for care separately.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My after-school care check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("gr").value = "1"; $("sp").value = "city"; $("why").value = "work"; $("home").value = "19";
+    $("sat").checked = false; $("hol").checked = true; $("money").checked = false;
+    make();
+  }
+})();
+</script>
+</body>
+</html>
