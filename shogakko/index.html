@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elementary School Enrollment in Japan: Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+  label.c:first-of-type { border-top: 0; }
+  label.c input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  label.c small { display: block; color: var(--sub); font-size: .82rem; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Elementary school in Japan: enrollment planner</h1>
+  <p class="lead">For foreign parents in Japan with a child of about 5 or 6, or a school-age child who is moving here. For foreign children, public school is not compulsory, but you can enroll if you ask, and tuition and textbooks are free. Enter the birth date and your situation. You get the start date or the grade, the dates to watch, the steps and the papers. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The child</h2>
+    <label class="f" for="bd">Child's date of birth</label>
+    <input type="date" id="bd">
+    <label class="f" for="st">Where are you now?</label>
+    <select id="st">
+      <option value="here">Living in Japan, registered at the city office</option>
+      <option value="come">Coming to Japan, or moving to a new city</option>
+    </select>
+    <div id="arrbox" hidden>
+      <label class="f" for="ar">Date you will register at the new city office<span class="hint">The moving-in notice (転入届)</span></label>
+      <input type="date" id="ar">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Your situation</h2>
+    <label class="c"><input type="checkbox" id="pub" checked><span>We want a public school (市立・区立)<small>Leave it off if you plan a private, national or international school</small></span></label>
+    <label class="c"><input type="checkbox" id="money"><span>Money is tight, or we get the single-parent allowance<small>Help for school supplies and lunch may be possible</small></span></label>
+    <label class="c"><input type="checkbox" id="jp"><span>Our child does not speak much Japanese yet<small>Things to ask the board of education</small></span></label>
+  </div>
+  <button id="make" type="button">Show my plan</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Dates to watch</h3>
+    <div id="dates"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>Papers to bring</h3>
+    <div id="papers"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the pages of the Ministry of Education (MEXT), the School Education Act Enforcement Order and the School Health and Safety Act Enforcement Order (e-Gov), and Yokohama City (school entry, health check and school expense help pages, updated 2025-2026), checked December 2026. Dates marked "Yokohama" are an example; each city sets its own dates and forms. Not legal advice. Please confirm with your city office or board of education.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var W = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function fmt(d) { return W[d.getDay()] + ", " + M[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function pd(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  // school year of birth: April 2 - April 1 births are one grade
+  function sy(d) { var y = d.getFullYear(); return (d.getMonth() > 3 || (d.getMonth() === 3 && d.getDate() >= 2)) ? y : y - 1; }
+  function fy(d) { return d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; }
+  function pass(T, d) { return T > d ? "Passed: " : ""; }
+  var ORD = ["", "1st", "2nd", "3rd", "4th", "5th", "6th"];
+
+  $("st").addEventListener("change", function () { $("arrbox").hidden = this.value !== "come"; });
+
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title);
+  }
+  function make(now) {
+    ["dates","steps","papers"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    if (!$("bd").value) { $("vt").textContent = "Please enter your child's date of birth."; $("vs").textContent = ""; $("warn").textContent = "- Foreign children are not required to go to school, so you must tell the city that you want a public school."; $("result").hidden = false; return true; }
+    var B = pd($("bd").value), T = now || today();
+    var come = $("st").value === "come";
+    var A = (come && $("ar").value) ? pd($("ar").value) : T;
+    var R = A > T ? A : T;
+    var pub = $("pub").checked, money = $("money").checked, jp = $("jp").checked;
+    var E = sy(B) + 7;                    // April of entry year
+    var start = new Date(E, 3, 1);
+    var g = fy(R) - sy(B) - 6;           // grade on date R (1 = 1st grade)
+    var vt, vs, mode;
+    if (g >= 10) {
+      mode = "over";
+      vt = "On " + fmt(R) + " your child is past junior high school age.";
+      vs = "Elementary and junior high school are for ages 6 to 15. Ask the city or the prefecture about senior high school or other options.";
+    } else if (g >= 7) {
+      mode = "move";
+      vt = "On " + fmt(R) + ": junior high school age (grade " + (g - 6) + " of 3).";
+      vs = "The grade is set by age (April 2 to April 1 birthdays). The board of education may place a child in a lower grade for a while if Japanese is not enough yet.";
+    } else if (g >= 1) {
+      mode = "move";
+      vt = "On " + fmt(R) + ": " + ORD[g] + " grade of elementary school (by age).";
+      vs = "The grade is set by age (April 2 to April 1 birthdays). If Japanese is not enough yet, the board of education may place the child in a lower grade for a while.";
+    } else {
+      mode = "new";
+      vt = "Starts elementary school: " + fmt(start) + " (school year " + E + ").";
+      vs = "Children start in the April after the 6th birthday. Your child turns 6 on " + fmt(new Date(B.getFullYear() + 6, B.getMonth(), B.getDate())) + ".";
+      if (g < 0) vs += "\nThat is more than a year away. The dates below are for the year before the start.";
+    }
+    vs += "\nPublic school: tuition and textbooks are free. You pay for lunch and some materials.";
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.push(vt);
+
+    if (mode === "new" && pub) {
+      var P = E - 1;
+      var sep = new Date(P, 8, 10), oct15 = new Date(P, 9, 15), oct31 = new Date(P, 9, 31), nov30 = new Date(P, 10, 30), jan31 = new Date(E, 0, 31);
+      if (come && A > new Date(P, 7, 20)) {
+        put("dates", fmt(A), "Tell the city you want a public school, right after the moving-in notice", "Yokohama: the guide was mailed in early September to families registered around August 20. If you register later, ask the ward office's registration section (戸籍課登録担当).");
+      } else {
+        put("dates", pass(T, sep) + "Early September " + P, "Yokohama example: the school entry guide (入学案内) comes by mail", "For foreign children registered in Yokohama around August 20. Apply by the date written in the guide. No guide? Ask the ward office.");
+      }
+      put("dates", pass(T, oct15) + "Around October 15, " + P, "Yokohama example: the school notice (就学通知書)", "It shows the school and the health check date. Yokohama: tell the ward office if it does not come.");
+      put("dates", pass(T, oct31) + "By October 31, " + P, "By law: the city makes its school register (学齢簿)", "5 months before the school year, for the children of entry age living in the city.");
+      put("dates", pass(T, nov30) + "By November 30, " + P, "Health check for new pupils (就学時健康診断)", "By law, by 4 months before the school year (3 months if it does not delay the other steps). Yokohama: weekday afternoons, late October to early December, at the school in the notice.");
+      put("dates", pass(T, jan31) + "By January 31, " + E, "By law: the notice of the entry date", "The city must tell parents of pupils in the register the start date by 2 months before the school year.");
+      if (money) put("dates", "Yokohama 2027: October 23 - November 4, " + P, "Yokohama example: early application for the entry preparation money (入学準備費)", "About 91,600 yen (a guide figure), paid around mid-January " + E + ". Missed it? You can apply after entry; it is paid once.");
+      put("dates", fmt(start), "School year starts", "The entrance ceremony (入学式) is in April. Check the date with the school.");
+    } else if (mode === "move" && pub) {
+      put("dates", fmt(A), "Moving-in notice (転入届), then the board of education", "Ask for the application form for foreign pupils (外国人児童生徒入学申請書). Right after the notice is best.");
+      put("dates", "After the permit", "Go to the school and talk", "Take the school entrance permit (入学許可書) and papers from the school abroad.");
+    } else if (mode === "new") {
+      put("dates", "Year before " + start.getFullYear(), "Check the private or national school's own dates", "Yokohama: even if you plan a private or national school, the city asks you to take the health check. Tell the ward office after you are accepted.");
+    }
+
+    if (mode === "new") {
+      put("steps", "First", "Find your school zone (通学区域)", "Public schools are set by your address. Your city's website or the board of education shows the school.");
+      put("steps", "Next", "Apply at the city or board of education", "For foreign children, the city sends a guide or an application form. In Yokohama, the guide comes in early September. You need to apply to get a place.");
+      put("steps", "Next", "Get the school notice and go to the health check", "Missing the check does not stop entry in Yokohama, but call the school.");
+    } else if (mode === "move") {
+      put("steps", "First", "Moving-in notice at the city office", "Bring the residence card.");
+      put("steps", "Next", "Apply at the board of education", "You get the entrance permit for foreign pupils (外国人児童生徒入学許可書), on the spot or by mail.");
+      put("steps", "Then", "Meet the school", "The school asks about the child's school history, health, allergies, Japanese level and how you will contact each other.");
+    }
+    if (money) put("steps", "Money", "Ask about school expense help (就学援助)", "For school supplies, trips and lunch, if money is tight. Yokohama: the form comes from the school. Families on the single-parent allowance are named as eligible.");
+
+    if (mode === "new") {
+      put("papers", "Apply", "The entry guide (入学案内), or the child's residence card", "Yokohama asks for one of these, or a special permanent resident certificate.");
+      put("papers", "Health check", "Notice, health questionnaire, indoor shoes", "Yokohama: notice, questionnaire, indoor shoes for child and parent, a bag for outdoor shoes, a pen, a handkerchief.");
+    } else if (mode === "move") {
+      put("papers", "City office", "Residence card (each family member)", "For the moving-in notice.");
+      put("papers", "School", "Entrance permit for foreign pupils", "From the board of education.");
+      put("papers", "School", "Papers from the school abroad", "For example a certificate of enrollment and a transcript (MEXT guide).");
+    }
+    if (money) put("papers", "Money", "Income proof", "Yokohama checks household income from the tax certificate (課税・非課税証明書).");
+
+    warn.push("- Foreign children are not required to go to school by Japanese law, so the city may not enroll your child unless you apply.");
+    if (mode === "new") warn.push("- The class is set by the birth date. A child born April 1 starts with the year above.");
+    if (jp) warn.push("- Ask the board of education about Japanese support. MEXT says some cities let you change to a school with Japanese classes, and a lower grade for a while is possible.");
+    if (!pub) warn.push("- Private and international schools have their own dates and fees. Yokohama asks you to tell the ward office after you are accepted (bring the acceptance letter).");
+    warn.push("- Dates marked Yokohama are an example. Your city may use other dates.");
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My school plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("bd").value = "2020-10-05"; $("st").value = "here"; $("pub").checked = true; $("money").checked = true; $("jp").checked = true;
+    make(new Date(2026, 6, 1));
+  }
+})();
+</script>
+</body>
+</html>
