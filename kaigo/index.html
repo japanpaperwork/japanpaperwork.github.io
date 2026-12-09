@@ -161,8 +161,9 @@
     }
 
     if (res !== "short") {
-      put("time", ym(s40y, s40m), "Start: first nursing care insurance month", "The month with the day before your 40th birthday (" + fmt(d40) + ").");
-      if (ins === "kyokai" || ins === "kumiai") {
+      if (nowIdx < i65) put("time", ym(s40y, s40m), "Start: first nursing care insurance month", "The month with the day before your 40th birthday (" + fmt(d40) + ").");
+      if (nowIdx >= i65) { /* already 65+: only the stop and the city */ }
+      else if (ins === "kyokai" || ins === "kumiai") {
         if (when === "next") put("time", ym(s40y, s40m + 1) + " pay", "First pay slip with the 介護保険 line (likely)", "Your company takes last month's premium from this month's pay, so the " + MON[new Date(s40y, s40m, 1).getMonth()] + " premium shows on the next month's slip.");
         else if (when === "same") put("time", ym(s40y, s40m) + " pay", "First pay slip with the 介護保険 line (likely)", "Your company takes this month's premium from this month's pay.");
         else put("time", ym(s40y, s40m) + " or " + ym(s40y, s40m + 1) + " pay", "First pay slip with the 介護保険 line", "It depends on whether your company takes this month's or last month's premium. Ask HR.");
