@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Used Car in Japan: Shaken &amp; Name Change Planner | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bought a used car in Japan: name change and shaken dates</h1>
+  <p class="lead">For people in Japan who just bought (or are about to buy) a used car. Enter the car type, who you bought it from, the purchase date and the shaken expiry date. You get the deadline for the name change, the shaken window, what to bring and who usually does what. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The car</h2>
+    <label class="f" for="type">Car type<span class="hint">Yellow number plate (private) = kei car. White plate = regular car.</span></label>
+    <select id="type">
+      <option value="reg">Regular car (white plate, 登録自動車)</option>
+      <option value="kei">Kei car (yellow plate, 軽自動車)</option>
+    </select>
+    <label class="f" for="from">Who did you buy it from?</label>
+    <select id="from">
+      <option value="dealer">A car dealer / used car shop</option>
+      <option value="person">A person (friend, coworker, someone leaving Japan)</option>
+    </select>
+    <label class="f" for="buy">Date you got the car (purchase / handover)</label>
+    <input type="date" id="buy" value="2027-01-10">
+  </div>
+
+  <div class="card">
+    <h2>2. The shaken</h2>
+    <label class="f" for="exp">Shaken expiry date (有効期間の満了する日)<span class="hint">On the sticker on the windshield (検査標章), or on the old paper certificate. The new IC-card certificate does not show it on the front.</span></label>
+    <input type="date" id="exp" value="2027-03-20">
+    <label class="f" for="park">Parking place</label>
+    <select id="park">
+      <option value="rent">A rented parking space</option>
+      <option value="own">My own land / my house</option>
+      <option value="none">Not decided yet</option>
+    </select>
+  </div>
+  <button id="make" type="button">Make my plan</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your plan</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Dates in order</h3>
+    <div id="time"></div>
+    <h3>Who does what</h3>
+    <div id="who"></div>
+    <h3>What to bring</h3>
+    <div id="bring"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Ministry of Land, Infrastructure, Transport and Tourism (the 2-month shaken window from April 2025, validity periods, the electronic car certificate and sticker, the name change papers, liability insurance), the Road Transport Vehicle Act (Articles 12, 13, 58, 67, 108 on e-Gov), the Light Motor Vehicle Inspection Organization (kei name change, updated December 2026), the National Police Agency and the Tokyo Metropolitan Police (garage certificate, 2 km rule, kei notice areas) and the regional transport bureaus (temporary operation permit), checked December 2026. Rules and papers can differ by office. Not legal advice. Please confirm with the office, the police station or your dealer.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function $(id) { return document.getElementById(id); }
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function parse(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  // Same day N months earlier; if that day does not exist, the last day of that month.
+  function monthsBefore(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() - n, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function make() {
+    ["time","who","bring"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    $("err").hidden = true;
+    if (!$("buy").value || !$("exp").value) { $("err").textContent = "Please enter both dates."; $("err").hidden = false; $("result").hidden = true; return false; }
+    var type = $("type").value, from = $("from").value, park = $("park").value;
+    var buy = parse($("buy").value), exp = parse($("exp").value);
+    var reg = type === "reg";
+    var due = addDays(buy, 15);
+    var open = monthsBefore(exp, 2);
+    var office = reg ? "the Transport Bureau office (運輸支局 / 自動車検査登録事務所) for the area of your address" : "the Light Motor Vehicle Inspection Organization office (軽自動車検査協会) for your area";
+    var warn = [], vt, vs;
+    var expired = exp < buy;
+
+    if (expired) {
+      vt = "The shaken had already expired when you got the car.";
+      vs = "You cannot drive it on public roads as it is. To drive it to an inspection, ask your city office about a temporary operation permit (臨時運行許可, temporary plates). Do the name change and the inspection together.";
+    } else {
+      vt = "Name change by " + fmt(due) + ". Shaken between " + fmt(open) + " and " + fmt(exp) + ".";
+      vs = "The name change is due within 15 days of getting the car. You can take the next shaken from 2 months before the expiry date, and the next validity still counts from the old expiry date.";
+    }
+
+    // Timeline
+    if (reg) put("time", "First", "Garage certificate (車庫証明) from the police", "Needed for the name change when the car's base address changes, in the areas where the rule applies (most cities). Apply at the police station for the parking place. The space must be within 2 km of your home." + (park === "none" ? " Find a parking space first." : "") + (park === "own" ? " Your own land counts as a parking place too." : ""));
+    if (!reg) put("time", "Ask", "Kei car: parking notice (保管場所届出) in some areas", "Kei cars need a notice, not a certificate, and some areas need nothing. Ask the police station for the parking place. The space must be within 2 km of your home.");
+    put("time", fmt(buy), "You got the car", "");
+    if (!expired) put("time", "By " + fmt(due), reg ? "Name change (移転登録)" : "Name change (自動車検査証の変更記録)", "Within 15 days, at " + office + ".");
+    if (!expired) put("time", "From " + fmt(open), "Shaken window opens", "From 2 months before the expiry date. The next period still counts from " + fmt(exp) + ".");
+    if (!expired) put("time", "Until " + fmt(exp), "Last day of the current shaken", "After this day you cannot drive the car on roads.");
+    if (expired) put("time", "Before driving", "Temporary operation permit (臨時運行許可)", "From the city office or the Transport Bureau, only for the trip to the inspection. Liability insurance (自賠責) must cover those days.");
+    put("time", "Every year", "Car tax bill in May", reg ? "Sent to the owner as of April 1 (自動車税)." : "Sent to the owner as of April 1 (軽自動車税, from the city).");
+
+    // Who does what
+    if (from === "dealer") {
+      put("who", "Dealer", "Most dealers do the name change for you", "Ask if the price includes the registration fee (登録代行) and the garage certificate. Ask for the date the new certificate will be ready.");
+      put("who", "You", "Give the papers the dealer asks for", reg ? "For example your inkan certificate (印鑑証明書) and a power of attorney (委任状) so they can apply for you. Ask who gets the garage certificate." : "For example your 住民票 (without My Number) or inkan certificate, and a request form (申請依頼書) so they can apply for you.");
+    } else {
+      put("who", "Seller", "The seller gives you the papers", reg ? "The car certificate, a transfer certificate (譲渡証明書) with the seller's registered seal, and the seller's inkan certificate (within 3 months)." : "The original car certificate (a copy is not accepted). Ask the kei office what the seller must sign.");
+      put("who", "You", "You (or an agent) apply within 15 days", "If the seller is leaving Japan, get the papers before they go.");
+    }
+
+    // Bring
+    if (reg) {
+      ["Car certificate (自動車検査証), still valid", "Transfer certificate (譲渡証明書), seller's registered seal", "Seller's inkan certificate (印鑑証明書), within 3 months", "Your inkan certificate (印鑑証明書), within 3 months", "Garage certificate (自動車保管場所証明書), if needed", "Application (申請書, OCR form 1) and fee form (手数料納付書) with stamps", "Power of attorney (委任状), if someone applies for you"].forEach(function (x) { put("bring", "", x, ""); });
+    } else {
+      ["Original car certificate (自動車検査証), no copies", "住民票 (without My Number) or inkan certificate, within 3 months", "Application (軽第1号様式), at the office", "Request form (申請依頼書), if someone applies for you", "Fee: none for the kei name change"].forEach(function (x) { put("bring", "", x, ""); });
+    }
+    put("bring", "", "If your office area is different from the old one: the plates", "When the office area changes, the number plates change too. Ask the office what to bring.");
+
+    warn.push("- 15 days is the legal deadline. If the seller keeps the name, the car tax and other notices go to them.");
+    warn.push("- Shaken: from 2 months before the expiry date (since April 2025). Earlier than that, you lose the time left on the current period.");
+    warn.push("- The expiry date is not printed on the new IC-card certificate. Look at the back of the windshield sticker or use the official viewer app.");
+    warn.push("- Liability insurance (自賠責) must be valid. Driving without it, or with an expired shaken, is a crime. For the shaken, it must cover the whole new period.");
+    if (from === "person") warn.push("- From a person: check the car certificate shows the seller as the owner. If a loan company is the owner (所有者), ask them first.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My used car plan\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("type").value = "reg"; $("from").value = "person"; $("buy").value = "2027-01-10"; $("exp").value = "2027-03-20"; $("park").value = "rent";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
