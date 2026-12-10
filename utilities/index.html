@@ -76,7 +76,7 @@
 
   <div class="card">
     <h2>2. Gas and building</h2>
-    <label class="f" for="gas">Gas at the new home<span class="hint">Ask the real estate or management company if you are not sure.</span></label>
+    <label class="f" for="gas">Gas at the new home<span class="hint">Leaving Japan: the gas at your home now. Ask the real estate or management company if you are not sure.</span></label>
     <select id="gas">
       <option value="city">City gas (都市ガス)</option>
       <option value="lp">Propane / LP gas (プロパンガス)</option>
@@ -161,8 +161,8 @@
     // Who to call
     put("who", "Electricity", bulk ? "Ask the management company first" : "The electricity company (小売電気事業者)", bulk ? "If the whole building has one electricity contract, the building's rules decide. The Agency for Natural Resources and Energy says to ask the management association." : (leave ? "Tell your current company the stop day." : "Old home: tell your company the stop day. New home: a contract with an electricity company is needed, even for a short time (Agency for Natural Resources and Energy). You can keep your company if it serves the new area, or choose another."));
     put("who", "Water", bulk ? "The owner or management company" : "The water bureau of each city (水道局)", bulk ? "Saitama and Fukuoka say: if water is contracted for the whole building, ask the owner or management company, not the water bureau." : (leave ? "Tell the water bureau the stop day." : "Moving to another city: stop with the old city's water bureau, start with the new city's. Most take the web or phone. Saitama and Yokohama say you usually do not need to be home for the start."));
-    if (gas === "city" || gas === "unknown") put("who", "Gas", "The gas company of each area", gas === "unknown" ? "First find out if the new home has city gas or LP gas. Sendai says a room may have another company's propane: ask the real estate or management company." : "Stop at the old home and open at the new home. The opening needs a visit with someone present.");
-    if (gas === "lp") put("who", "Gas", "The LP gas company of the building", "Not the city gas company. Ask the real estate or management company which one.");
+    if (gas === "city" || gas === "unknown") put("who", "Gas", "The gas company of each area", gas === "unknown" ? "First find out if the home has city gas or LP gas. Sendai says a room may have another company's propane: ask the real estate or management company." : (leave ? "Tell the gas company your stop day. Sendai: no need to be home unless auto-lock, a meter inside, or cash payment on the day." : "Stop at the old home and open at the new home. The opening needs a visit with someone present."));
+    if (gas === "lp") put("who", "Gas", "The LP gas company of the building", leave ? "Tell it your stop day. If you do not know the company, ask the real estate or management company." : "Not the city gas company. Ask the real estate or management company which one.");
     if (gas === "none" && !leave) put("who", "Gas", "No gas at the new home", "Only stop the gas at the old home (if it had gas).");
 
     if (lock) warn.push("- Auto-lock or a meter inside: the worker needs to get in. Sendai asks for someone present at the stop too in this case. Yokohama says the water start may need someone present.");
