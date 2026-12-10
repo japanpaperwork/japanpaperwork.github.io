@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Accident or Traffic Ticket in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accident or traffic ticket in Japan: what to do and by when</h1>
+  <p class="lead">For people in Japan who just had a traffic accident or got a ticket from the police. Choose what happened and the date. You get what to do in order, the deadlines as dates, the papers to keep and where to ask. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. What happened</h2>
+    <label class="f" for="what">Choose one</label>
+    <select id="what">
+      <option value="prop">Accident: only cars or things were damaged</option>
+      <option value="inj">Accident: someone was hurt (you or another person)</option>
+      <option value="blue">I got a blue ticket (交通反則告知書)</option>
+      <option value="red">I got a red ticket (告知票) / told to come on a set day</option>
+    </select>
+    <label class="f" for="day">Date it happened (or the date on the ticket)</label>
+    <input type="date" id="day" value="2027-01-15">
+  </div>
+
+  <div class="card" id="accbox">
+    <h2>2. The accident</h2>
+    <label class="f" for="role">Your side</label>
+    <select id="role">
+      <option value="hit">I was hit / I am the injured side</option>
+      <option value="caused">I may have caused it</option>
+      <option value="unsure">Not sure yet</option>
+    </select>
+    <label class="f" for="rep">Was it reported to the police?</label>
+    <select id="rep">
+      <option value="yes">Yes, the police came or I reported it</option>
+      <option value="no">Not yet</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. Your vehicle</h2>
+    <label class="f" for="veh">You were on / in</label>
+    <select id="veh">
+      <option value="car">A car or motorbike</option>
+      <option value="bike">A bicycle</option>
+      <option value="walk">On foot (I was a pedestrian)</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>What to do, in order</h3>
+    <div id="time"></div>
+    <h3>Papers to keep</h3>
+    <div id="keep"></div>
+    <h3>Where to ask</h3>
+    <div id="ask"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Road Traffic Act (Articles 72 and 119 on e-Gov), the Japan Safe Driving Center (accident certificate), the Ministry of Land, Infrastructure, Transport and Tourism (compulsory liability insurance, claims and the 3-year limit), the National Police Agency (the traffic violation notice system, bicycles from April 2026), the Tokyo Metropolitan Police (paying the fine, red tickets, points, 110 interpreters), and the free consultation services (N-TACC, JCSTAD, Tokyo, Houterasu), checked December 2026. Rules and steps can differ by prefecture. Not legal advice. Please confirm with the police, your insurer or a consultation service.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function $(id) { return document.getElementById(id); }
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function parse(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addYears(d, n) { var y = d.getFullYear() + n, m = d.getMonth(), last = new Date(y, m + 1, 0).getDate(); return new Date(y, m, Math.min(d.getDate(), last)); }
+  var lines = [];
+  function put(box, date, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = date;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (date ? date + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function sync() { var w = $("what").value; $("accbox").hidden = !(w === "prop" || w === "inj"); }
+  function make() {
+    ["time","keep","ask"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    $("err").hidden = true;
+    if (!$("day").value) { $("err").textContent = "Please enter the date."; $("err").hidden = false; $("result").hidden = true; return false; }
+    var what = $("what").value, role = $("role").value, rep = $("rep").value, veh = $("veh").value;
+    var day = parse($("day").value);
+    var acc = what === "prop" || what === "inj";
+    var warn = [], vt, vs;
+
+    if (acc) {
+      var yrs = what === "inj" ? 5 : 3;
+      var certEnd = addYears(day, yrs);
+      if (rep === "no") {
+        vt = "Report it to the police now (110, or the nearest police station).";
+        vs = "The driver must report every accident, including ones where only things were damaged. Without a police report, the accident certificate cannot be issued.";
+      } else {
+        vt = "Accident certificate: you can get it until about " + fmt(certEnd) + ".";
+        vs = (what === "inj" ? "Injury accidents: 5 years." : "Accidents with only damage: 3 years.") + " After that, it is in principle not issued.";
+      }
+      put("time", "On the spot", "Stop, help anyone hurt, make the road safe", "The Road Traffic Act asks the people in the vehicle to stop at once, help the injured and prevent danger on the road.");
+      put("time", "On the spot", "Report to the police: 110", "Tell them the date and place, how many people are hurt and how badly, what was damaged, and what you did. If you cannot speak Japanese, 110 connects through an interpreter center.");
+      put("time", "On the spot", "Do not agree to settle (示談) there", "The Tokyo Metropolitan Police warn: never settle at the scene, even if pressed. Call 110.");
+      if (what === "inj" || role === "hit") put("time", "Soon", "See a doctor if you are hurt", "Keep the receipts and papers from the hospital. They are needed for insurance claims.");
+      put("time", "Within " + yrs + " years (until about " + fmt(certEnd) + ")", "Accident certificate (交通事故証明書)", "From the Japan Safe Driving Center (自動車安全運転センター). 1,000 yen. By post office form (about 10 days by mail), at a center office, or online. Only for accidents reported to the police.");
+      if (what === "inj") {
+        var limit = addYears(day, 3);
+        put("time", "Within 3 years (injury: counted from " + fmt(addDays(day, 1)) + ")", "Compulsory insurance (自賠責) claim", "If the injured side cannot get paid by the other side, they can claim directly from the insurer of the vehicle that caused it (被害者請求). The 3 years start the day after the accident for injuries; later for after-effects or death.");
+      }
+      put("keep", "", "The police station and the officer's name", "");
+      put("keep", "", "The other side's name, contact and vehicle number", "");
+      put("keep", "", "Photos of the place and the damage", "");
+      if (what === "inj") put("keep", "", "Hospital papers and receipts", "");
+      put("keep", "", "Your insurance papers (自賠責 certificate, and your own policy if any)", veh === "car" ? "Carrying the 自賠責 certificate is required when driving." : "");
+      put("ask", "", "Your own insurance company", "If you have car, bicycle or personal liability insurance, call them early.");
+      put("ask", "", "N-TACC (日弁連交通事故相談センター), free", "Lawyers' consultation. Phone 0120-078325, weekdays 10:00-19:00. Face-to-face at 154 places, in principle up to 5 times free.");
+      put("ask", "", "JCSTAD (交通事故紛争処理センター), free", "Legal consultation and settlement help for car accident damages. Booking by phone.");
+      put("ask", "", "Your prefecture's or city's traffic accident consultation", "For example Tokyo: 03-5320-7733, weekdays 9:00-17:00.");
+      put("ask", "", "Houterasu multilingual line", "0570-078377, weekdays 9:00-17:00, with interpreters. The service is free; the call is not.");
+      warn.push("- Not reporting the accident is a crime (up to 3 months' imprisonment or a fine of up to 50,000 yen).");
+      warn.push("- No police report means no accident certificate. Insurers usually ask for it.");
+      warn.push("- Compulsory insurance (自賠責) pays only for injury and death, not for damage to cars or things.");
+      if (role !== "hit") warn.push("- If you caused it, points can also be added to your license, and the police may contact you later.");
+    } else if (what === "blue") {
+      var due = addDays(day, 7);
+      vt = "Pay the fine (反則金) by " + fmt(due) + ".";
+      vs = "Within 7 days, counted from the day after you got the ticket. Pay with the payment slip at a bank, shinkin bank or post office. If you pay, the case does not go to court.";
+      put("time", fmt(day), "You got the blue ticket and a payment slip", "The ticket shows the violation and the amount.");
+      put("time", "By " + fmt(due), "Pay at a bank or post office (仮納付)", "Bring the payment slip (納付書) and the money.");
+      put("time", "If you missed it", "Get a new slip, or wait for the mailed one", "In Tokyo: go to the traffic notice center for a new slip, or a slip arrives by mail about 40 days after the ticket, with the mailing cost added (通告).");
+      put("time", "Then", "Pay within 10 days of the notice (本納付)", "If you still do not pay, it moves to the normal criminal procedure.");
+      put("keep", "", "The ticket (告知書) and the payment receipt", "");
+      put("ask", "", "The police station or traffic notice center named on the ticket", "");
+      warn.push("- Signing the statement part of the ticket is voluntary, not forced (National Police Agency).");
+      if (veh === "car") warn.push("- Points: violations in the last 3 years are added up. With no past suspension, 6-14 points means a suspension and 15 or more a cancellation.");
+      if (veh === "bike") warn.push("- Bicycles: blue tickets apply since April 1, 2026, to riders 16 and older.");
+    } else {
+      vt = "Go to the place on the ticket on the set day.";
+      vs = "A red ticket is the criminal procedure, not the blue-ticket fine. In Tokyo, the police, the prosecutor and the court handle it on that day, and you pay the fine. It takes about 2 hours.";
+      put("time", fmt(day), "You got the red ticket (交通切符)", "Check the date, time and place written on it.");
+      put("time", "The set day", "Police questioning, then the prosecutor, then a summary order (略式命令)", "Then you pay the fine. If you have questions about the day, call the number on the ticket.");
+      put("time", "Later", "License suspension or cancellation: a separate letter", "In Tokyo, the license headquarters for your area tells you separately.");
+      put("keep", "", "The red ticket and anything the police gave you", "");
+      put("ask", "", "The office written on the ticket", "");
+      put("ask", "", "Houterasu multilingual line", "0570-078377, weekdays 9:00-17:00, with interpreters.");
+      warn.push("- Do not skip the set day. Call the office first if you cannot go.");
+      if (veh === "car") warn.push("- Points: with no past suspension in 3 years, 6-14 points means a suspension, 15 or more a cancellation.");
+    }
+    if (veh === "car") warn.push("- Every car and motorbike must have compulsory insurance (自賠責). Driving without it: up to 1 year's imprisonment or 500,000 yen.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My accident or ticket check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("what").addEventListener("change", sync);
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  sync();
+  if (DEMO) {
+    $("what").value = "inj"; $("day").value = "2027-01-15"; $("role").value = "hit"; $("rep").value = "yes"; $("veh").value = "car";
+    sync(); make();
+  }
+})();
+</script>
+</body>
+</html>
