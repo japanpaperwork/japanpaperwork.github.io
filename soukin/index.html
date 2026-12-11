@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sending Money Abroad from Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sending money abroad from Japan: checker</h1>
+  <p class="lead">For foreign residents who send money from Japan to another country: to family, to their own account back home, or to pay a bill. Answer a few questions. You get what the bank or service is likely to check, what to bring, the papers for large amounts, and what to watch out for. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. How you send</h2>
+    <label class="f" for="how">How will you send it?</label>
+    <select id="how">
+      <option value="bank">A bank (or Japan Post Bank)</option>
+      <option value="fund">A money transfer service / app (資金移動業者)</option>
+      <option value="unknown">A person or shop that "sends it cheaply", I'm not sure it is registered</option>
+      <option value="cash">I will carry the cash myself when I fly</option>
+    </select>
+    <label class="f" for="amt">How much at one time?<span class="hint">Count the yen amount of one transfer (or the cash you carry).</span></label>
+    <select id="amt">
+      <option value="s">100,000 yen or less</option>
+      <option value="m">More than 100,000 yen, up to 1,000,000 yen</option>
+      <option value="l">More than 1,000,000 yen, up to 30,000,000 yen</option>
+      <option value="xl">More than 30,000,000 yen</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. You and the money</h2>
+    <label class="f" for="id">Your residence card<span class="hint">The card the bank or service will look at.</span></label>
+    <select id="id">
+      <option value="ok">Valid, and it shows my current address</option>
+      <option value="old">My new address or new period of stay is not on it yet</option>
+    </select>
+    <label class="f" for="mn">Can you show your My Number (individual number)?<span class="hint">My Number card, or another paper that shows the 12-digit number.</span></label>
+    <select id="mn"><option value="yes">Yes</option><option value="no">No / not sure</option></select>
+    <label class="f" for="why">What is the money for?</label>
+    <select id="why">
+      <option value="family">Living costs for my family</option>
+      <option value="own">Moving my own savings to my own account abroad</option>
+      <option value="pay">Paying a bill or school fee abroad</option>
+      <option value="other">Someone else asked me to send their money</option>
+    </select>
+    <label class="f" for="src">Where does the money come from?</label>
+    <select id="src">
+      <option value="salary">My salary or savings in Japan</option>
+      <option value="other">Something else (selling a car, a gift, a loan...)</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Steps in order</h3>
+    <div id="steps"></div>
+    <h3>Bring</h3>
+    <div id="bring"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note" id="src-note">A first guide based on the National Tax Agency (overseas remittance report, 2026), the overseas remittance reporting law (Act No. 110 of 1997, e-Gov), the National Police Agency JAFIC overview (August 2026), the Japanese Bankers Association Q&amp;A, the Financial Services Agency (customer information page, updated June 2026; transfer service types, November 2026), the Ministry of Finance (remittance FAQ; sanctions leaflet, July 2025), the Bank of Japan (payment reports) and Japan Customs (carrying means of payment), checked December 2026. Banks and services have their own forms and questions. Please ask your bank or service.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function v(id) { return $(id).value; }
+  function make() {
+    ["steps","bring"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var how = v("how"), amt = v("amt"), warn = [], vt, vs;
+    var big = (amt === "l" || amt === "xl");
+    if (how === "unknown") {
+      vt = "Stop: check the sender is a bank or a registered service first.";
+      vs = "The Ministry of Finance says only banks, and companies registered as funds transfer service providers (資金移動業者), may do remittance as a business. Look the company up on the Financial Services Agency's registered list. If it is not there, do not hand over money.";
+    } else if (how === "cash") {
+      vt = big ? "Declare the cash at customs when you leave." : "Under the customs line, but keep the numbers in mind.";
+      vs = big ? "Japan Customs: cash (yen or foreign), cheques and securities over 1,000,000 yen in total must be declared on the \"Declaration of Carrying of Means of Payment, etc.\" when you leave Japan." : "Japan Customs asks for a declaration when cash, cheques and securities together go over 1,000,000 yen (100,000 yen if you go to North Korea).";
+    } else if (how === "fund" && big) {
+      vt = "Too big for many apps: check the service type.";
+      vs = "The Financial Services Agency sorts transfer services into 3 types. Type 2 can send up to 1,000,000 yen at one time and Type 3 up to 50,000 yen. Only Type 1 has no limit. A bank may be the simpler route for this amount.";
+    } else if (amt === "xl") {
+      vt = "Bank transfer: ID, a notice form with your My Number, and a payment report.";
+      vs = "Over 1,000,000 yen, the bank reports the transfer to the tax office and asks you for a notice form (告知書). Over 30,000,000 yen, a payment report to the Ministry of Finance is needed. The Bank of Japan says paper reports go through the bank within 10 days.";
+    } else if (amt === "l") {
+      vt = "Expect ID, a few questions and a notice form with your My Number.";
+      vs = "Over 1,000,000 yen, the bank reports the transfer to the tax office. You fill in a notice form (告知書) with your name, address, My Number and the reason for the transfer, and show a paper that proves them.";
+    } else if (amt === "m") {
+      vt = "Expect an ID check and questions about the purpose.";
+      vs = "The Japanese Bankers Association says a cash transfer over 100,000 yen needs an ID check. Banks also check your occupation and the purpose of the transfer. No tax office report at this size (that starts over 1,000,000 yen).";
+    } else {
+      vt = "A small transfer: usually the simplest case.";
+      vs = "The ID check for cash transfers starts over 100,000 yen (Japanese Bankers Association). A bank or service can still ask about you and the purpose, and checks every transfer against sanctions lists.";
+    }
+
+    // steps
+    if (how === "unknown") {
+      put("steps", "First", "Search the FSA list of registered funds transfer service providers", "資金移動業者登録一覧. A bank is the other legal route.");
+    }
+    if (v("id") === "old") put("steps", "Before you go", "Update your residence card", "The ID must be valid on the day and match your details. Address changes go to the city office; tell the bank or service too.");
+    if (how === "bank" || how === "fund" || how === "unknown") {
+      put("steps", "Before", "Get the recipient's details right", "Full name as on the account, the bank name, the account number, and the SWIFT code or bank address if asked.");
+      put("steps", "At the counter or in the app", "Answer: who you are, your job, the purpose", "Name, address, date of birth, occupation and purpose are the items banks check (JAFIC).");
+      if (big && how !== "fund") put("steps", "Over 1,000,000 yen", "Fill in the notice form (告知書)", "Name, address, My Number and the reason. Sending from your own account at that bank can be an exception in the law. Ask the bank.");
+      if (amt === "xl" && how !== "fund") put("steps", "Over 30,000,000 yen", "Payment report (支払報告書)", "Paper through the bank within 10 days, or online to the Bank of Japan within 20 days. Ask the bank which applies to you.");
+      put("steps", "After", "Keep the receipt and reply to bank letters", "The FSA asks customers to answer letters titled お客様情報確認 or お取引目的確認.");
+    } else {
+      put("steps", "Before you fly", big ? "Get the declaration form" : "Count everything you carry", big ? "Declaration of Carrying of Means of Payment, etc. (Japan Customs)." : "Cash, cheques and securities count together.");
+      if (big) put("steps", "At departure", "Hand in the declaration at customs", "");
+    }
+
+    // bring
+    if (how !== "cash") {
+      put("bring", "ID", "Your residence card (the original)", "My Number card, passport or driver's license also count. Copies are not accepted (Japanese Bankers Association).");
+      if (big && how !== "fund") put("bring", "My Number", v("mn") === "yes" ? "Your My Number card or a paper showing the number" : "Get a paper that shows your My Number first", v("mn") === "yes" ? "The bank checks the notice form against it." : "A copy of the resident record (住民票) with the number is one way, from the city office. Ask the bank which paper it accepts.");
+      put("bring", "Details", "Recipient name, bank, account number", "And your answer for the purpose: " + ({family:"family living costs", own:"moving my own savings", pay:"paying a bill or fee", other:"see the warning below"})[v("why")] + ".");
+      if (amt === "xl" || (amt === "l" && v("src") === "other")) put("bring", "Maybe", "A paper showing where the money came from", "JAFIC lists checks of assets and income for high-risk transfers over 2,000,000 yen, for example a withholding slip, tax return or passbook.");
+    } else {
+      put("bring", "Customs", big ? "The declaration form, filled in" : "Nothing extra under the line", "");
+    }
+
+    // warnings
+    if (v("why") === "other") warn.push("- Sending other people's money for them, often, is how unregistered remittance works. Only banks and registered services may do remittance as a business (Ministry of Finance). Ask the bank before you agree.");
+    if (v("src") === "other") warn.push("- Money from a sale, gift or loan: keep the contract or receipt. The bank may ask about the transfer and ask for related papers.");
+    warn.push("- If the details do not match or are not enough, the transfer may be delayed or may not go through (Ministry of Finance leaflet on sanctions checks).");
+    warn.push("- Transfers to North Korea, and to people on sanctions lists, are blocked. Some Russia and Belarus transfers need permission.");
+    warn.push("- Banks never ask for your PIN or online banking password (FSA). Calls or messages that do are scams.");
+    if (how === "fund") warn.push("- Check the service on the FSA registered list and check its type and limit in the app.");
+    warn.push("- Fees, rates and forms differ by bank and service. This page is a first check, not the bank's decision.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My money transfer check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("how").value = "bank"; $("amt").value = "l"; $("id").value = "ok"; $("mn").value = "no";
+    $("why").value = "own"; $("src").value = "salary";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
