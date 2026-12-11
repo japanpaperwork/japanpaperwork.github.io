@@ -171,7 +171,7 @@
     if (v("prev") === "no" || v("ten") === "yes") {
       put("steps", "所得税", "Income tax: the monthly-table method", v("prev") === "no" ? "No normal pay in the month before: the law uses the monthly tax table on 1/6 of the bonus (1/12 if it covers more than 6 months), then multiplies." : "Bonus over 10 times last month's pay: the law uses a special method with the monthly tax table.");
     } else {
-      put("steps", "所得税", "Income tax: the bonus rate table", "A rate from the bonus table, chosen by last month's normal pay and your number of dependents, times the bonus. " + (v("fuyo") === "yes" ? "Column 甲 (form given)." : "Without the dependents form, the higher 乙 column is used."));
+      put("steps", "所得税", "Income tax: the bonus rate table", "A rate from the bonus table, chosen by last month's normal pay and your number of dependents, times the bonus. " + (v("fuyo") === "yes" ? "Column 甲 (form given)." : "Without the dependents form, the 乙 column is used."));
     }
 
     // not on a bonus slip
@@ -180,7 +180,7 @@
     if (age === "u40" && ins) put("bring", "介護保険", "Nursing care insurance", "Starts at 40.");
 
     // warnings
-    if (v("fuyo") === "no") warn.push("- No dependents form at this company (e.g. it is your second job): income tax uses the 乙 column, which is higher. Ask payroll which column they used.");
+    if (v("fuyo") === "no") warn.push("- No dependents form at this company (e.g. it is your second job): income tax uses the 乙 column instead of 甲. Ask payroll which column they used.");
     if (st === "quit") warn.push("- Premiums were taken from a bonus in the month you quit? Ask payroll to check your loss date.");
     if (st === "ikukyu") warn.push("- Leave of 1 month or less over the bonus month end: the bonus premium is not waived. Check your leave dates with payroll.");
     if (amt > 0 && std > 1500000 && ins) warn.push("- Over 1,500,000 yen: kosei nenkin should use 1,500,000 yen. Two bonuses in one month are added together first.");
