@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>After a Cremation in Japan: Ashes and Permit Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+<style>
+  .chk { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: .95rem; }
+  .chk input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>After a cremation in Japan: ashes and permit checker</h1>
+  <p class="lead">For foreign residents handling the ashes (焼骨) of a family member after a cremation in Japan. Answer a few questions. You get which paper you need, who issues it, what to bring and the order of the steps, for putting the ashes in a grave, splitting them, moving them, or taking them abroad. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Where things are now</h2>
+    <label class="f" for="now">Where are the ashes now?</label>
+    <select id="now">
+      <option value="before">The cremation has not happened yet</option>
+      <option value="home">Cremated; the ashes are with us (home, temple, etc.)</option>
+      <option value="grave">Already in a grave or columbarium in Japan</option>
+    </select>
+    <label class="f" for="pm">The cremation permit (火葬許可証)<span class="hint">After the cremation, the crematorium writes the date and time on it, stamps it and gives it back. It is often in the urn box.</span></label>
+    <select id="pm">
+      <option value="have">We have it, with the crematorium's entry</option>
+      <option value="lost">Lost / cannot find it</option>
+      <option value="fh">The funeral home has it</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. What you plan</h2>
+    <label class="f" for="plan">What do you want to do with the ashes?</label>
+    <select id="plan">
+      <option value="grave">Put them in a grave in Japan (納骨)</option>
+      <option value="noko">Put them in a columbarium in Japan (納骨堂)</option>
+      <option value="bunkotsu">Split them: part to another place (分骨)</option>
+      <option value="kaiso">Move them from the current grave to another one (改葬)</option>
+      <option value="abroad">Take them to another country</option>
+      <option value="keep">Keep them for now, decide later</option>
+    </select>
+    <label class="f" for="user">Is the current grave in your name (you are the 墓地使用者)?<span class="hint">Only for moving ashes out of a grave.</span></label>
+    <select id="user"><option value="na">Not relevant</option><option value="yes">Yes</option><option value="no">No, someone else's</option></select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Steps in order</h3>
+    <div id="steps"></div>
+    <h3>Bring</h3>
+    <div id="bring"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Act on Graves and Burial (墓地、埋葬等に関する法律) and its Ordinance, and the pages of Kashiwa City (reissuing a lost permit, updated April 2026), Shinjuku City and Yokohama City (moving remains, 改葬), checked December 2026. Forms, fees and counters differ by city, grave and crematorium. Please check with them, and with your embassy and airline for travel abroad.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function v(id) { return $(id).value; }
+  function make() {
+    ["steps","bring"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = []; $("err").hidden = true; $("result").hidden = true;
+    var now = v("now"), pm = v("pm"), plan = v("plan"), user = v("user"), warn = [], vt, vs;
+    if (now === "grave" && (plan === "grave" || plan === "noko" || plan === "keep")) {
+      $("err").textContent = "The ashes are already in a grave. To move them to another grave or columbarium, choose \"Move them\" (改葬). To take part of them, choose \"Split them\"."; $("err").hidden = false; return false;
+    }
+    if (now !== "grave" && plan === "kaiso") {
+      $("err").textContent = "\"Move them\" (改葬) is for ashes already in a grave or columbarium. If the ashes are with you, choose the grave or columbarium you plan."; $("err").hidden = false; return false;
+    }
+    var lost = pm === "lost";
+    var moveOut = (now === "grave");
+
+    if (moveOut && plan === "bunkotsu") {
+      vt = "Paper you need: a split-ashes certificate (分骨証明書) from the current grave.";
+      vs = "The Ordinance says the manager of the grave or columbarium issues a paper showing the ashes are kept there, when you ask. The new place takes that paper.";
+    } else if (moveOut) {
+      vt = "Paper you need: a reburial permit (改葬許可証) from the city where the ashes are now.";
+      vs = "Moving ashes from one grave or columbarium to another needs the mayor's permit. You apply to the city or ward where the ashes are now, not where you live.";
+    } else if (plan === "bunkotsu") {
+      vt = "Papers you need: the stamped cremation permit, plus a split-ashes certificate (分骨証明書) for the second place.";
+      vs = "The Ordinance lets the crematorium issue a paper showing the cremation, for ashes split to another place. Ask the crematorium, ideally on the day.";
+    } else if (plan === "abroad") {
+      vt = "Keep the original stamped permit. The papers for travel depend on your country and the airline.";
+      vs = "Ask your embassy and the airline which papers they ask for, and in which language. The crematorium can issue a cremation proof (火葬済み証明書), as Kashiwa City's page shows.";
+    } else if (plan === "keep") {
+      vt = "Keep the stamped cremation permit safe. You need it later.";
+      vs = "A grave or columbarium in Japan may not take the ashes without it, so keep the original with the ashes.";
+    } else {
+      vt = "Paper you need: the cremation permit with the crematorium's entry.";
+      vs = "A " + (plan === "noko" ? "columbarium" : "grave") + " manager in Japan may not take ashes without it (Art. 14). The manager keeps the original for 5 years (Art. 16).";
+    }
+    if (lost && !moveOut) vs += "\nYours is lost: get it reissued first, at the city that accepted the death notice.";
+
+    if (now === "before") {
+      put("steps", "Before", "Cremation permit with the death notice", "The city that accepts the death notice issues it. No cremation within 24 hours of the death, except special cases.");
+      put("steps", "Cremation day", "The crematorium writes the date and time, signs, stamps", "And gives the permit back to the person who asked for the cremation. This is the paper for the grave.");
+      if (plan === "bunkotsu") put("steps", "Cremation day", "Ask the crematorium for a split-ashes certificate (分骨証明書)", "One for each extra place.");
+      if (plan === "abroad") put("steps", "Cremation day", "Ask what proof the crematorium can give", "For example a cremation proof (火葬済み証明書). Check with your embassy what it accepts.");
+    }
+    if (lost && !moveOut) {
+      put("steps", "First", "Look in the urn box, ask the funeral home", "Kashiwa City: before the cremation the funeral home often holds it; after, it is often in the urn box.");
+      put("steps", "If not found", "Ask the crematorium for a cremation proof (火葬済み証明書)", "Kashiwa City asks for 2 copies.");
+      put("steps", "Then", "Apply for reissue at the city of the death notice", "Only that city can reissue. Kashiwa: same day in principle, by mail about a week. Phone first.");
+    }
+    if (pm === "fh" && !moveOut) put("steps", "First", "Get the permit back from the funeral home", "Check it has the crematorium's entry.");
+    if (moveOut && plan !== "bunkotsu") {
+      put("steps", "1", "Get a place at the new grave or columbarium", "Shinjuku asks for the new grave's permit of use (使用許可証). Moving abroad: ask the city what it needs.");
+      put("steps", "2", "Current manager signs the burial proof (埋蔵証明)", "Often written on the application form itself.");
+      if (user === "no") put("steps", "3", "Get consent from the grave user (承諾書)", "Needed when the applicant is not the grave user (墓地使用者).");
+      put("steps", user === "no" ? "4" : "3", "Apply at the city where the ashes are now", "One form per person's ashes (Shinjuku). Yokohama: free, mail accepted.");
+      put("steps", "Then", "Show the permit at the old grave, hand it to the new one", "Yokohama: the old manager only sees it; the new manager receives it.");
+    } else if (moveOut) {
+      put("steps", "1", "Ask the current manager for a split-ashes certificate (分骨証明書)", "The Ordinance says the manager issues it when asked.");
+      put("steps", "2", "Hand it to the new grave or columbarium", "Together with their own forms.");
+    } else if (plan === "grave" || plan === "noko" || plan === "bunkotsu") {
+      put("steps", "When ready", "Hand the original permit to the " + (plan === "noko" ? "columbarium" : "grave") + " manager", "Make a copy for yourself first.");
+      if (plan === "bunkotsu") put("steps", "Second place", "Hand the split-ashes certificate to that place", "");
+    } else if (plan === "abroad") {
+      put("steps", "Before booking", "Ask your embassy or consulate", "Which papers, translations or seals your country asks for.");
+      put("steps", "Before booking", "Ask the airline", "How ashes may be carried and what they check.");
+    } else {
+      put("steps", "Now", "Keep the permit with the ashes", "Make a copy, keep the original.");
+    }
+
+    if (moveOut && plan !== "bunkotsu") {
+      put("bring", "City", "Reburial application (改葬許可申請書)", "With the burial proof, the new grave's permit of use, and consent if needed. Bring your ID.");
+    } else if (moveOut) {
+      put("bring", "New place", "Split-ashes certificate (分骨証明書)", "");
+    } else {
+      put("bring", "Grave / later", "Original stamped cremation permit", "Your city may call it 埋火葬許可証 or 火葬・埋葬許可証.");
+      if (lost) put("bring", "Reissue", "Reissue form + 2 cremation proofs", "Kashiwa City's list. Other cities may differ.");
+    }
+    if (plan === "abroad") put("bring", "Travel", "Whatever your embassy and airline list", "Keep copies of all papers.");
+
+    warn.push("- Make a copy of the stamped permit before you hand it over. The grave keeps the original for 5 years.");
+    warn.push("- Burying ashes outside a graveyard is not allowed (Art. 4). Scattering ashes is a separate topic: ask the city.");
+    if (moveOut) warn.push("- The permit comes from the city where the ashes are now, even if you live elsewhere.");
+    if (plan === "abroad") warn.push("- Rules differ by country and airline. This page cannot tell you what they accept.");
+    warn.push("- Breaking the permit rules can be fined (Art. 21: up to 20,000 yen, detention or a minor fine).");
+    warn.push("- Forms, fees and names differ by city. This page is a first check, not the city's decision.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My ashes and permit check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("now").value = "home"; $("pm").value = "lost"; $("plan").value = "grave"; $("user").value = "na";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
