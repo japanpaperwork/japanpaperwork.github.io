@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bonus Pay Slip Deductions in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bonus pay slip deductions in Japan: checker</h1>
+  <p class="lead">For employees in Japan who got a bonus (賞与) and want to know which deduction lines should be on the slip, and why. Answer a few questions. You get the lines to expect, the rules behind each one, and what to ask payroll. It does not work out yen amounts of tax or premiums. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The bonus</h2>
+    <label class="f" for="amt">Bonus before deductions (yen)<span class="hint">The total paid amount on the slip (総支給額). Optional.</span></label>
+    <input id="amt" type="number" inputmode="numeric" min="0" placeholder="e.g. 400000">
+    <label class="f" for="times">How many bonuses a year at your company?</label>
+    <select id="times">
+      <option value="few">1 to 3 times a year</option>
+      <option value="many">4 times or more a year</option>
+    </select>
+    <label class="f" for="prev">Did you get normal pay in the month before the bonus?</label>
+    <select id="prev">
+      <option value="yes">Yes</option>
+      <option value="no">No (new job, leave, etc.)</option>
+    </select>
+    <label class="f" for="ten">Is the bonus more than 10 times that month's pay?</label>
+    <select id="ten"><option value="no">No</option><option value="yes">Yes</option></select>
+  </div>
+
+  <div class="card">
+    <h2>2. You</h2>
+    <label class="f" for="age">Your age in the bonus month</label>
+    <select id="age">
+      <option value="u40">Under 40</option>
+      <option value="40">40 to 64</option>
+      <option value="65">65 or over</option>
+    </select>
+    <label class="f" for="ins">Are you in the company's health insurance and kosei nenkin?<span class="hint">Shakai hoken (社会保険). Your slip usually shows 健康保険 and 厚生年金.</span></label>
+    <select id="ins"><option value="yes">Yes</option><option value="no">No (NHI / national pension)</option></select>
+    <label class="f" for="koyo">Are you in employment insurance (雇用保険)?</label>
+    <select id="koyo"><option value="yes">Yes</option><option value="no">No / not sure</option></select>
+    <label class="f" for="fuyo">Did you give this company the dependents form (扶養控除等申告書)?<span class="hint">The yearly form about your family, given to your main employer.</span></label>
+    <select id="fuyo"><option value="yes">Yes</option><option value="no">No / not sure</option></select>
+    <label class="f" for="st">Your situation in the bonus month</label>
+    <select id="st">
+      <option value="work">Working as usual</option>
+      <option value="quit">I quit this month, before the last day</option>
+      <option value="quitlast">I quit on the last day of this month</option>
+      <option value="ikukyu">On childcare leave (育児休業)</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Lines to expect on the slip</h3>
+    <div id="steps"></div>
+    <h3>Not on a bonus slip</h3>
+    <div id="bring"></div>
+    <h3>Ask payroll if</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Japan Pension Service (bonus payment procedures and FAQ; kosei nenkin rate; childcare leave exemption from October 2022), the Japan Health Insurance Association (2026 rates), the Hello Work Tachikawa page on 2026 employment insurance rates, the Income Tax Act Art. 186 and the Labour Insurance Premium Collection Act Art. 2 (e-Gov), and the Hiroshima City resident tax page, checked December 2026. Health insurance rates differ by insurer and prefecture. Please ask your payroll team for your own slip.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  function yen(n) { return n.toLocaleString("en-US") + " yen"; }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function make() {
+    ["steps","bring"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [], vt, vs, st = v("st"), ins = v("ins") === "yes", age = v("age");
+    var amt = parseInt(v("amt"), 10); if (!(amt > 0)) amt = 0;
+    var std = Math.floor(amt / 1000) * 1000;
+    var noPrem = ins && (st === "quit" || st === "ikukyu");
+
+    if (v("times") === "many") {
+      vt = "Paid 4+ times a year: treated as normal pay for insurance.";
+      vs = "The Japan Pension Service says payments made 4 times or more a year are counted in the standard monthly pay (標準報酬月額), not as a bonus. Ask payroll how your company handles it.";
+    } else if (!ins) {
+      vt = "No social insurance lines from this bonus.";
+      vs = "Health insurance and kosei nenkin premiums on a bonus apply to members of the company's insurance. You pay NHI and national pension yourself, by bill. Income tax and, if you are a member, employment insurance can still be taken.";
+    } else if (st === "quit") {
+      vt = "Quit before the month ends: no pension or health premium on this bonus.";
+      vs = "The Japan Pension Service: a bonus paid in the month you lose your insurance status is not charged premiums. Your status is lost the day after your last day. For health insurance, a bonus paid before that day still counts toward the yearly 5.73 million yen total.";
+    } else if (st === "ikukyu") {
+      vt = "Childcare leave: the bonus premium can be waived, if the leave is long enough.";
+      vs = "For childcare leave that started from October 2022, the premium on a bonus is waived only when the leave covers the last day of the bonus month and runs for more than 1 month in a row (Japan Pension Service).";
+    } else {
+      vt = "Expect: pension, health" + (age === "40" ? ", nursing care" : "") + (v("koyo") === "yes" ? ", employment insurance" : "") + " and income tax.";
+      vs = st === "quitlast" ? "You quit on the last day, so your status is lost on the 1st of next month. The bonus in this month is charged as usual." : "The same premium rates as monthly pay apply, split half and half with your employer. Income tax uses a separate rate table for bonuses.";
+    }
+    if (ins && amt > 0) {
+      vs += "\nStandard bonus amount (under 1,000 yen cut off): " + yen(std) + ".";
+      if (std > 1500000) vs += " Kosei nenkin uses at most 1,500,000 yen per month.";
+    }
+
+    // lines to expect
+    var charged = ins && v("times") === "few" && !noPrem;
+    if (ins && v("times") === "few") {
+      put("steps", "厚生年金", charged ? "Kosei nenkin (pension)" : "Kosei nenkin: likely 0 this time", charged ? "18.3% of the standard bonus amount, split half and half. Cap: 1,500,000 yen per month. It also counts toward your future pension." : (st === "quit" ? "Bonus paid in the month you lose your status." : "Waived for qualifying childcare leave."));
+      put("steps", "健康保険", charged ? "Health insurance" : "Health insurance: likely 0 this time", charged ? "Rate set by your insurer (Kyokai kenpo: by prefecture). Cap: 5.73 million yen a year, April to March." : "Ask payroll to confirm.");
+      if (age === "40") put("steps", "介護保険", charged ? "Nursing care insurance (age 40 to 64)" : "Nursing care: likely 0 this time", charged ? "Added to health insurance. Kyokai kenpo rate from March 2026 pay: 1.62%, split half and half." : "");
+    }
+    if (v("koyo") === "yes") put("steps", "雇用保険", "Employment insurance", "Bonuses count as wages for labour insurance. Worker's share from April 2026, general business: 5/1,000 (construction and some other trades: 6/1,000).");
+    if (v("prev") === "no" || v("ten") === "yes") {
+      put("steps", "所得税", "Income tax: the monthly-table method", v("prev") === "no" ? "No normal pay in the month before: the law uses the monthly tax table on 1/6 of the bonus (1/12 if it covers more than 6 months), then multiplies." : "Bonus over 10 times last month's pay: the law uses a special method with the monthly tax table.");
+    } else {
+      put("steps", "所得税", "Income tax: the bonus rate table", "A rate from the bonus table, chosen by last month's normal pay and your number of dependents, times the bonus. " + (v("fuyo") === "yes" ? "Column 甲 (form given)." : "Without the dependents form, the higher 乙 column is used."));
+    }
+
+    // not on a bonus slip
+    put("bring", "住民税", "Resident tax", "Special collection is 12 monthly amounts, June to May. Hiroshima City: it is not taken from bonuses.");
+    if (age === "65" && ins) put("bring", "介護保険", "Nursing care insurance at 65+", "From 65 it is no longer part of the company health insurance premium. It is paid in a different way.");
+    if (age === "u40" && ins) put("bring", "介護保険", "Nursing care insurance", "Starts at 40.");
+
+    // warnings
+    if (v("fuyo") === "no") warn.push("- No dependents form at this company (e.g. it is your second job): income tax uses the 乙 column, which is higher. Ask payroll which column they used.");
+    if (st === "quit") warn.push("- Premiums were taken from a bonus in the month you quit? Ask payroll to check your loss date.");
+    if (st === "ikukyu") warn.push("- Leave of 1 month or less over the bonus month end: the bonus premium is not waived. Check your leave dates with payroll.");
+    if (amt > 0 && std > 1500000 && ins) warn.push("- Over 1,500,000 yen: kosei nenkin should use 1,500,000 yen. Two bonuses in one month are added together first.");
+    warn.push("- Your health insurance rate depends on the insurer (company union or Kyokai kenpo, and the prefecture).");
+    warn.push("- This page lists lines and rules. It does not work out your tax or premium in yen. Payroll and the tax office can.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My bonus slip check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("amt").value = "412500"; $("times").value = "few"; $("prev").value = "yes"; $("ten").value = "no";
+    $("age").value = "40"; $("ins").value = "yes"; $("koyo").value = "yes"; $("fuyo").value = "yes"; $("st").value = "work";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
