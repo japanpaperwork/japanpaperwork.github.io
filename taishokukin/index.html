@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retirement Allowance (Taishokukin) in Japan: Declaration Form Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Retirement allowance (taishokukin) in Japan: declaration form checker</h1>
+  <p class="lead">For employees in Japan who will get a retirement allowance (退職金) and were handed the declaration form (退職所得の受給に関する申告書). Answer a few questions. You get the years counted for the deduction, the deduction set by law, which rule applies, what happens with and without the form, and what to ask payroll. It does not work out tax in yen. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your years at this company</h2>
+    <label class="f" for="start">First day at this company</label>
+    <input id="start" type="date">
+    <label class="f" for="end">Last day (退職日)</label>
+    <input id="end" type="date">
+    <label class="f" for="role">Your role<span class="hint">Directors and other officers (役員) have their own rule for short service.</span></label>
+    <select id="role">
+      <option value="emp">Employee</option>
+      <option value="yakuin">Director / officer (役員) the whole time</option>
+    </select>
+    <label class="f" for="amt">Retirement allowance before tax (yen)<span class="hint">Optional. Only used to compare with the deduction.</span></label>
+    <input id="amt" type="number" inputmode="numeric" min="0" placeholder="e.g. 2500000">
+  </div>
+
+  <div class="card">
+    <h2>2. Your situation</h2>
+    <label class="f" for="form">Will you hand in the declaration form before it is paid?</label>
+    <select id="form">
+      <option value="yes">Yes</option>
+      <option value="no">No / not sure</option>
+    </select>
+    <label class="f" for="other">Other retirement pay already paid THIS year?<span class="hint">From another employer, or a lump sum treated as retirement pay.</span></label>
+    <select id="other"><option value="no">No</option><option value="yes">Yes</option></select>
+    <label class="f" for="past">Retirement pay in an EARLIER year?</label>
+    <select id="past"><option value="no">No</option><option value="yes">Yes</option></select>
+    <label class="f" for="dis">Are you leaving because you became disabled (障害者になった)?</label>
+    <select id="dis"><option value="no">No</option><option value="yes">Yes</option></select>
+    <label class="f" for="live">Will you still live in Japan on the payment day?</label>
+    <select id="live">
+      <option value="yes">Yes</option>
+      <option value="no">No, I will have left Japan</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Steps in order</h3>
+    <div id="steps"></div>
+    <h3>What the form asks</h3>
+    <div id="bring"></div>
+    <h3>Ask payroll or the tax office if</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Income Tax Act Art. 30, 171, 201, 203 and 226, the Income Tax Act Order Art. 69, the reconstruction surtax law Art. 28, and the Local Tax Act Art. 50-4, 328, 328-3, 328-5 and 328-7 (all read on e-Gov), checked December 2026. Your company's own rules decide whether and how much retirement allowance is paid. Please ask payroll or the tax office about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  function yen(n) { return n.toLocaleString("en-US") + " yen"; }
+  function pd(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  // years of service, counted to the last day; any part of a year counts as 1 year (Order Art. 69(2))
+  function years(a, b) {
+    var e = new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1);
+    var y = e.getFullYear() - a.getFullYear();
+    var t = new Date(a.getFullYear() + y, a.getMonth(), a.getDate());
+    if (t > e) { y--; t = new Date(a.getFullYear() + y, a.getMonth(), a.getDate()); }
+    return y + (t < e ? 1 : 0);
+  }
+  function make() {
+    ["steps","bring"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [], vt, vs;
+    if (!v("start") || !v("end")) { alert("Please enter both dates."); return false; }
+    var a = pd(v("start")), b = pd(v("end"));
+    if (b < a) { alert("The last day is before the first day."); return false; }
+    var y = Math.max(1, years(a, b));
+    var ded = y <= 20 ? 400000 * y : 8000000 + 700000 * (y - 20);
+    if (ded < 800000) ded = 800000;
+    if (v("dis") === "yes") ded += 1000000;
+    var amt = parseInt(v("amt"), 10); if (!(amt > 0)) amt = 0;
+    var form = v("form") === "yes", live = v("live") === "yes", officer = v("role") === "yakuin";
+
+    vt = y + " year" + (y > 1 ? "s" : "") + " counted. Deduction by law: " + yen(ded) + ".";
+    vs = "Years run to your last day; any part of a year counts as a full year. Up to 20 years: 400,000 yen a year (at least 800,000 yen). Over 20 years: 8,000,000 yen + 700,000 yen a year over 20." + (v("dis") === "yes" ? " Leaving because of a disability adds 1,000,000 yen." : "");
+    if (v("past") === "yes") vs += "\nRetirement pay in an earlier year can make the deduction smaller. Tell payroll.";
+    if (amt > 0) {
+      if (amt <= ded) vs += "\nThe allowance (" + yen(amt) + ") is within the deduction: no retirement income is left to tax, if the form is handed in.";
+      else vs += "\nThe allowance is " + yen(amt - ded) + " over the deduction. That part is what the rules below apply to.";
+    }
+    if (y <= 5) {
+      vs += officer ? "\nOfficer with 5 years or less: the 1/2 rule does not apply (特定役員退職手当等)." : "\n5 years or less as an employee: the 1/2 rule applies only up to 3,000,000 yen over the deduction (短期退職手当等).";
+    } else {
+      vs += "\nMore than 5 years: what is over the deduction is halved (1/2) to get retirement income.";
+    }
+
+    // steps
+    put("steps", "Before payment", "Fill in and hand in the declaration form", "退職所得の受給に関する申告書. It goes to the tax office through your company, so give it to payroll by the time the allowance is paid.");
+    if (!live) {
+      put("steps", "Payment day", "Non-resident rules apply", "If you no longer live in Japan when it is paid, the resident rules on this page do not fit. The Income Tax Act has a special choice for non-residents (Art. 171). Ask the tax office before you leave.");
+    } else {
+      put("steps", "Payment day", form ? "Income tax taken using your years of service" : "Income tax: a flat 20.42% is taken", form ? "With the form, the company works out the tax with the deduction for your years, separately from your salary." : "Without the form by the payment day, the law sets 20% of the whole allowance, plus the 2.1% reconstruction surtax.");
+      put("steps", "Payment day", "Resident tax taken from the allowance", "Retirement income is taxed separately for resident tax: 6% city + 4% prefecture, taken by the company when it pays. The city is where you lived on January 1 of the payment year.");
+    }
+    put("steps", "Within 1 month of leaving", "Get the retirement income withholding slip", "退職所得の源泉徴収票. The company must give it within 1 month of your last day. This is a different slip from your salary slip (給与所得の源泉徴収票).");
+    if (live && !form) put("steps", "Later", "Settle by a tax return if too much was taken", "The flat rate does not use your deduction. Ask the tax office about filing a return (確定申告) with the slip.");
+    else if (v("other") === "yes") put("steps", "Keep", "Keep both slips together", "With two retirement payments in one year, the form needs the slip from the one already paid.");
+    else put("steps", "Keep", "Keep the slip", "You may be asked for it later, for example if you get other retirement pay.");
+
+    // form items (Art. 203)
+    put("bring", "1", "The payer's name", "Your company's name.");
+    put("bring", "2", "Other retirement pay already paid this year", v("other") === "yes" ? "Yes: write the type and amount, and attach its withholding slip." : "None: write that there is none.");
+    put("bring", "3", "Your years of service", y + " year" + (y > 1 ? "s" : "") + " counted, from " + v("start") + " to " + v("end") + ".");
+    put("bring", "4", "Leaving because of a disability", v("dis") === "yes" ? "Yes: write the facts." : "No.");
+    put("bring", "+", "Your name, address and My Number", "The form asks the details set by the Ministry of Finance rules. Your company may give it as one sheet with the resident tax declaration (退職所得申告書).");
+
+    // warnings
+    if (!form) warn.push("- Not handing in the form: 20.42% of the whole allowance is withheld. Hand it in before the payment day if you can.");
+    if (v("other") === "yes") warn.push("- Two retirement payments in one year: the years and the deduction are counted together. Attach the first slip.");
+    if (v("past") === "yes") warn.push("- Retirement pay in an earlier year: the deduction can be reduced. Tell payroll the year and the employer.");
+    if (officer && y <= 5) warn.push("- Officer with short service: the 1/2 rule does not apply. Check with payroll or the tax office.");
+    if (!officer && y <= 5) warn.push("- If you were an officer for part of the time, the rules are mixed. Ask payroll.");
+    if (!live) warn.push("- Leaving Japan before payment: ask the tax office about the non-resident choice (Art. 171).");
+    warn.push("- Breaks in service, a transfer between group companies, or a company pension lump sum can change the years counted. Ask payroll.");
+    warn.push("- This page shows the rules and the deduction. It does not work out your tax in yen. Payroll and the tax office can.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt);
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My retirement allowance check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("start").value = "2019-04-01"; $("end").value = "2026-12-31"; $("role").value = "emp"; $("amt").value = "4000000";
+    $("form").value = "yes"; $("other").value = "no"; $("past").value = "no"; $("dis").value = "no"; $("live").value = "yes";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
