@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Commuting Allowance in Japan: Tax-Free Limit Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Commuting allowance in Japan: tax-free limit checker</h1>
+  <p class="lead">For anyone working in Japan who gets a commuting allowance (通勤手当) and wants to know how much of it is tax-free. Enter how you commute and what the company pays. You get the tax-free limit, the part that is taxed as salary, how it was worked out, and what to check next. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. How you commute</h2>
+    <label class="f" for="way">Your usual way to work</label>
+    <select id="way">
+      <option value="pt">Train or bus only</option>
+      <option value="car">Car, motorbike or bicycle only</option>
+      <option value="mix">Train or bus, plus car, motorbike or bicycle</option>
+    </select>
+    <label class="f" for="pass" id="passL">Train/bus pass for one month (yen)<span class="hint">The pass for the cheapest reasonable route. A 3- or 6-month pass: divide by 3 or 6. Green car fees do not count.</span></label>
+    <input id="pass" type="number" inputmode="numeric" min="0" step="10">
+    <label class="f" for="km" id="kmL">One-way distance by car, motorbike or bicycle (km)<span class="hint">Measured along the road you use, one way. For "plus car", only the part you drive or ride.</span></label>
+    <input id="km" type="number" inputmode="decimal" min="0" step="0.1">
+    <label class="f" for="toll" id="tollL">Toll road fee for one month (yen)<span class="hint">Only if you use a toll road on the cheapest reasonable route. Leave 0 if none.</span></label>
+    <input id="toll" type="number" inputmode="numeric" min="0" step="10" value="0">
+    <label class="f" for="park" id="parkL">Parking fee you pay for one month (yen)<span class="hint">A car park near your workplace or near the station you use. Leave 0 if none.</span></label>
+    <input id="park" type="number" inputmode="numeric" min="0" step="10" value="0">
+  </div>
+
+  <div class="card">
+    <h2>2. What the company pays</h2>
+    <label class="f" for="paid">Commuting allowance for one month (yen)<span class="hint">Look for 通勤手当 or 交通費 on your pay slip. If you get a pass instead of money, enter the pass price for one month.</span></label>
+    <input id="paid" type="number" inputmode="numeric" min="0" step="10">
+    <label class="f" for="emp">Your job type</label>
+    <select id="emp">
+      <option value="full">Full-time, no end date</option>
+      <option value="part">Part-time or fixed-term contract</option>
+      <option value="haken">Dispatch worker (haken)</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>How it was worked out</h3>
+    <div id="calc"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>Check with the company or the tax office if</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Income Tax Act Art. 9(1)(v), the Income Tax Act Enforcement Order Art. 20-2, the National Tax Agency Tax Answers No. 2582 and No. 2585 (rules as of April 1, 2026), the Japan Pension Service page on monthly pay (標準報酬月額), and the MHLW equal pay guideline, checked December 2026. This page does not work out your tax. Please ask your company or the tax office about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  function n(id) { var x = parseFloat(v(id)); return x > 0 ? x : 0; }
+  function yen(x) { return Math.round(x).toLocaleString("en-US") + " yen"; }
+  // Enforcement Order Art. 20-2 (2): one-way km -> monthly tax-free amount
+  var TIERS = [[2, 0], [10, 4200], [15, 7300], [25, 13500], [35, 19700], [45, 25900], [55, 32300], [65, 38700], [75, 45700], [85, 52700], [95, 59600], [Infinity, 66400]];
+  function tier(km) {
+    if (km < 2) return { amt: 0, band: "under 2 km" };
+    var lo = 2;
+    for (var i = 1; i < TIERS.length; i++) {
+      if (km < TIERS[i][0]) return { amt: TIERS[i][1], band: TIERS[i][0] === Infinity ? "95 km or more" : lo + " km to under " + TIERS[i][0] + " km" };
+      lo = TIERS[i][0];
+    }
+  }
+  function show() {
+    var w = v("way");
+    $("pass").hidden = $("passL").hidden = (w === "car");
+    $("km").hidden = $("kmL").hidden = (w === "pt");
+    $("park").hidden = $("parkL").hidden = (w === "pt");
+    $("toll").hidden = $("tollL").hidden = (w === "pt");
+  }
+  $("way").addEventListener("change", show);
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function make() {
+    ["calc","steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    var w = v("way");
+    if (v("paid") === "") { alert("Please enter the commuting allowance the company pays for one month (0 if none)."); return false; }
+    if (w !== "car" && v("pass") === "") { alert("Please enter the train or bus pass price for one month."); return false; }
+    if (w !== "pt" && v("km") === "") { alert("Please enter your one-way distance by car, motorbike or bicycle."); return false; }
+    var paid = n("paid"), pass = w === "car" ? 0 : n("pass"), km = w === "pt" ? 0 : n("km");
+    var toll = w === "pt" ? 0 : n("toll"), park = w === "pt" ? 0 : n("park");
+    var limit = 0, cap = false;
+    if (w === "pt") {
+      limit = pass; cap = true;
+      put("calc", "Train or bus", yen(pass), "The pass for the cheapest reasonable route is tax-free (Order Art. 20-2 (1), (4)).");
+    } else {
+      var t = tier(km);
+      var useCar = km >= 2;
+      var p = useCar ? Math.min(park, 5000) : 0;
+      if (w === "mix") {
+        put("calc", "Train or bus", yen(pass), "The pass for the cheapest reasonable route.");
+        cap = true;
+      }
+      if (toll > 0) { put("calc", "Toll road", yen(toll), "The fee for the cheapest reasonable route."); cap = true; }
+      put("calc", "Car / bike: " + km + " km one way", useCar ? yen(t.amt) : "0 yen", useCar ? "Band " + t.band + " (Order Art. 20-2 (2))." : (w === "car" ? "Under 2 km one way: the car or bike allowance is fully taxed (NTA No. 2585)." : "Under 2 km one way: no amount is added for the car or bike part."));
+      if (park > 0) put("calc", "Parking", yen(p), useCar ? (park > 5000 ? "Your fee is " + yen(park) + ", but up to 5,000 yen a month counts (Order Art. 20-2 (3))." : "Up to 5,000 yen a month counts, for a car park near your workplace or station (Order Art. 20-2 (3)).") : "Not added when the car or bike part is under 2 km.");
+      limit = pass + toll + (useCar ? t.amt + p : 0);
+      if (w === "car" && toll === 0) cap = false;
+    }
+    if (cap && limit > 150000) {
+      put("calc", "Upper limit", "150,000 yen", "The total is " + yen(limit) + ". The tax-free amount stops at 150,000 yen a month.");
+      limit = 150000;
+    }
+    put("calc", "Tax-free limit for one month", yen(limit), "");
+    put("calc", "Paid by the company", yen(paid), "");
+    var over = Math.max(0, paid - limit);
+    var free = Math.min(paid, limit);
+    var low = over > 0;
+    var vt = low ? yen(over) + " a month is taxed." : "All of it is tax-free.";
+    var vs = "Of the " + yen(paid) + " you get, " + yen(free) + " is within the tax-free limit of " + yen(limit) + ".";
+    if (low) vs += "\nThe extra " + yen(over) + " is treated as salary and added to that month's pay for income tax (NTA No. 2582, 2585).";
+    if (paid === 0) vs = "The company pays no commuting allowance.\nThe tax rules only say how much of an allowance is tax-free. Whether one is paid depends on your contract and the work rules.";
+    vs += "\nFor health insurance and pension, the whole allowance counts as pay, tax-free part included (Japan Pension Service).";
+    $("vbox").className = "verdict" + (low ? " low" : "");
+
+    put("steps", "First", "Find the line on your pay slip", "通勤手当 or 交通費. Many pay slips show it in the 非課税 (tax-free) part. Compare with this page.");
+    if (low) put("steps", "Then", "Ask how the taxed part is handled", "Ask payroll whether the part over the limit is in the taxable pay (課税支給額). The phrases are in the note.");
+    put("steps", "When you move", "Tell the company your new route", "The tax-free limit follows your real route and distance. Many companies have a route form (通勤経路届).");
+    put("steps", "Year end", "Check your withholding slip", "源泉徴収票. The tax-free part of the allowance is not in the 'payment amount'.");
+
+    if (w === "car" && km >= 2 && km < 2.5) warn.push("- Your distance is close to 2 km. Under 2 km the car or bike allowance is fully taxed. The distance is measured along the road you use.");
+    if (w !== "pt" && km > 0) {
+      for (var i = 1; i < TIERS.length - 1; i++) { var e = TIERS[i][0]; if (km < e && e - km <= 0.5) { warn.push("- Your distance is close to " + e + " km, the next band. Check how the company measured it."); break; } }
+    }
+    if (park > 0) warn.push("- Parking counts only for a car park near your workplace, or near the station or stop you use on the way (Order Art. 20-2 (3)). Ask the company if yours fits.");
+    if (w === "pt" || w === "mix") warn.push("- Shinkansen or limited express fares can count if that is the cheapest reasonable way. Green car fees do not count (NTA No. 2582).");
+    if (v("emp") !== "full") warn.push("- The MHLW equal pay guideline says part-time, fixed-term and dispatch workers must get the same commuting allowance as regular workers. A monthly pass for people working 4+ days a week and a daily amount for 3 days or less can be allowed. Ask HR, or the prefectural labor bureau (雇用環境・均等部).");
+    warn.push("- Part-time or short-term work: the tax-free limit is still worked out by the month (NTA No. 2582).");
+    warn.push("- An allowance that is mixed with a housing allowance, or paid for two workplaces, has its own rules. Ask the company or the tax office.");
+    warn.push("- This page compares numbers. It does not work out your tax. Ask the company or the tax office (税務署) for your own case.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt + " " + vs.replace(/\n/g, " "));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My commuting allowance check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("way").value = "car"; $("km").value = "12"; $("park").value = "3000"; $("toll").value = "0";
+    $("paid").value = "15000"; $("emp").value = "full";
+  }
+  show();
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
