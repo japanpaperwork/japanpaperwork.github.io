@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Breaks and Working Hours in Japan: Break Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=number], input[type=time], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Breaks and working hours in Japan: break checker</h1>
+  <p class="lead">For anyone working in Japan who wants to know if their break (休憩) is long enough and if their hours go over the legal limits. Enter one work day. You get your working time, the break the law asks for, the gap, the weekly check, and what to do next. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. One work day</h2>
+    <label class="f" for="st">Start time<span class="hint">When you actually started work (including any set-up the company tells you to do).</span></label>
+    <input id="st" type="time">
+    <label class="f" for="en">End time<span class="hint">When you actually finished, including overtime. A night shift that ends the next morning is fine.</span></label>
+    <input id="en" type="time">
+    <label class="f" for="br">Break you got that day (minutes, total)<span class="hint">All the breaks added together, for example 30 + 15 = 45.</span></label>
+    <input id="br" type="number" inputmode="numeric" min="0" step="5">
+    <label class="f" for="duty">Minutes of that break spent on work<span class="hint">For example answering phones or customers, or waiting at your post in case work comes. Leave 0 if none.</span></label>
+    <input id="duty" type="number" inputmode="numeric" min="0" step="5" value="0">
+    <label class="f" for="mid">When was the break?</label>
+    <select id="mid">
+      <option value="yes">In the middle of the work day</option>
+      <option value="no">At the very start or the very end</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Your week</h2>
+    <label class="f" for="dpw">Days you work a week like this</label>
+    <input id="dpw" type="number" inputmode="numeric" min="1" max="7">
+    <label class="f" for="small">Your workplace<span class="hint">A few small workplaces have a 44-hour week instead of 40.</span></label>
+    <select id="small">
+      <option value="no">Other / not sure</option>
+      <option value="yes">Shop, barber, cinema/theater, clinic/care, hotel, restaurant or similar, with under 10 workers</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. Your situation</h2>
+    <label class="f" for="mgr">Does the company call you a "manager" (管理監督者) who is outside the hours rules?</label>
+    <select id="mgr"><option value="no">No</option><option value="yes">Yes</option></select>
+    <label class="f" for="two">Do you also work at another job?</label>
+    <select id="two"><option value="no">No</option><option value="yes">Yes</option></select>
+  </div>
+  <button id="make" type="button">Check</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>How it was worked out</h3>
+    <div id="calc"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>Check with the company or the labor office if</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Labor Standards Act Art. 32, 34, 35, 36, 37, 38, 41, 89, 106 and 119, the Labor Standards Act Enforcement Regulations Art. 15, 25-2 and 31, and the Ministry of Health, Labour and Welfare Q&amp;A on breaks, checked December 2026. Some jobs (for example long-distance drivers, farming, some security or on-call work with a permit) have their own rules. Please ask your company or the Labour Standards Inspection Office about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search;
+  var DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  function hm(min) { var h = Math.floor(min / 60), m = Math.round(min % 60); return h + " h " + (m < 10 ? "0" : "") + m + " min"; }
+  function toMin(s) { var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d;
+    el.querySelector(".t").textContent = title;
+    el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " (" + sub + ")" : ""));
+  }
+  function make() {
+    ["calc","steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var warn = [];
+    if (!v("st") || !v("en")) { alert("Please enter your start and end time."); return false; }
+    var br = parseFloat(v("br")), duty = parseFloat(v("duty")) || 0, dpw = parseFloat(v("dpw"));
+    if (!(br >= 0) || v("br") === "") { alert("Please enter your break in minutes (0 if none)."); return false; }
+    if (!(dpw >= 1 && dpw <= 7)) { alert("Please enter the days you work a week (1 to 7)."); return false; }
+    if (duty > br) duty = br;
+    var span = toMin(v("en")) - toMin(v("st"));
+    if (span <= 0) span += 24 * 60;
+    if (br >= span) { alert("The break is as long as the whole day. Please check the numbers."); return false; }
+    var free = br - duty;
+    if (v("mid") === "no") free = 0;
+    var work = span - free;
+    var need = work > 480 ? 60 : work > 360 ? 45 : 0;
+    var short = need - free;
+    put("calc", "From start to end", hm(span), v("st") + " to " + v("en") + ".");
+    put("calc", "Real break", free + " min", v("mid") === "no" ? "A break at the very start or end is not given 'during' working time (Art. 34), so it is not counted here." : (duty > 0 ? br + " min break minus " + duty + " min spent on work. Waiting or answering phones is work, not a break (MHLW Q&A)." : "Time fully free from work."));
+    put("calc", "Working time", hm(work), "From start to end minus the real break. Overtime is included.");
+    put("calc", "Break the law asks for", need + " min", work > 480 ? "Working time over 8 hours: at least 1 hour (Art. 34)." : work > 360 ? "Working time over 6 hours, up to 8 hours: at least 45 minutes (Art. 34)." : "Working time of 6 hours or less: the law does not set a break.");
+    var low = short > 0;
+    var vt = low ? "Break short by " + short + " min." : "Break is enough for this day.";
+    var vs = "You worked " + hm(work) + " with a real break of " + free + " min. The law asks for at least " + need + " min on a day like this.";
+    if (!low && work > 360 && work <= 480 && free < 60) {
+      var room = 480 - work;
+      vs += "\nIf you work " + (room > 0 ? "more than " + room + " min" : "any") + " longer, the day goes over 8 hours and the break must be at least 1 hour.";
+    }
+    var day8 = Math.max(0, work - 480);
+    var lim = v("small") === "yes" ? 44 : 40;
+    var week = work * dpw;
+    var wk = Math.max(0, week - lim * 60);
+    put("calc", "Over 8 hours that day", day8 > 0 ? hm(day8) : "None", "The legal limit is 8 hours a day, not counting breaks (Art. 32).");
+    put("calc", "Week", hm(week) + " (" + dpw + " days)", "The legal limit is " + lim + " hours a week" + (lim === 44 ? " for a small shop, clinic, restaurant or similar workplace with under 10 workers (Regulations Art. 25-2)." : " (Art. 32).") + (wk > 0 ? " Over by about " + hm(wk) + "." : ""));
+    var over = day8 > 0 || wk > 0;
+    if (over) vs += "\nYour hours go over the legal limit" + (day8 > 0 && wk > 0 ? " for the day and the week." : day8 > 0 ? " for the day." : " for the week.") + " That is overtime.";
+    $("vbox").className = "verdict" + (low ? " low" : "");
+
+    // steps
+    if (low) {
+      put("steps", "First", "Check your records", "Time card or shift record, and your contract or work rules (就業規則). Write down the days the break was short and why.");
+      put("steps", "Then", "Ask the company", "Ask HR or your manager for the full break. If phone or customer duty took your break, the MHLW Q&A says the company must give a break at another time.");
+      put("steps", "If it is not fixed", "Consult the Labour Standards Inspection Office", "労働基準監督署. Bring your records and a note of what the company said.");
+    } else {
+      put("steps", "Keep", "Keep your time records", "If your shift or overtime changes, check again with the new times.");
+    }
+    if (over) {
+      put("steps", "Overtime", "Ask about the 36 agreement and extra pay", "Overtime over the legal limit needs a written agreement filed with the labor office (36協定, Art. 36), and extra pay of at least 25% (Art. 37). Check your pay slip.");
+    }
+    put("steps", "Holidays", "At least 1 day off a week", "Or at least 4 days off over 4 weeks (Art. 35).");
+
+    // warnings
+    if (v("mgr") === "yes") warn.push("- 'Manager' (管理監督者): the hours, break and holiday rules do not apply to people in a supervising or managing position (Art. 41). It depends on the real job, not the title. If you are not sure, ask the labor office.");
+    if (v("two") === "yes") warn.push("- Two jobs: working hours at different workplaces are added together for the working-hours rules (Art. 38). Ask the labor office how this works for your two jobs.");
+    if (v("small") === "yes") warn.push("- The 44-hour week is only for some kinds of workplace with under 10 workers (Regulations Art. 25-2). Ask the company if it applies.");
+    warn.push("- Breaks are usually given to everyone at the same time. Shops, transport, banks, clinics, hotels, restaurants, cinemas, post and public offices are some of the workplaces where this does not apply (Art. 34, Regulations Art. 31), and other workplaces need a written agreement (Art. 34).");
+    warn.push("- Very short split breaks (for example 5 minutes at a time) may not count as a real break, says the MHLW Q&A. Ask how your breaks are set.");
+    warn.push("- Some jobs have their own rules, for example long-distance drivers and train or plane crews, farming and fishing, and some on-call or security work with a permit.");
+    warn.push("- This page compares numbers. It does not decide a dispute or work out unpaid pay. The Labour Standards Inspection Office can help.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt + " " + vs.replace(/\n/g, " "));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My break check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("st").value = "09:00"; $("en").value = "18:15"; $("br").value = "45"; $("duty").value = "0";
+    $("mid").value = "yes"; $("dpw").value = "5"; $("small").value = "no"; $("mgr").value = "no"; $("two").value = "no";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
