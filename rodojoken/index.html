@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Working Conditions Notice in Japan: Missing Item Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+  .ck input { width: 20px; height: 20px; margin: 3px 0 0; flex: none; }
+  .ck b { display: block; font-weight: 600; font-size: .95rem; line-height: 1.4; }
+  .ck span { color: var(--sub); font-size: .85rem; }
+  .mihon .ck.more { display: none; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Working conditions notice in Japan: missing item checker</h1>
+  <p class="lead">For anyone starting or renewing a job in Japan. Have your 労働条件通知書 (or a contract that does the same job) in front of you. Answer a few questions and tick what is written. You get the items that are missing for your type of contract, and what to ask. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your contract</h2>
+    <label class="f" for="dt">Date the contract was made or renewed<span class="hint">The day you agreed to it, not your first day at work.</span></label>
+    <input id="dt" type="date">
+    <label class="f" for="term">End date (契約期間)</label>
+    <select id="term">
+      <option value="open">No end date (期間の定めなし)</option>
+      <option value="fixr">Has an end date, and it may be renewed</option>
+      <option value="fixn">Has an end date, and it will not be renewed</option>
+    </select>
+    <label class="f" for="pt">Are your weekly hours shorter than the full-time staff's?</label>
+    <select id="pt"><option value="no">No</option><option value="yes">Yes (part-time, arubaito)</option></select>
+    <div id="f5"><label class="f" for="five">Fixed-term only: do your contracts with this company add up to more than 5 years, counting this one?</label>
+    <select id="five"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    <label class="f" for="how">How did you get the conditions?</label>
+    <select id="how">
+      <option value="paper">On paper</option>
+      <option value="asked">By email, app or fax, because I asked for it</option>
+      <option value="mail">By email, app or fax, and I did not ask for it</option>
+      <option value="oral">Only told to me, or nothing yet</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. Tick what is written</h2>
+    <div id="list"></div>
+  </div>
+  <button id="make" type="button">Check my notice</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Not written: ask about these</h3>
+    <div id="miss"></div>
+    <h3>Next steps</h3>
+    <div id="steps"></div>
+    <h3>Good to know</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Labor Standards Act Art. 15 and 120, its Enforcement Regulations Art. 5, the Part-Time and Fixed-Term Employment Act Art. 6, 14 and 31, its Enforcement Regulations Art. 2 (as of 1 October 2026), and the MHLW model notice, checked December 2026. Day laborers, dispatch workers, seafarers and some special-measure workers have points that differ. Please ask your company or the Labour Standards Inspection Office about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  // id, English, Japanese, hint, rule, question, condition, law
+  var A = "Labor Standards Act", B = "Part-Time and Fixed-Term Act";
+  var ITEMS = [
+    ["period", "Contract period", "契約期間", "Start and end dates, or 'no end date'.", "契約期間を教えてください。", function () { return true; }, A],
+    ["renew", "How renewal is decided", "更新の判断基準", "Plus the cap on renewals or total years, if there is one (更新上限).", "更新の基準と、更新上限の有無を教えてください。", function (c) { return c.term === "fixr"; }, A],
+    ["place", "Workplace", "就業の場所", "Where you work right after you start.", "就業の場所を教えてください。", function () { return true; }, A],
+    ["job", "Your duties", "従事すべき業務", "What you do right after you start.", "業務の内容を教えてください。", function () { return true; }, A],
+    ["scope", "Scope of change", "変更の範囲", "Where you could be moved and what other duties you could get, during this contract.", "就業場所と業務の「変更の範囲」を教えてください。", function (c) { return c.d >= "2024-04-01"; }, A],
+    ["hours", "Start and end times", "始業・終業の時刻", "With the shift pattern, if you work shifts.", "始業と終業の時刻を教えてください。", function () { return true; }, A],
+    ["ot", "Overtime: yes or no", "所定時間外労働の有無", "", "残業の有無を教えてください。", function () { return true; }, A],
+    ["rest", "Breaks, days off and leave", "休憩・休日・休暇", "", "休憩、休日、休暇を教えてください。", function () { return true; }, A],
+    ["pay", "Pay: amount and how it is worked out", "賃金の決定・計算", "Base pay, allowances, overtime rates.", "基本給、手当、割増賃金率を教えてください。", function () { return true; }, A],
+    ["payday", "Pay: method, closing day and payday", "支払方法・締切日・支払日", "", "賃金の締切日、支払日、支払方法を教えてください。", function () { return true; }, A],
+    ["leave", "Leaving the job", "退職に関する事項", "How to quit, and the reasons for dismissal (解雇の事由).", "退職の手続と、解雇の事由を教えてください。", function () { return true; }, A],
+    ["conv", "Changing to a contract with no end date", "無期転換", "That you can apply, and the conditions after the change.", "無期転換の申込みと、転換後の労働条件を教えてください。", function (c) { return c.fixed && c.five && c.d >= "2024-04-01"; }, A],
+    ["raise", "Pay raise: yes or no", "昇給の有無", "", "昇給の有無を教えてください。", function (c) { return c.pf; }, B],
+    ["sev", "Retirement allowance: yes or no", "退職手当の有無", "", "退職金の有無を教えてください。", function (c) { return c.pf; }, B],
+    ["bonus", "Bonus: yes or no", "賞与の有無", "", "賞与の有無を教えてください。", function (c) { return c.pf; }, B],
+    ["desk", "Contact point for questions", "相談窓口", "Who to ask about employment management.", "雇用管理の相談窓口を教えてください。", function (c) { return c.pf; }, B],
+    ["expl", "That you can ask for an explanation", "説明を求めることができる旨", "About differences in treatment from regular staff. New from 1 October 2026.", "待遇の相違について説明を求める窓口を教えてください。", function (c) { return c.pf && c.d >= "2026-10-01"; }, B]
+  ];
+  function ctx() {
+    var t = v("term"), fixed = t !== "open";
+    return { term: t, fixed: fixed, five: v("five") === "yes", pf: fixed || v("pt") === "yes", d: v("dt") || "9999-12-31" };
+  }
+  ITEMS.forEach(function (it, i) {
+    var l = document.createElement("label"); l.className = "ck" + (i > 4 ? " more" : ""); l.id = "row_" + it[0];
+    l.innerHTML = '<input type="checkbox"><div><b></b><span></span></div>';
+    l.querySelector("input").id = "c_" + it[0];
+    l.querySelector("b").textContent = it[1] + " (" + it[2] + ")";
+    l.querySelector("span").textContent = it[3];
+    $("list").appendChild(l);
+  });
+  function refresh() {
+    var c = ctx();
+    $("f5").hidden = !c.fixed;
+    ITEMS.forEach(function (it) { $("row_" + it[0]).hidden = !it[5](c); });
+  }
+  ["dt", "term", "pt", "five"].forEach(function (id) { $(id).addEventListener("change", refresh); });
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function make() {
+    if (!v("dt")) { alert("Please enter the date the contract was made or renewed."); return false; }
+    ["miss", "steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var c = ctx(), how = v("how"), warn = [];
+    var need = ITEMS.filter(function (it) { return it[5](c); });
+    var miss = need.filter(function (it) { return how === "oral" || !$("c_" + it[0]).checked; });
+    var nA = miss.filter(function (it) { return it[6] === A; }).length, nB = miss.length - nA;
+    miss.forEach(function (it) { put("miss", it[6], it[1] + " (" + it[2] + ")", it[4]); });
+    if (!miss.length) put("miss", "", "Nothing missing from this list", "Now check that what is written matches what you were told.");
+    var low = miss.length > 0 || how === "mail", vt, vs;
+    if (how === "oral") {
+      vt = "Ask for the notice in writing.";
+      vs = "For your contract, " + need.length + " items on this list should be given in writing. Being told is not enough for them.";
+    } else {
+      vt = miss.length ? miss.length + " of " + need.length + " items not found." : "All " + need.length + " items found.";
+      vs = miss.length ? "Labor Standards Act: " + nA + ". Part-Time and Fixed-Term Act: " + nB + ".\nSome items may be in the work rules (就業規則) or a page given together with the notice. Look there too." : "The items that should be in writing for your contract are there.";
+      if (how === "mail") vs += "\nYou did not ask for email or an app. Paper is the basic form; email, app or fax is for workers who want it. You can ask for paper.";
+    }
+    $("vbox").className = "verdict" + (low ? " low" : "");
+    if (how === "oral") put("steps", "First", "Ask for the 労働条件通知書", "Paper, or email if you want it and can print it.");
+    else if (miss.length) put("steps", "First", "Ask HR about the missing items", "Use the Japanese lines above. Ask for the answer in writing.");
+    put("steps", how === "oral" || miss.length ? "Then" : "First", "Compare with the job ad and what you were told", "Pay, hours, place, period. Note any difference.");
+    put("steps", "Keep", "Save the notice, the ad and your messages", "The MHLW model notice also advises keeping it.");
+    if (low) put("steps", "If it is not fixed", "Consult the Labour Standards Inspection Office", "労働基準監督署. " + (nB ? "For the Part-Time and Fixed-Term Act items, the Labour Bureau's Employment Environment and Equal Employment department (雇用環境・均等部／室)." : "Bring the notice and a note of what the company said."));
+    if (c.term === "fixr") warn.push("- Renewal cap: the company has to write it only if there is one. No line about a cap can also mean there is none. Ask, and get the answer in writing.");
+    if (c.term === "fixn") warn.push("- 'Will not be renewed': if you were told it might be, ask before you sign.");
+    if (c.fixed && c.five) warn.push("- Over 5 years in total: you can apply for a contract with no end date up to the last day of the current contract (Labor Contract Act Art. 18). Some workers have special rules.");
+    if (!c.pf) warn.push("- Full-time with no end date: raise, bonus and retirement allowance do not have to be in writing under this rule. You can still ask.");
+    if (c.d < "2024-04-01") warn.push("- Made before April 2024: the scope of change did not have to be written. A renewal after that date follows the newer rule.");
+    if (c.pf && c.d < "2026-10-01") warn.push("- Made before October 2026: the line about asking for an explanation was not required yet. Check for it at your next renewal.");
+    warn.push("- If the real conditions differ from the notice, the law lets a worker end the contract at once (Art. 15). Get advice before you do, as it can affect your visa and income.");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt + " " + vs.replace(/\n/g, " "));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My working conditions notice check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("dt").value = "2026-12-01"; $("term").value = "fixr"; $("pt").value = "yes";
+    ["period", "place", "job", "hours", "ot", "rest", "pay", "payday", "leave", "raise", "bonus"].forEach(function (k) { $("c_" + k).checked = true; });
+    refresh(); make();
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>
