@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Probation Period in Japan: Date and Notice Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .opt { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(6px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .mihon .card.in2 { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Probation period in Japan: date and notice checker</h1>
+  <p class="lead">For anyone on a probation period (試用期間, shiyo kikan) at a job in Japan. Enter your first day and the length of your probation. You get the key dates: day 14, the end of probation, insurance and paid leave. If you were told you will be let go, add those dates too. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your probation</h2>
+    <label class="f" for="hire">First day of work (入社日)<span class="hint">The day you started working, as on your notice of working conditions.</span></label>
+    <input id="hire" type="date">
+    <label class="f" for="len">Length of probation</label>
+    <select id="len">
+      <option value="1">1 month</option><option value="2">2 months</option>
+      <option value="3" selected>3 months</option><option value="4">4 months</option>
+      <option value="5">5 months</option><option value="6">6 months</option>
+      <option value="0">Not written anywhere</option>
+    </select>
+    <label class="f" for="ext">Has it been extended (延長)?</label>
+    <select id="ext">
+      <option value="0">No</option><option value="1">Yes, by 1 month</option>
+      <option value="2">Yes, by 2 months</option><option value="3">Yes, by 3 months</option>
+    </select>
+  </div>
+
+  <div class="card in2">
+    <h2>2. Only if you were told you will be let go</h2>
+    <label class="f" for="tell">Day you were told (解雇の予告)<span class="hint">Leave empty if nothing has happened.</span></label>
+    <input id="tell" type="date">
+    <label class="f" for="last">Last day the company gave you</label>
+    <input id="last" type="date">
+    <label class="f" for="paid">Days of notice pay offered (解雇予告手当)<span class="hint">0 if none, or if you do not know.</span></label>
+    <input id="paid" type="number" min="0" max="30" value="0" inputmode="numeric">
+  </div>
+
+  <div class="card in2">
+    <h2>3. Optional: hourly pay check</h2>
+    <label class="f" for="pay">Your hourly pay during probation (yen)<span class="hint">For monthly pay, use the hourly figure your company gives, or leave empty.</span></label>
+    <input id="pay" type="number" min="0" inputmode="numeric">
+    <label class="f" for="mw">Minimum wage in your prefecture (yen per hour)<span class="hint">From the Labour Bureau's page for your prefecture.</span></label>
+    <input id="mw" type="number" min="0" inputmode="numeric">
+  </div>
+  <button id="make" type="button">Show my dates</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Your dates</h3>
+    <div id="dates"></div>
+    <h3>What to do next</h3>
+    <div id="steps"></div>
+    <h3>Good to know</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Labor Standards Act Art. 20, 21, 22 and 39, the Minimum Wage Act Art. 7 and its Enforcement Regulations Art. 5, the Japan Pension Service and MHLW explanations on insurance from the first day, and the MHLW model work rules and Q&amp;A, checked December 2026. Day counting follows the MHLW Q&amp;A (the day of notice is not counted). Please ask the Labour Standards Inspection Office about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function add(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addM(d, m) {
+    var y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return new Date(y, mo, Math.min(day, last));
+  }
+  // last day of a period of m months counted from day d (civil code: the day before the matching day, or the month end)
+  function endM(d, m) {
+    var y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return day > last ? new Date(y, mo, last) : new Date(y, mo, day - 1);
+  }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function fmt(d) { return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function make() {
+    if (!v("hire")) { alert("Please enter your first day of work."); return false; }
+    ["dates", "steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var hire = parse(v("hire")), len = +v("len"), ext = +v("ext"), warn = [];
+    var d14 = add(hire, 13), d15 = add(hire, 14);
+    put("dates", "Day 1", fmt(hire), "Health insurance, pension and employment insurance usually start from this day if you meet the conditions. Probation is not a reason to leave you out.");
+    put("dates", "Day 14", fmt(d14), "Up to this day, the 30-day notice rule does not apply to workers on probation.");
+    put("dates", "From day 15", fmt(d15), "From here, letting you go needs 30 days' notice, or pay for the days short.");
+    var pend = null;
+    if (len > 0) {
+      pend = endM(hire, len + ext);
+      put("dates", "Probation ends", fmt(pend), "Last day of " + (len + ext) + " month" + (len + ext > 1 ? "s" : "") + (ext ? " (including the extension)" : "") + ". Check the exact rule in your work rules (就業規則).");
+    }
+    put("dates", "Paid leave", fmt(add(endM(hire, 6), 1)), "After 6 months of work with 80% attendance, the first paid leave starts. Probation counts in the 6 months.");
+
+    var low = false, vt, vs;
+    var tell = v("tell"), last = v("last"), paid = Math.max(0, Math.min(30, +v("paid") || 0));
+    if (tell) {
+      var t = parse(tell), l = last ? parse(last) : t;
+      var dayAtEnd = diff(hire, l) + 1;
+      if (dayAtEnd <= 14) {
+        vt = "Within the first 14 days.";
+        vs = "Your last day is day " + dayAtEnd + ". The 30-day notice rule (Art. 20) does not apply yet. The reason for letting you go still has to be reasonable.";
+        low = true;
+      } else {
+        var earliest = add(t, 30 - paid), short = last ? diff(l, earliest) : 30 - paid;
+        if (short > 0) {
+          vt = short + " day" + (short > 1 ? "s" : "") + " short of the notice rule.";
+          vs = "Told on " + fmt(t) + ". With " + paid + " day" + (paid === 1 ? "" : "s") + " of pay, the earliest last day is " + fmt(earliest) + ".\nAsk for pay for the missing days (an average day's wage each), or for the later date.";
+          low = true;
+        } else {
+          vt = "The notice days add up.";
+          vs = "Told on " + fmt(t) + ". Notice days plus paid days reach 30. The notice rule looks met; the reason is a separate question.";
+        }
+        put("dates", "Earliest last day", fmt(earliest), "Day of notice not counted, then 30 calendar days, minus the days paid.");
+      }
+      put("steps", "First", "Ask for the reason in writing", "解雇理由証明書. The company has to give it without delay if you ask (Art. 22).");
+      put("steps", "Then", "Keep your papers", "Notice of working conditions, work rules page on probation, messages, pay slips.");
+      put("steps", "If you disagree", "Talk to the labour office", "Labour Standards Inspection Office (労働基準監督署) or the general labour consultation corner (総合労働相談コーナー).");
+      put("steps", "Visa", "Check your status of residence", "If you work on a work visa, a job ending can mean a notice to immigration within 14 days.");
+    } else {
+      vt = len > 0 ? "Your probation ends on " + fmt(pend) + "." : "Your probation length is not written.";
+      vs = len > 0 ? "Day 14 is " + fmt(d14) + ". Keep these dates with your notice." : "Ask the company how long it is and where it is written.";
+      if (!len) low = true;
+      put("steps", "First", "Find where probation is written", "Notice of working conditions, contract, or work rules (就業規則).");
+      put("steps", "Then", "Check your pay slip", "Health insurance, pension and employment insurance lines from the first month.");
+      put("steps", "Before the end", "Ask how the end is decided", "Who decides, and what happens if it is extended.");
+    }
+    var pay = +v("pay"), mw = +v("mw");
+    if (pay && mw) {
+      if (pay >= mw) put("dates", "Pay check", pay + " yen ≥ " + mw + " yen", "At or above the minimum wage you entered.");
+      else {
+        low = true;
+        put("dates", "Pay check", pay + " yen < " + mw + " yen", pay >= mw * 0.8
+          ? "Below the minimum wage. Allowed during probation only with the Labour Bureau's permission, and by up to 20%. Ask if the company has it."
+          : "Below the minimum wage by more than 20%. The special permission for probation does not go that low. Ask the labour office.");
+      }
+    }
+    if (ext) warn.push("- Extended: there is no fixed legal length. Ask where the extension is allowed in the work rules, and get the new end date in writing.");
+    warn.push("- 'Probation' does not mean the company can end the job for any reason. MHLW material says the reason has to be objectively reasonable.");
+    warn.push("- Quitting yourself is a different rule. Check your notice and work rules.");
+    warn.push("- Counting the days is a first guide. For a borderline case, ask the labour office.");
+    $("vbox").className = "verdict" + (low ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt + " " + vs.replace(/\n/g, " "));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My probation dates\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("hire").value = "2026-11-02"; $("len").value = "3";
+    $("tell").value = "2026-12-15"; $("last").value = "2026-12-31"; $("paid").value = "0";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
