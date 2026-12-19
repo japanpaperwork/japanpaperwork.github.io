@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harassment at Work in Japan: Record Builder and Where to Go | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=text], select, textarea { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  textarea { min-height: 70px; resize: vertical; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; white-space: pre-wrap; }
+  .rec { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon .rec, .mihon #warn { filter: blur(6px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .mihon .card.in2 { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Harassment at work in Japan: record builder and where to go</h1>
+  <p class="lead">For anyone working in Japan who is facing harassment at work (ハラスメント). Choose what happened and who did it, and write down one event. You get the type it is closest to in the MHLW guidance, the windows to go to in order, and a dated record in English and Japanese to copy and keep. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. What happened</h2>
+    <label class="f" for="kind">Closest to<span class="hint">Pick the one that fits best. You can make one record per event.</span></label>
+    <select id="kind">
+      <option value="mental">Shouting, insults, threats, being humiliated</option>
+      <option value="physical">Hitting, kicking, pushing, throwing things</option>
+      <option value="isolate">Ignored, left out, kept away from others</option>
+      <option value="over">Impossible amount of work, or unnecessary tasks as punishment</option>
+      <option value="under">Given no work, or only work far below your job</option>
+      <option value="private">Pried into your private life, or private details shared</option>
+      <option value="sexual">Sexual comments, touching, or pressure</option>
+      <option value="family">About pregnancy, childbirth, childcare or care leave</option>
+      <option value="customer">From a customer or client</option>
+      <option value="other">Something else</option>
+    </select>
+    <label class="f" for="who">Who did it</label>
+    <select id="who">
+      <option value="boss">A boss or someone above you</option>
+      <option value="senior">A senior coworker</option>
+      <option value="peer">A coworker</option>
+      <option value="group">A group of coworkers</option>
+      <option value="cust">A customer or client</option>
+    </select>
+    <label class="f" for="told">Have you told the company's consultation window (相談窓口)?</label>
+    <select id="told">
+      <option value="no">Not yet</option>
+      <option value="yes">Yes, and nothing changed</option>
+      <option value="none">There is no window, or I can't find it</option>
+      <option value="worse">Yes, and I was treated worse after</option>
+    </select>
+    <label class="f" for="lang">Language you are most comfortable in</label>
+    <select id="lang">
+      <option value="ja">Japanese is fine</option>
+      <option value="en" selected>English</option>
+      <option value="other">Another language</option>
+    </select>
+  </div>
+
+  <div class="card in2">
+    <h2>2. One event, for your record</h2>
+    <label class="f" for="date">Date<span class="hint">Write the record as soon as you can after the event.</span></label>
+    <input id="date" type="date">
+    <label class="f" for="time">Time</label>
+    <input id="time" type="text" placeholder="e.g. around 10:30">
+    <label class="f" for="place">Place</label>
+    <input id="place" type="text" placeholder="e.g. meeting room, shop floor, chat">
+    <label class="f" for="person">Who (name or role)</label>
+    <input id="person" type="text" placeholder="e.g. section manager">
+    <label class="f" for="what">What was said or done<span class="hint">Exact words, as far as you remember. Facts only.</span></label>
+    <textarea id="what"></textarea>
+    <label class="f" for="wit">Anyone who saw or heard it</label>
+    <input id="wit" type="text" placeholder="e.g. two coworkers">
+    <label class="f" for="effect">Effect on you or your work<span class="hint">e.g. could not sleep, saw a doctor, took a day off.</span></label>
+    <textarea id="effect"></textarea>
+  </div>
+  <button id="make" type="button">Show my next steps</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Where to go, in order</h3>
+    <div id="steps"></div>
+    <h3>Your record</h3>
+    <div class="rec" id="rec"></div>
+    <button type="button" class="copy" id="copy">Copy the record</button>
+    <h3>Keep these too</h3>
+    <div id="keep"></div>
+    <h3>Good to know</h3>
+    <div class="ng" id="warn"></div>
+  </div>
+
+  <p class="note">A first guide based on the MHLW harassment pages (あかるい職場応援団: the three elements and six types of power harassment, keeping records by 5W1H, the ban on worse treatment for consulting), the MHLW pages on the general labour consultation corners, the Labour Bureau equal employment departments and individual labour dispute resolution, the October 2026 duty on customer harassment, and the MHLW foreign-language consultation lines, checked December 2026. This page does not decide whether something is harassment in law. Please ask the windows below about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value.trim(); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function fmt(s) { var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]); return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+  var TYPES = {
+    mental: ["Power harassment: mental attack", "精神的な攻撃", "One of the six types of power harassment in MHLW material."],
+    physical: ["Power harassment: physical attack", "身体的な攻撃", "One of the six types of power harassment in MHLW material. If you were hurt, see a doctor and keep the record."],
+    isolate: ["Power harassment: cutting you off", "人間関係からの切り離し", "One of the six types of power harassment in MHLW material."],
+    over: ["Power harassment: excessive demands", "過大な要求", "One of the six types of power harassment in MHLW material."],
+    under: ["Power harassment: too little work", "過小な要求", "One of the six types of power harassment in MHLW material."],
+    "private": ["Power harassment: invading privacy", "個の侵害", "One of the six types of power harassment in MHLW material."],
+    sexual: ["Sexual harassment", "セクシュアルハラスメント", "Covered by the Equal Employment Opportunity Act. Companies have to take measures against it."],
+    family: ["Pregnancy, childcare or care leave harassment", "妊娠・出産・育児休業等に関するハラスメント", "Covered by the Equal Employment Opportunity Act and the Childcare and Family Care Leave Act."],
+    customer: ["Customer harassment", "カスタマーハラスメント", "Since 1 October 2026, all employers have a duty to take measures against it."],
+    other: ["Not one of the listed types", "その他", "It may still be a problem at work. The general labour consultation corner takes all kinds of work trouble."]
+  };
+  var WHO = { boss: "a boss", senior: "a senior coworker", peer: "a coworker", group: "a group of coworkers", cust: "a customer or client" };
+  var JWHO = { boss: "上司", senior: "先輩", peer: "同僚", group: "複数の同僚", cust: "顧客・取引先" };
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+  }
+  var recText = "";
+  function make() {
+    ["steps", "keep"].forEach(function (id) { $(id).innerHTML = ""; });
+    var kind = v("kind"), who = v("who"), told = v("told"), lang = v("lang"), warn = [];
+    if (kind === "customer") who = "cust";
+    var T = TYPES[kind], low = false;
+    var vt = "Closest to: " + T[0] + " (" + T[1] + ")";
+    var vs = "Done by " + WHO[who] + ". " + T[2];
+    if (["mental", "physical", "isolate", "over", "under", "private"].indexOf(kind) >= 0) {
+      vs += "\nMHLW lists three elements, all needed: (1) it comes from someone with power over you at work, (2) it goes beyond what the work needs, (3) it harms your working environment. Proper work instructions are not power harassment.";
+      if (who === "cust") vs += "\nFrom a customer, see customer harassment instead.";
+    }
+    if (told === "worse") { low = true; vs += "\nWorse treatment because you consulted is banned by law. Tell the Labour Bureau this point."; }
+    var n = 1;
+    function step(title, sub) { put("steps", "Step " + (n++), title, sub); }
+    if (told === "no") step("Company consultation window (相談窓口)", "Companies have to set one up and protect your privacy. Check the work rules, the intranet or a notice board. Bring your record.");
+    var lb = (kind === "other") ? null : "Labour Bureau, Equal Employment Department (都道府県労働局 雇用環境・均等部（室）)";
+    if (lb) step(lb, "Handles power, sexual, pregnancy and childcare harassment. Free and confidential. Weekdays 8:30-17:15. Ask what help the bureau can give in your case.");
+    step("General labour consultation corner (総合労働相談コーナー)", "At Labour Bureaus and Labour Standards Inspection Offices. Free, no booking, phone or in person. They also accept consultations in many languages.");
+    if (lang !== "ja") step("Phone lines in your language", "Labour Conditions Hotline (労働条件相談ほっとライン): free, evenings on weekdays and daytime on weekends, 13 languages, days differ by language.\nForeign Workers' Consultation Dial (外国人労働者向け相談ダイヤル): weekdays 10:00-15:00, call charges apply.\nSee the MHLW pages for the number in your language.");
+    if (told === "yes" || told === "worse" || told === "none") step("Ask about dispute resolution", "The Labour Bureau has free systems to help settle it with the company. Ask which one fits your case.");
+    put("keep", "1", "This record, one per event", "Write it soon. Add new events with their own dates.");
+    put("keep", "2", "Messages and emails", "Screenshots with the date and the sender visible.");
+    put("keep", "3", "Notes or recordings", "MHLW material mentions notes or recordings (メモや録音) as records.");
+    put("keep", "4", "Doctor's records", "If you saw a doctor, the receipts and any certificate.");
+    put("keep", "5", "Your papers", "Notice of working conditions, the work rules page on harassment, pay slips.");
+    var D = v("date") ? fmt(v("date")) : "(date)";
+    recText = "HARASSMENT RECORD / ハラスメントの記録\n" +
+      "When / いつ: " + D + (v("time") ? " " + v("time") : "") + "\n" +
+      "Where / どこで: " + (v("place") || "-") + "\n" +
+      "Who / 誰が: " + (v("person") || WHO[who]) + " (" + JWHO[who] + ")\n" +
+      "Type / 種類: " + T[0] + " (" + T[1] + ")\n" +
+      "What / 何を: " + (v("what") || "-") + "\n" +
+      "Witnesses / 見ていた人: " + (v("wit") || "-") + "\n" +
+      "Effect / 影響: " + (v("effect") || "-") + "\n" +
+      "Told the company / 会社への相談: " + ({ no: "not yet / まだ", yes: "yes, no change / 相談済み・変化なし", none: "no window / 窓口なし", worse: "yes, treated worse after / 相談後に不利益" })[told] + "\n" +
+      "Written on / 記録した日: " + (function () { var n = new Date(); return fmt(n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate()); })();
+    $("rec").textContent = recText;
+    warn.push("- This page does not decide whether it is harassment in law. The windows above look at the facts.");
+    warn.push("- If you are in danger, call the police (110). If you are hurt, see a doctor first.");
+    warn.push("- Keep the record where the company cannot see it, for example on your own phone.");
+    if (kind === "customer") warn.push("- Customer harassment: ask your company what its new rules since October 2026 say, and who to report to.");
+    warn.push("- Quitting, visa questions or money claims are separate. Ask the windows above first.");
+    $("vbox").className = "verdict" + (low ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = recText, label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("kind").value = "mental"; $("who").value = "boss"; $("told").value = "no"; $("lang").value = "en";
+    $("date").value = "2026-12-08"; $("time").value = "around 10:30"; $("place").value = "Meeting room B";
+    $("person").value = "Section manager"; $("what").value = "Shouted in front of the team: \"You are useless. Why are you even here?\"";
+    $("wit").value = "Two coworkers"; $("effect").value = "Could not sleep for two nights.";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
