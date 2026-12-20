@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Labour Bureau Mediation (Assen) in Japan: Route Checker and Application Draft | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=text], select, textarea { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  textarea { min-height: 70px; resize: vertical; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; white-space: pre-wrap; }
+  .rec { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: .88rem; white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon .rec, .mihon #warn { filter: blur(6px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .mihon .card.in2 { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Labour Bureau mediation (assen) in Japan: route checker and application draft</h1>
+  <p class="lead">For anyone in a dispute with their employer in Japan who wants a free, private way to settle it without going to court. Answer a few questions. You get whether the Labour Bureau's advice and guidance (助言・指導) or mediation (あっせん) fits your case, where to hand in the form, the steps in order, and a draft of the application form's four boxes in English and Japanese. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your dispute</h2>
+    <label class="f" for="kind">What is it about?<span class="hint">Pick the one that fits best.</span></label>
+    <select id="kind">
+      <option value="dismiss">Dismissal (解雇)</option>
+      <option value="nonrenew">Contract not renewed (雇止め)</option>
+      <option value="change">Pay or conditions cut, or a transfer (労働条件の不利益変更・配置転換)</option>
+      <option value="bully">Bullying or harassment (いじめ・嫌がらせ)</option>
+      <option value="quit">Pushed to quit (退職勧奨)</option>
+      <option value="money">Money on leaving: training costs, damages, retirement pay (退職時の金銭)</option>
+      <option value="unpaid">Unpaid wages or overtime (賃金・残業代の不払い)</option>
+      <option value="hiring">Hiring or a job offer (募集・採用)</option>
+      <option value="other">Something else</option>
+    </select>
+    <label class="f" for="you">You are</label>
+    <select id="you">
+      <option value="worker">A worker (employee, part-timer, contract or dispatch)</option>
+      <option value="public">A public servant (国家・地方公務員)</option>
+    </select>
+    <label class="f" for="told">Have you told the company what you want?<span class="hint">MHLW treats it as a "dispute" when you have told the other side and they do not agree.</span></label>
+    <select id="told">
+      <option value="refused">Yes, and they said no</option>
+      <option value="noanswer">Yes, and they did not answer</option>
+      <option value="not">Not yet</option>
+    </select>
+    <label class="f" for="other">Is it already somewhere else?</label>
+    <select id="other">
+      <option value="none">No</option>
+      <option value="court">A court case or labour tribunal (労働審判) has started or finished</option>
+      <option value="union">A union is already negotiating it with the company</option>
+    </select>
+    <label class="f" for="want">What do you want first?</label>
+    <select id="want">
+      <option value="talk">A neutral expert to help us talk and settle</option>
+      <option value="pointer">The Labour Bureau to point out the problem to the company</option>
+      <option value="unsure">Not sure yet</option>
+    </select>
+  </div>
+
+  <div class="card in2">
+    <h2>2. For the application draft</h2>
+    <label class="f" for="pref">Prefecture of the workplace<span class="hint">Where you worked when the dispute started. That Labour Bureau takes the form.</span></label>
+    <input id="pref" type="text" placeholder="e.g. Osaka">
+    <label class="f" for="start">Date it started<span class="hint">e.g. the day you were told about the dismissal.</span></label>
+    <input id="start" type="date">
+    <label class="f" for="asked">Date you last asked the company</label>
+    <input id="asked" type="date">
+    <label class="f" for="what">What happened, in short<span class="hint">Facts only, with dates.</span></label>
+    <textarea id="what"></textarea>
+    <label class="f" for="claim">What you ask the company for<span class="hint">e.g. withdraw the dismissal, or pay a settlement of a set amount.</span></label>
+    <textarea id="claim"></textarea>
+    <label class="f" for="ended">If mediation was ended: date you got the notice<span class="hint">Leave empty if not.</span></label>
+    <input id="ended" type="date">
+  </div>
+  <button id="make" type="button">Show my route and draft</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Steps in order</h3>
+    <div id="steps"></div>
+    <h3>Application draft (あっせん申請書)</h3>
+    <div class="rec" id="rec"></div>
+    <button type="button" class="copy" id="copy">Copy the draft</button>
+    <h3>Dates</h3>
+    <div id="dates"></div>
+    <h3>Good to know</h3>
+    <div class="ng" id="warn"></div>
+  </div>
+
+  <p class="note">A first guide based on the Act on Promoting the Resolution of Individual Labour Disputes (個別労働関係紛争の解決の促進に関する法律, Articles 1-5, 12-16 and 22) and its Enforcement Regulations (Articles 4-6, 8, 9, 12 and 14) on e-Gov, the Civil Code (Articles 140, 141 and 695), the MHLW page on individual labour dispute resolution, the MHLW leaflet 職場のトラブル解決サポートします, and the MHLW application form (様式第1号), checked December 2026. This page does not decide who is right, how much you can get, or whether to go to court. Please ask the general labour consultation corner about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value.trim(); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmtD(d) { return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+  function fmt(s) { return fmtD(parse(s)); }
+  function jd(s) { var d = parse(s); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  var KIND = {
+    dismiss: ["Dismissal", "解雇"],
+    nonrenew: ["Contract not renewed", "雇止め"],
+    change: ["Worse conditions or a transfer", "労働条件の不利益変更・配置転換"],
+    bully: ["Bullying or harassment", "いじめ・嫌がらせ"],
+    quit: ["Pushed to quit", "退職勧奨"],
+    money: ["Money on leaving", "退職に伴う金銭"],
+    unpaid: ["Unpaid wages or overtime", "賃金・残業代の不払い"],
+    hiring: ["Hiring or a job offer", "募集・採用"],
+    other: ["Other", "その他"]
+  };
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+  }
+  var recText = "";
+  function make() {
+    ["steps", "dates"].forEach(function (id) { $(id).innerHTML = ""; });
+    var kind = v("kind"), you = v("you"), told = v("told"), other = v("other"), want = v("want");
+    var warn = [], low = false, vt, vs, route = "assen";
+    if (you === "public") {
+      low = true; route = "none";
+      vt = "This system usually does not cover you";
+      vs = "The Act does not apply to national and local public servants, except some groups such as workers of local public enterprises (Article 22). Ask your own office's personnel window, or the general labour consultation corner, which applies to you.";
+    } else if (other === "court") {
+      low = true; route = "none";
+      vt = "Not covered while a court case is running or finished";
+      vs = "MHLW says disputes being handled in court, or with a final judgment, are not covered by advice, guidance or mediation. Talk with the court side, or the lawyer if you have one.";
+    } else if (other === "union") {
+      low = true; route = "none";
+      vt = "Not covered while the union is negotiating it";
+      vs = "MHLW says disputes that a union has taken up with the company, and that are being discussed between them, are not covered. Ask the union first.";
+    } else if (kind === "hiring") {
+      route = "guide";
+      vt = "Route: advice and guidance (助言・指導)";
+      vs = "Disputes about recruitment and hiring are covered by the Labour Bureau Director's advice and guidance, but not by mediation (Articles 4 and 5).";
+    } else if (kind === "unpaid") {
+      route = "kantoku";
+      vt = "First stop: the general labour consultation corner";
+      vs = "Unpaid wages or overtime can be a breach of the Labour Standards Act. MHLW says that when a breach of law may be involved, the corner passes it to the office that can instruct the company, such as the Labour Standards Inspection Office. Mediation can still be used for a civil dispute about the money.";
+    } else if (want === "pointer") {
+      route = "guide";
+      vt = "Route: advice and guidance (助言・指導), then mediation if needed";
+      vs = "The Labour Bureau Director points out the problem and shows a direction to settle. It does not force anything. If it does not settle, you can move to mediation.";
+    } else {
+      vt = "Route: mediation (あっせん) by the Dispute Coordinating Committee";
+      vs = "A panel of three labour experts (lawyers, professors, labour and social security attorneys) hears both sides, usually in separate rooms, and helps you settle. Free and not public. The company can say no to taking part.";
+    }
+    if (route !== "none" && told === "not") {
+      vs += "\nYou have not told the company yet. MHLW says that only being unhappy, without telling the other side what you want, is not yet a \"dispute\". Tell the company first, in writing if you can, and keep a copy.";
+    }
+    if (route !== "none" && (told === "refused" || told === "noanswer") && route !== "kantoku") {
+      vs += "\nThe Labour Bureau Director decides whether to pass the case to the committee, after hearing your side if needed.";
+    }
+    var n = 1;
+    function step(title, sub) { put("steps", "Step " + (n++), title, sub); }
+    if (route === "none") {
+      step("General labour consultation corner (総合労働相談コーナー)", "Free, no booking, phone or in person. They can tell you about other bodies, such as courts or the prefecture's labour office.");
+    } else {
+      step("General labour consultation corner (総合労働相談コーナー)", "Free, no booking. Explain the dispute and ask which system fits. They take applications for advice, guidance and mediation.");
+      if (route === "kantoku") step("Labour Standards Inspection Office (労働基準監督署)", "If the corner thinks a breach of law may be involved, it passes the case to an office with power to instruct the company.");
+      if (route === "guide") step("Ask for advice and guidance (助言・指導の申出)", "At the Labour Bureau's Equal Employment Department or the consultation corner. The Director points out the problem to both sides.");
+      if (route !== "none" && kind !== "hiring") {
+        step("Hand in the mediation form (あっせん申請書)", "To the Labour Bureau of the prefecture where you worked when the dispute started" + (v("pref") ? " (" + v("pref") + ")" : "") + ": its Equal Employment Department, or any consultation corner in that prefecture. In person is preferred; by post is possible from far away. Online through e-Gov is also possible.");
+        step("Notice and the company's answer", "If the case goes to the committee, both sides get a notice with the names of the three mediators. If the company says it will not take part, mediation ends.");
+        step("Mediation day (あっせん期日)", "Usually one day. Each side waits in a separate room and the mediators talk with each side. If both sides ask, they show a proposal. You do not have to accept it.");
+        step("Agreement or end", "An agreement has the effect of a settlement contract under the Civil Code. It cannot be enforced by itself, like a court judgment can. If there is no agreement, the mediation ends and you get a notice.");
+      }
+    }
+    var P = v("pref") || "(prefecture)";
+    var S = v("start") ? fmt(v("start")) + " / " + jd(v("start")) : "(date)";
+    var A = v("asked") ? fmt(v("asked")) + " / " + jd(v("asked")) : "(date)";
+    var K = KIND[kind];
+    recText = "MEDIATION APPLICATION DRAFT / あっせん申請書（下書き）\n" +
+      "To / 宛先: " + P + " Labour Bureau Director / " + (v("pref") ? v("pref") + " " : "") + "労働局長 殿\n" +
+      "\n[1] Worker / 労働者\n Name (with furigana), address, phone\n 氏名（ふりがな）・住所・電話\n" +
+      "\n[2] Employer / 事業主\n Company name, address, phone\n + workplace name and address if different\n 名称・住所・電話（事業場が違えばその名称・所在地も）\n" +
+      "\n[3] What you ask for and why / あっせんを求める事項及びその理由\n Topic / 種類: " + K[0] + " (" + K[1] + ")\n What happened: " + (v("what") || "-") + "\n What I ask for: " + (v("claim") || "-") + "\n" +
+      "\n[4] How the dispute went / 紛争の経過\n Started / 発生した日: " + S + "\n Last asked the company / 最後に会社に求めた日: " + A + "\n Company's answer / 会社の回答: " + ({ refused: "refused / 拒否された", noanswer: "no answer / 回答なし", not: "not asked yet / まだ伝えていない" })[told] + "\n" +
+      "\n[5] Other / その他参考となる事項\n Court case / 訴訟・労働審判: " + (other === "court" ? "yes / あり" : "none / なし") + "\n Other bodies / 他の機関: none / 利用していない\n Union talks / 労働組合との交渉: " + (other === "union" ? "yes / あり" : "none / なし") + "\n" +
+      "\n[6] Date and applicant / 申請日・申請人\n Date / 日付: (date you hand it in)\n Applicant / 申請人: your name / 氏名";
+    $("rec").textContent = recText;
+    if (v("start")) put("dates", "Started", fmt(v("start")), "Write this date in box [4]. If it is an ongoing act, also write the date it last happened.");
+    if (v("asked")) put("dates", "Last asked the company", fmt(v("asked")), "Also goes in box [4], with what the company said.");
+    if (v("ended")) {
+      var e = parse(v("ended")), last = new Date(e.getFullYear(), e.getMonth(), e.getDate() + 30);
+      put("dates", "30 days after the end notice", fmtD(last), "If mediation ended, and you sue for the same claim within 30 days of getting the notice, the time limit is treated as if you sued on the day you applied for mediation (Article 16). Counted under the Civil Code: the day you got the notice is not counted. Check the exact last day with a lawyer or the court.");
+    }
+    warn.push("- This page does not decide who is right or how much you can get. The mediators help both sides talk; they do not judge.");
+    warn.push("- The company can refuse to take part. Then mediation ends and the corner tells you about other bodies.");
+    warn.push("- Firing or treating you worse because you asked for advice, guidance or mediation is banned (Articles 4 and 5).");
+    warn.push("- You can bring a helper (補佐人) or a representative (代理人) only with the mediators' permission. The forms are on the MHLW page.");
+    warn.push("- A labour tribunal (労働審判) or a court case are different systems with fees. Ask the corner how they compare.");
+    $("vbox").className = "verdict" + (low ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = recText, label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("kind").value = "dismiss"; $("you").value = "worker"; $("told").value = "refused"; $("other").value = "none"; $("want").value = "talk";
+    $("pref").value = "Osaka"; $("start").value = "2026-11-02"; $("asked").value = "2026-11-16";
+    $("what").value = "Told on 2 Nov that I would be dismissed on 30 Nov for poor business results. No reason was given for choosing me.";
+    $("claim").value = "Withdraw the dismissal. If not, pay a settlement for the loss.";
+    $("ended").value = "2027-01-15";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
