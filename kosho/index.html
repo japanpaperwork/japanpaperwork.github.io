@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unemployment Lump-Sum After 65 in Japan: Date Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+</head>
+<body>
+<main>
+  <h1>Unemployment lump-sum after 65 in Japan: date checker</h1>
+  <p class="lead">For anyone who left a job in Japan at age 65 or older and was in employment insurance (雇用保険). Enter your last day, your insured months and why you left. You see whether the conditions look met, how many days' worth you can get (30 or 50), the waiting dates, and the last day it can be paid. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your job</h2>
+    <label class="f" for="age">Your age on your last day</label>
+    <select id="age">
+      <option value="65">65 or older</option>
+      <option value="64">64 or younger</option>
+    </select>
+    <label class="f" for="leave">Last day of employment (離職日)<span class="hint">As on your separation notice (離職票).</span></label>
+    <input id="leave" type="date">
+    <label class="f" for="mon">Months in the last year with pay for 11+ days<span class="hint">Count back in 1-month blocks from your last day. A month with 80+ paid hours can count too. Check 離職票-2.</span></label>
+    <input id="mon" type="number" min="0" max="12" value="12" inputmode="numeric">
+    <label class="f" for="len">How long were you insured in total?<span class="hint">Your insured period (被保険者であった期間). Hello Work decides the exact figure.</span></label>
+    <select id="len">
+      <option value="50">1 year or more</option>
+      <option value="30">Under 1 year</option>
+    </select>
+    <label class="f" for="why">Why did you leave?</label>
+    <select id="why">
+      <option value="co">Company reasons (dismissal, closure, contract end)</option>
+      <option value="own" selected>My own reasons (I quit)</option>
+      <option value="fault">Dismissed for serious misconduct</option>
+    </select>
+  </div>
+
+  <div class="card in2">
+    <h2>2. Your Hello Work visit</h2>
+    <label class="f" for="go">Day you go (or went) to Hello Work<span class="hint">The day you hand in the separation notice and register as a job seeker. Leave empty to use today.</span></label>
+    <input id="go" type="date">
+  </div>
+  <button id="make" type="button">Show my dates</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vbox"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Your dates</h3>
+    <div id="dates"></div>
+    <h3>What to bring</h3>
+    <div id="steps"></div>
+    <h3>Good to know</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the MHLW and Hello Work leaflet for the lump-sum for older job seekers (高年齢求職者給付金, version LL071030) and the Japan Pension Service page on pensions and unemployment benefits, checked December 2026. Hello Work sets your recognition day and decides the amount. Please ask Hello Work about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function add(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  // last day of a period of m months counted from day d
+  function endM(d, m) {
+    var y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return day > last ? new Date(y, mo, last) : new Date(y, mo, day - 1);
+  }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function fmt(d) { return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + " " + d.getFullYear(); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function make() {
+    if (!v("leave")) { alert("Please enter your last day of employment."); return false; }
+    ["dates", "steps"].forEach(function (id) { $(id).innerHTML = ""; });
+    lines = [];
+    var leave = parse(v("leave")), go = v("go") ? parse(v("go")) : today();
+    var mon = Math.max(0, Math.min(12, +v("mon") || 0)), days = +v("len"), why = v("why"), warn = [];
+    var low = false, vt, vs;
+    var deadline = endM(add(leave, 1), 12);
+    if (diff(leave, go) < 0) { alert("The Hello Work day is before your last day. Please check the dates."); return false; }
+
+    if (v("age") === "64") {
+      vt = "This lump-sum is for people 65 or older.";
+      vs = "If you were 64 or younger on your last day, the usual unemployment benefit (basic allowance, 基本手当) is the one to ask about. If your 65th birthday was close to your last day, ask Hello Work which one applies.";
+      low = true;
+    } else if (mon < 6) {
+      vt = "The 6-month condition does not look met.";
+      vs = "You need at least 6 insured months (11+ paid days, or 80+ paid hours) in the year before your last day. You entered " + mon + ". Show 離職票-2 at Hello Work: months from another job in that year may count.";
+      low = true;
+    } else {
+      vt = "Up to " + days + " days' worth, paid in one lump sum.";
+      vs = "Insured " + (days === 50 ? "1 year or more" : "under 1 year") + ", " + mon + " qualifying months. The daily amount is worked out by Hello Work from your pay before you left.";
+    }
+
+    put("dates", "Last day", fmt(leave), "Your last day of employment.");
+    put("dates", "Payment deadline", fmt(deadline), "1 year from the day after your last day. Days that fall after this are not paid.");
+    var wEnd = add(go, 6);
+    put("dates", "Hello Work visit", fmt(go), "Hand in 離職票-1 and -2 and register as a job seeker at the Hello Work for your address.");
+    put("dates", "Waiting period ends", fmt(wEnd), "7 days of being out of work, counted from the visit. Nothing is paid for these days.");
+    var rm = why === "own" ? (diff(new Date(2025, 2, 31), leave) <= 0 ? 2 : 1) : why === "fault" ? 3 : 0;
+    var from = add(wEnd, 1);
+    if (rm) {
+      var rEnd = endM(from, rm);
+      put("dates", "Benefit restriction ends", fmt(rEnd), rm + " month" + (rm > 1 ? "s" : "") + " after the waiting period (" + (why === "fault" ? "dismissed for serious misconduct" : rm === 2 ? "quit on or before 31 Mar 2025" : "quit for your own reasons") + ").");
+      from = add(rEnd, 1);
+    }
+    put("dates", "Recognition day: from about", fmt(from), "Hello Work gives you one recognition day (失業の認定日) after this. You must go that day and be out of work.");
+    var left = diff(from, deadline) + 1;
+    if (left <= 0) {
+      low = true;
+      put("dates", "Days left before the deadline", "0", "The earliest recognition day is after the deadline. Ask Hello Work right away.");
+      if (mon >= 6 && v("age") !== "64") { vt = "Too late for the payment, by this count."; vs = "The deadline is " + fmt(deadline) + ". Ask Hello Work right away about your case."; }
+    } else if (left < days) {
+      low = true;
+      put("dates", "Days left before the deadline", "about " + left, "Fewer than " + days + ". Only the days up to the deadline are paid, so you may get about " + left + " days' worth.");
+      if (mon >= 6 && v("age") !== "64") vs += "\nBut your visit is late: the payment may shrink to about " + left + " days' worth.";
+    } else {
+      put("dates", "Days left before the deadline", "about " + left, "Enough for " + days + " days' worth, if you go on the recognition day you are given.");
+    }
+    put("steps", "1", "離職票-1 and 離職票-2", "Separation notice from your company. Ask the company if it has not arrived.");
+    put("steps", "2", "My Number card", "Or: a My Number document plus photo ID (residence card).");
+    put("steps", "3", "1 photo, 3.0 cm × 2.4 cm", "Not needed if you show your My Number card each time.");
+    put("steps", "4", "Bank book or cash card", "An account in your own name.");
+
+    warn.push("- Go early. The deadline does not move, even if your visit is late.");
+    warn.push("- If you start a job, or work part-time, tell Hello Work. Work of under 20 hours a week may still allow payment; ask.");
+    warn.push("- Pensions: the Japan Pension Service rule that stops a pension while you claim is for the basic allowance and pensions before 65. Ask the pension office if unsure.");
+    warn.push("- This is a first guide. Hello Work decides the dates and the amount.");
+    $("vbox").className = "verdict" + (low ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+    lines.unshift(vt + " " + vs.replace(/\n/g, " "));
+    $("warn").textContent = warn.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My lump-sum dates (65+)\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("age").value = "65"; $("leave").value = "2026-11-30"; $("mon").value = "12"; $("len").value = "50";
+    $("why").value = "own"; $("go").value = "2026-12-21";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
