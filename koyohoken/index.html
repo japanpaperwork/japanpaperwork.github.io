@@ -164,7 +164,7 @@
       if (now > due) put("dates", "Check now", "Past the deadline", "You should already be able to see your record. Ask the company for the confirmation notice, or check it yourself (below).");
       else put("dates", "Check after", fmt(due), "Ask the company for the confirmation notice after this date.");
       var back = new Date(now.getFullYear() - 2, now.getMonth(), now.getDate());
-      put("dates", "If it was never filed", "Back to about " + fmt(back), "Once Hello Work confirms you, your insured time can count back to 2 years before that confirmation (longer if the premium was taken from your pay and this is clear).");
+      if (now > due) put("dates", "If it was never filed", "Back to about " + fmt(back), "Once Hello Work confirms you, your insured time can count back to 2 years before that confirmation (longer if the premium was taken from your pay and this is clear).");
     }
     if (hrs >= 10 && hrs < 20) {
       put("dates", "From " + fmt(CHANGE), "The line becomes 10 hours", "A 2024 law change lowers the weekly line from 20 to 10 hours on 1 Oct 2028. At " + hrs + " hours, you may be covered then, if the other conditions are met.");
@@ -176,7 +176,7 @@
     put("steps", "4", "Ask Hello Work in writing", "Fill in the 雇用保険被保険者資格取得届出確認照会票 (name, birth date, company name are enough) and bring ID, e.g. residence card copy, My Number card or 住民票. In person, by mail, or by someone with your letter of authority. Not by phone.");
 
     var rate = +v("biz"), pay = +v("pay") || 0;
-    if (pay > 0) {
+    if (pay > 0 && !low) {
       var p = Math.round(pay * rate / 1000);
       put("steps", "Premium", "About " + p.toLocaleString("en-US") + " yen a month", "Your share for April 2026 to March 2027: " + rate + "/1,000 of your pay (" + (rate === 5 ? "most businesses" : "agriculture, sake brewing, construction") + "). From April 2025 to March 2026 it was " + (rate + 0.5) + "/1,000. Rounding can make it a yen different.");
     }
