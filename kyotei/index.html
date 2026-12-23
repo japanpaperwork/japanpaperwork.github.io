@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Japan Pension Agreements: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .opt { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(9px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pension agreements between Japan and your country: checker</h1>
+  <p class="lead">For anyone who has worked in Japan and in another country. Enter your country, how you came to work in Japan and your pension years. You see which country's system you should be in, your 5-year date, whether your years can be added together for a Japanese pension, and what to think about before a lump-sum withdrawal. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. Your country and your work in Japan</h2>
+    <label class="f" for="cty">Country whose pension system you were (or are) in<span class="hint">The country where you paid in, not your nationality.</span></label>
+    <select id="cty"></select>
+    <label class="f" for="how">How you work in Japan</label>
+    <select id="how">
+      <option value="s5">Sent by my employer there, for 5 years or less</option>
+      <option value="s6">Sent by my employer there, for more than 5 years</option>
+      <option value="hire">Hired by a company in Japan</option>
+      <option value="se5">Self-employed there, working here for 5 years or less</option>
+      <option value="se6">Self-employed in Japan (started here, or for more than 5 years)</option>
+      <option value="past">Not working in Japan now</option>
+    </select>
+    <label class="f" for="start">First day of this work in Japan<span class="hint">Used for the 5-year date. Leave empty to skip.</span></label>
+    <input id="start" type="date">
+  </div>
+
+  <div class="card">
+    <h2>2. Your pension months</h2>
+    <label class="f" for="jp">Months in the Japanese pension system<span class="hint">See Nenkin Net or ask a pension office. 3 years = 36.</span></label>
+    <input id="jp" type="number" min="0" max="600" step="1" value="0" inputmode="numeric">
+    <label class="f" for="ot">Months in the other country's system<span class="hint">Leave out months when you were in both systems. They count once. USA: 1 credit counts as 3 months.</span></label>
+    <input id="ot" type="number" min="0" max="600" step="1" value="0" inputmode="numeric">
+    <label class="f" for="lump">Japan's lump-sum withdrawal payment (脱退一時金)</label>
+    <select id="lump">
+      <option value="no">I have not claimed it</option>
+      <option value="yes">I already received it</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Which system now</h3>
+    <div id="sys"></div>
+    <h3>Adding your years together</h3>
+    <div id="add"></div>
+    <h3>What to do</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Japan Pension Service pages on social security agreements (common rules, Q&amp;A updated December 16, 2026, and the table of agreements) and the Ministry of Health, Labour and Welfare's status chart dated November 17, 2026, checked December 2026. The pension offices of the two countries make the decision. Please ask a pension office (年金事務所) about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  // name, in force, can add years (1/0), Japanese systems besides pension that the agreement covers: h health, e employment insurance
+  var C = [
+    ["Australia","January 2009",1,""],["Austria","December 2025",1,"he"],["Belgium","January 2007",1,"h"],["Brazil","March 2012",1,""],
+    ["Canada","March 2008",1,""],["China","September 2019",0,""],["Czech Republic","June 2009",1,"h"],["Finland","February 2022",1,"e"],
+    ["France","June 2007",1,"h"],["Germany","February 2000",1,""],["Hungary","January 2014",1,"h"],["India","October 2016",1,""],
+    ["Ireland","December 2010",1,""],["Italy","April 2024",0,"e"],["Luxembourg","August 2017",1,"h"],["Netherlands","March 2009",1,"h"],
+    ["Philippines","August 2018",1,""],["Slovakia","July 2019",1,""],["South Korea","April 2005",0,""],["Spain","December 2010",1,""],
+    ["Sweden","June 2022",1,""],["Switzerland","March 2012",1,"h"],["United Kingdom","February 2001",0,""],["USA","October 2005",1,"h"]
+  ];
+  var sel = $("cty");
+  function opt(val, t) { var o = document.createElement("option"); o.value = val; o.textContent = t; sel.appendChild(o); }
+  C.forEach(function (c) { opt(c[0], c[0]); });
+  opt("Poland", "Poland (signed, not in force yet)");
+  opt("none", "Another country (not on this list)");
+
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function ym(n) { var y = Math.floor(n / 12), m = n % 12; return n + " months (" + y + (y === 1 ? " year" : " years") + (m ? " " + m + (m === 1 ? " month" : " months") : "") + ")"; }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function nm0(n) { return /^(USA|Philippines|Netherlands|Czech Republic|United Kingdom)$/.test(n) ? "the " + n : n; }
+  function mo(n) { return n + (n === 1 ? " more month" : " more months"); }
+  function make() {
+    ["sys","add","todo"].forEach(function (i) { $(i).innerHTML = ""; });
+    lines = []; $("err").hidden = true;
+    var jp = Math.floor(+v("jp") || 0), ot = Math.floor(+v("ot") || 0);
+    if (jp < 0 || ot < 0) { $("err").textContent = "Please enter months as 0 or more."; $("err").hidden = false; $("result").hidden = true; return false; }
+    var name = v("cty"), how = v("how"), got = v("lump") === "yes", c = null, warn = [];
+    C.forEach(function (x) { if (x[0] === name) c = x; });
+    var label = c ? nm0(name) : (name === "Poland" ? "Poland" : "your country");
+    var nm = nm0(name);
+    var working = how !== "past", temp = how === "s5" || how === "se5", self = how === "se5" || how === "se6";
+    var noSelf = how === "se5" && (name === "Australia" || name === "India" || name === "China");
+    var vt, vs;
+
+    // which system
+    var exempt = !!c && temp && !noSelf;
+    if (!working) put("sys", "Now", "You are not working in Japan, so there is nothing to choose here", "If you live in Japan, ask your city office about National Pension.");
+    else if (!c) put("sys", "Pension", "Japanese system", (name === "Poland" ? "The agreement was signed in April 2026 but was not in force on November 17, 2026." : "No agreement in force with Japan on the November 17, 2026 list.") + " Your home system follows its own law, so ask there if you must keep paying.");
+    else if (noSelf) put("sys", "Pension", "Ask a pension office", "The agreement with " + nm + " leaves out self-employed people.");
+    else if (exempt) {
+      put("sys", "Pension", "The system of " + nm + " only, if you hold a Certificate of Coverage", self && name === "France" ? "For self-employed people from France, it is decided case by case." : "Without the certificate, the Japanese system applies.");
+    } else put("sys", "Pension", "Japanese system only", how === "s6" ? "The general rule for a posting expected to be over 5 years. Under some agreements, the first 5 years are exempt whatever the expected length. Ask your employer." : "The general rule: you join the system of the country where you work.");
+
+    if (c && temp && !noSelf) {
+      var s = v("start");
+      if (s) {
+        var p = s.split("-"), y = +p[0], m = +p[1] - 1, d = +p[2], end;
+        if (name === "Germany") { end = new Date(y + 5, m, 0); put("sys", "5-year line", "Within 5 years: up to " + fmt(end), "Germany counts by calendar months. The month you start is month 1; this is the end of month 60."); }
+        else { end = new Date(y + 5, m, d - 1); put("sys", "5-year line", "Within 5 years: up to " + fmt(end), "Counted by days. The next day is over 5 years."); }
+      } else put("sys", "5-year line", "Enter your first day of work to see the date", "");
+      if (c[3].indexOf("h") < 0) put("sys", "Health insurance", "Not covered by this agreement: join in Japan", "People sent from this country have to join Japanese health insurance.");
+      else if (name === "Austria") put("sys", "Health insurance", "Employees sent from Austria join Japanese health insurance too", "A special rule in this agreement.");
+      else if (name === "USA") put("sys", "Health insurance", "Exempt only with private US cover for care in Japan", "Your spouse and children in Japan need that cover too.");
+      else put("sys", "Health insurance", "Covered by this agreement", "Check what your certificate says.");
+      if (c[3].indexOf("e") >= 0) put("sys", "Employment insurance", "Also covered by this agreement", "Ask your employer how it is handled.");
+    }
+
+    // adding years
+    var total = jp + ot, can = !!c && c[2] === 1, counted = got ? 0 : jp;
+    if (got) {
+      put("add", "Japan", "The Japanese months you were paid out for no longer count", "Months you paid in after that payment can still count. Enter only those and choose \"I have not claimed it\" to check them.");
+      vt = "The lump-sum payment erased those Japanese months."; vs = "They cannot be added under an agreement any more.";
+    } else if (jp >= 120) {
+      put("add", "Japan", ym(jp) + ": 10 years reached on Japanese months alone", "You do not need an agreement for the 10-year line.");
+      vt = "You have the 10 years for a Japanese old-age pension."; vs = "No adding needed on the Japanese side.";
+    } else if (jp === 0) {
+      put("add", "Japan", "No Japanese months entered", "A Japanese pension is paid for the months you were in the Japanese system.");
+      vt = "No Japanese months yet."; vs = can ? "If you join the Japanese system, your months can be added to those in " + nm + "." : "The 10-year line needs Japanese months here.";
+    } else if (can) {
+      put("add", "Total", ym(jp) + " + " + ym(ot) + " = " + ym(total), "Line for a Japanese old-age pension: 120 months.");
+      if (total >= 120) {
+        put("add", "Japan", "The 10-year line looks met with " + nm, "Japan pays only for your " + jp + " Japanese months.");
+        vt = "Your years together reach the 10-year line."; vs = "Think carefully before you claim the lump-sum withdrawal payment. It would erase the Japanese months.";
+      } else {
+        put("add", "Japan", mo(120 - total) + " to reach 10 years", "Months in either country can fill the gap, as long as they do not overlap.");
+        vt = "Not at 10 years yet, but your months can be added."; vs = "You are " + (120 - total) + (total === 119 ? " month" : " months") + " short in total.";
+      }
+    } else {
+      put("add", "Japan", "Months in " + label + " cannot be added", c ? "The agreement with " + nm + " only stops double payments." : "There is no agreement in force to add them.");
+      put("add", "Japan alone", mo(120 - jp) + " in Japan to reach 10 years", "");
+      vt = "Your years cannot be added together."; vs = "For the 10-year line, only your Japanese months count (" + ym(jp) + ").";
+    }
+    if (can && !got) put("add", nm.charAt(0).toUpperCase() + nm.slice(1), "Japanese months may also help you qualify there", "Each country has its own minimum and its own rules." + (name === "USA" ? " The US side needs at least 6 US credits." : name === "Philippines" ? " The Philippine side needs at least 1 year of Philippine coverage." : name === "India" ? " The Provident Fund (EPF) is outside the adding rule." : ""));
+
+    // to do
+    if (exempt) {
+      put("todo", "Before you come", self ? "Apply for the Certificate of Coverage (適用証明書) yourself" : "Ask your employer there to apply for the Certificate of Coverage (適用証明書)", "It comes from the pension institution in " + nm + ".");
+      put("todo", "In Japan", (name === "Belgium" || name === "France" || self) ? "Keep the certificate yourself" : "Give the certificate to your workplace in Japan", "Show it if a pension office asks why you are not in the Japanese system.");
+      put("todo", "In Japan", "File the 条約等適用者に関する届書 with a copy of the certificate", "You file at a pension office, or your workplace files.");
+      put("todo", "Staying longer", "Ask about an extension before the certificate ends", self ? "You apply in " + nm + "." : "Your employer applies in " + nm + ".");
+    } else if (working) {
+      if (self) put("todo", "City office", "Join National Pension and National Health Insurance", noSelf ? "First ask a pension office which system applies." : "At the city office where you live.");
+      else put("todo", "Your company", "Check that you are in 厚生年金 and 健康保険", "The company in Japan files this. Look at your pay slip.");
+      if (c && (how === "hire" || how === "s6")) put("todo", "Still charged in " + nm + "?", "Ask about a Japanese Certificate of Coverage", "It shows " + nm + " that you are in the Japanese system.");
+    }
+    if (!got && jp > 0) put("todo", "Before you leave Japan", "Save your Basic Pension Number and your pension record", "You need the number for any claim later.");
+    if (can && !got && jp > 0) put("todo", "Before a lump-sum claim", "Ask a pension office to compare the two choices", "The claim has to be made within 2 years of leaving Japan.");
+    if (can && !got) put("todo", "When you claim a pension", "You can hand in the claim in either country", "In Japan: a pension office (年金事務所).");
+    else if (name === "Italy") put("todo", "When you claim a pension", "You can hand in the claim in either country", "But the years are not added.");
+    else if (c && c[2] === 0) put("todo", "When you claim a pension", "Claim from each country directly", "This agreement has no hand-in service.");
+
+    if (can && !got) warn.push("- After a lump-sum withdrawal payment, those Japanese months cannot be added.");
+    if (can) warn.push("- Only ONE agreement country can be added to Japan at a time. Two countries plus Japan do not add up.");
+    if (jp < 120) warn.push("- Permanent residents and people who became Japanese: some time abroad may count toward the 10 years without an agreement. Ask a pension office.");
+    warn.push("- You cannot choose the system you like better. The rule decides.");
+    if (exempt && (name === "France" || name === "Netherlands" || name === "Brazil")) warn.push("- " + name + ": a second posting needs a gap of 1 year or more.");
+    if (exempt && name === "USA") warn.push("- USA: you need at least 6 months of work and coverage there just before you come.");
+    if (exempt) warn.push("- Your spouse and children are not exempt just because their names are on the certificate. They need their own papers.");
+    warn.push("- Adding years helps you qualify. It does not move money between countries.");
+    $("vt").textContent = vt; $("vs").textContent = vs; lines.unshift(vt + " " + vs);
+    $("warn").textContent = warn.join("\n"); lines.push(warn.join("\n"));
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My pension agreement check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  sel.value = "USA";
+  if (DEMO) {
+    sel.value = "Philippines"; $("how").value = "hire"; $("start").value = "2023-04-01"; $("jp").value = "45"; $("ot").value = "80";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
