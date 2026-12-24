@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Disability Pension in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .opt { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(9px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Disability pension in Japan: first-visit date checker</h1>
+  <p class="lead">For residents in Japan with a long illness or injury. Enter your birth date, the day you first saw a doctor for it, and your pension status on that day. You see which disability pension the date points to, the day your condition is judged, the 12 months that must have no unpaid months, and the papers to collect. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The first visit</h2>
+    <label class="f" for="fv">First visit to a doctor for this illness or injury<span class="hint">The first doctor of all, even if the clinic was small or the diagnosis was different then. A dentist counts too.</span></label>
+    <input id="fv" type="date">
+    <label class="f" for="sys">Your pension on that day</label>
+    <select id="sys">
+      <option value="epi">Employees' Pension (厚生年金), through a company</option>
+      <option value="np">National Pension (国民年金), paid by myself or exempt</option>
+      <option value="c3">Dependent spouse of a company employee (第3号)</option>
+      <option value="u20">Under 20 and not in any pension</option>
+      <option value="o60">Age 60 to 64, living in Japan, not in any pension</option>
+      <option value="agr">Not in Japan's system, but in the system of an agreement country</option>
+      <option value="none">None of these</option>
+    </select>
+    <label class="f" for="bd">Your birth date</label>
+    <input id="bd" type="date">
+    <label class="f" for="dia">First day of dialysis (人工透析), if any<span class="hint">Leave empty if this is not your case.</span></label>
+    <input id="dia" type="date">
+  </div>
+
+  <div class="card">
+    <h2>2. Your pension payments</h2>
+    <label class="f" for="un">Unpaid months in the 12-month window<span class="hint">The result shows which 12 months to look at. Exempt months are not unpaid months.</span></label>
+    <select id="un">
+      <option value="dk">I don't know yet</option>
+      <option value="no">No unpaid month</option>
+      <option value="yes">One or more unpaid months</option>
+    </select>
+    <label class="f" for="tot">All months in the system, up to 2 months before the first visit<span class="hint">Only needed if you have unpaid months. Leave 0 to skip.</span></label>
+    <input id="tot" type="number" min="0" max="600" step="1" value="0" inputmode="numeric">
+    <label class="f" for="paid">Of those, months paid or exempt</label>
+    <input id="paid" type="number" min="0" max="600" step="1" value="0" inputmode="numeric">
+    <label class="f" for="cl">Day you plan to claim<span class="hint">Leave empty to use today.</span></label>
+    <input id="cl" type="date">
+  </div>
+  <button id="make" type="button">Check</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vd"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>Your dates</h3>
+    <div id="dates"></div>
+    <h3>The payment rule</h3>
+    <div id="pay"></div>
+    <h3>Papers to collect</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Japan Pension Service pages on disability pensions and its Disability Pension Guide for fiscal year 2026, checked December 2026. It does not judge your grade. The Japan Pension Service decides. Please ask a pension office (年金事務所) about your own case.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function my(d) { return MON[d.getMonth()] + " " + d.getFullYear(); }
+  function parse(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  // the day after a period of n months has passed; if that day does not exist, the 1st of the next month
+  function addM(d, n) {
+    var last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0);
+    return d.getDate() > last.getDate() ? new Date(d.getFullYear(), d.getMonth() + n + 1, 1) : new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+  }
+  function mStart(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function fail(m) { $("err").textContent = m; $("err").hidden = false; $("result").hidden = true; return false; }
+  function make() {
+    ["dates","pay","todo"].forEach(function (i) { $(i).innerHTML = ""; });
+    lines = []; $("err").hidden = true;
+    var fv = parse(v("fv")), bd = parse(v("bd")), dia = parse(v("dia")), sys = v("sys"), un = v("un"), warn = [];
+    var tot = Math.floor(+v("tot") || 0), paid = Math.floor(+v("paid") || 0);
+    var now = new Date(); now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var cl = parse(v("cl")) || now;
+    if (!fv || !bd) return fail("Please enter the first visit and your birth date.");
+    if (fv < bd) return fail("The first visit is before your birth date. Please check.");
+    if (fv > now) return fail("The first visit is in the future. Please check.");
+    if (paid > tot || tot < 0 || paid < 0) return fail("Paid or exempt months cannot be more than all months.");
+    if (dia && dia < fv) return fail("Dialysis starts before the first visit. The first visit is the first doctor for the illness that led to it.");
+    var b20 = addM(bd, 240), b60 = addM(bd, 720), b65 = addM(bd, 780);
+    if (sys === "u20" && fv >= b20) return fail("You were 20 or older on that day. Please choose another pension status.");
+    if (sys === "o60" && (fv < b60 || fv >= b65)) return fail("You were not 60 to 64 on that day. Please choose another pension status.");
+    var lim65 = new Date(b65.getFullYear(), b65.getMonth(), b65.getDate() - 2);
+
+    // day the condition is judged
+    var cert = addM(fv, 18), why = "1 year and 6 months after the first visit.";
+    if (dia) { var d3 = addM(dia, 3); if (d3 < cert) { cert = d3; why = "3 months after dialysis started, because that is earlier than 1 year 6 months."; } }
+    if (sys === "u20" && b20 > cert) { cert = b20; why = "Around your 20th birthday, because 1 year 6 months ends before you turn 20."; }
+
+    // payment rule
+    var w1 = mStart(fv, -13), w2 = mStart(fv, -2), under65 = fv < b65, ok;
+    var twoThirds = tot > 0 ? paid * 3 >= tot * 2 : null;
+    var one = under65 && fv <= new Date(2036, 2, 31);
+    if (sys === "u20") ok = "free";
+    else if (one && un === "no") ok = "yes";
+    else if (twoThirds === true) ok = "yes";
+    else if (twoThirds === false && (un === "yes" || !one)) ok = "no";
+    else ok = "ask";
+
+    var kind = { epi: "Disability Employees' Pension", np: "Disability Basic Pension", c3: "Disability Basic Pension", u20: "Disability Basic Pension (under-20 rule)", o60: "Disability Basic Pension", agr: "Possible through the pension agreement", none: "The first-visit rule looks not met" }[sys];
+    var gr = sys === "epi" ? "Grades 1, 2 and 3. Grades 1 and 2 also come with the Basic Pension." : sys === "agr" ? "The years or the first visit there may be treated like Japanese ones. The amount is reduced to fit your Japanese months." : sys === "none" ? "Check your record first. A gap may be a mistake." : "Grades 1 and 2 only. There is no Grade 3 here.";
+    var vt = kind + (sys === "none" || sys === "agr" ? "" : " is the one to ask about.");
+    var tail = sys === "none" ? "" : ok === "yes" || ok === "free" ? " The payment rule looks met." : ok === "no" ? " But the payment rule looks NOT met with these numbers." : " Check the payment rule next.";
+    $("vd").className = "verdict" + (sys === "none" || ok === "no" ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = gr + tail;
+
+    put("dates", "First visit (初診日)", fmt(fv), "Everything is counted from this day.");
+    put("dates", "Day your condition is judged (障害認定日)", fmt(cert), why + " If the condition became fixed earlier, that day is used.");
+    if (cl < cert) put("dates", "Claim", "Too early on " + fmt(cl) + " unless the condition is already fixed", "Collect the papers now and claim from " + fmt(cert) + ".");
+    else {
+      put("dates", "If your condition met a grade on that day", "Pension from " + my(mStart(cert, 1)), "You can claim later, but only 5 years back can be paid.");
+      if (cl <= lim65) put("dates", "If it got worse only later", "Pension from " + my(mStart(cl, 1)) + ", if you claim on " + fmt(cl), "This type starts the month after you claim. Each month you wait is a month less.");
+    }
+    if (lim65 >= now) put("dates", "Last day for a \"got worse later\" claim", fmt(lim65), "Two days before your 65th birthday.");
+    else put("dates", "\"Got worse later\" claim", "The deadline has passed (" + fmt(lim65) + ")", "Only a claim based on the judging day may be left. Ask a pension office.");
+
+    if (sys === "u20") put("pay", "Payment rule", "Not needed", "Your first visit was before 20 and outside the pension system. An income limit applies instead.");
+    else {
+      if (one) put("pay", "12-month window", my(w1) + " to " + my(w2), "No unpaid month in this window = rule met." + (un === "no" ? " You answered: no unpaid month." : un === "yes" ? " You answered: some unpaid months." : " Check these months on Nenkin Net or at a pension office."));
+      else put("pay", "12-month window", "Not available", "It is only for people under 65 at the first visit, up to March 31, 2036.");
+      if (twoThirds !== null) put("pay", "Two-thirds rule", paid + " of " + tot + " months: " + (twoThirds ? "met" : "not met"), "At least " + Math.ceil(tot * 2 / 3) + " months are needed.");
+      else if (!(one && un === "no")) put("pay", "Two-thirds rule", "Enter your months to see it", "Paid + exempt months must be two-thirds of all months up to " + my(w2) + ".");
+      put("pay", "Checked as of", fmt(new Date(fv.getFullYear(), fv.getMonth(), fv.getDate() - 1)), "The day before the first visit. Paying old months after that does not repair it.");
+    }
+
+    var office = sys === "np" || sys === "u20" || sys === "o60" ? "your city or ward office (市区町村役場)" : "a pension office (年金事務所)";
+    put("todo", "1", "Proof of the first visit (受診状況等証明書)", "From the first clinic, if it is not the one writing your medical certificate.");
+    var far = cl > addM(cert, 12);
+    put("todo", "2", far ? "Two medical certificates (診断書)" : "Medical certificate (診断書)", (sys === "u20" && cert === b20 ? "Around your 20th birthday. Ask the office which months it must cover." : cl < cert ? "Showing your condition within 3 months from " + fmt(cert) + "." : far ? "One for within 3 months from " + fmt(cert) + ", one for the 3 months before you claim." : "Showing your condition within 3 months from " + fmt(cert) + "."));
+    put("todo", "3", "Your own report (病歴・就労状況等申立書)", "Your history, daily life and work, from the start until now.");
+    put("todo", "4", "Claim form (年金請求書), ID papers, bank book", "Family papers too, if you have a spouse or children.");
+    put("todo", "Hand in at", "Ask first at " + office, "They check your months and give you the right certificate form.");
+
+    if (cl > addM(cert, 60)) warn.push("- More than 5 years have passed since the judging day. Older months can no longer be paid.");
+    warn.push("- Clinics may throw records away 5 years after your last visit. Ask for the first-visit proof early.");
+    warn.push("- A company health check is usually NOT the first visit. The first visit for treatment is.");
+    warn.push("- The grade is different from the grade on a disability handbook (障害者手帳).");
+    if (sys === "agr") warn.push("- Not for the UK, South Korea, China and Italy. Their agreements do not add periods.");
+    if (sys === "u20") warn.push("- This pension stops if you move to live abroad.");
+    if (ok === "no" && sys !== "none") warn.push("- Ask a pension office to check for missing or exempt months before you give up." + (sys === "agr" ? "" : " Months in an agreement country may also help."));
+    warn.push("- Leaving Japan? A lump-sum withdrawal payment erases your Japanese months. Ask about this pension first.");
+    $("warn").textContent = warn.join("\n"); lines.push(warn.join("\n"));
+    lines.unshift(vt + " " + gr + tail);
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My disability pension check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("fv").value = "2025-03-25"; $("sys").value = "epi"; $("bd").value = "1990-06-15"; $("un").value = "no"; $("cl").value = "2027-01-15";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
