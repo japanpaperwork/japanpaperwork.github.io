@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Survivor's Pension in Japan: Checker | Japan Paperwork</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --text: #22262b; --sub: #646b74;
+    --line: #dfe3e8; --accent: #2a5d8f; --accent-soft: #e7eff7; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1d20; --card: #25282c; --text: #eceef0; --sub: #a3a9b0;
+      --line: #3a3e44; --accent: #8cb8e3; --accent-soft: #23303d; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #0f1d2b; } }
+  .copy { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 9px; font-size: .92rem; margin-top: 10px; }
+  .verdict { border-radius: 10px; padding: 12px; background: var(--accent-soft); }
+  .verdict.low { background: var(--warn-soft); }
+  .verdict .t { font-weight: 700; font-size: 1.05rem; }
+  .verdict .s { font-size: .9rem; white-space: pre-wrap; }
+  .item { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .item .d { font-size: .85rem; color: var(--sub); }
+  .item .t { font-weight: 700; }
+  .item .s { font-size: .88rem; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .opt { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+  [hidden] { display: none !important; }
+  .mihon .verdict .t, .mihon .verdict .s, .mihon .item .d, .mihon .item .t, .mihon .item .s, .mihon #warn { filter: blur(9px); user-select: none; }
+  .mihon .verdict .t, .mihon .item .t { filter: blur(11px); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Survivor's pension in Japan: who can claim checker</h1>
+  <p class="lead">For families in Japan after a death. Enter the date, the pension status of the person who died, and who you are. You see which survivor's pension to ask about, when it starts and ends, the 12 months that are checked, where to go and which papers to collect. Nothing you enter is sent anywhere; it stays in this page.</p>
+
+  <div class="card">
+    <h2>1. The person who died</h2>
+    <label class="f" for="dd">Date of death</label>
+    <input id="dd" type="date">
+    <label class="f" for="db">Their birth date</label>
+    <input id="db" type="date">
+    <label class="f" for="st">Their pension on that day</label>
+    <select id="st">
+      <option value="epi">Employees' Pension (厚生年金), through a company</option>
+      <option value="np">National Pension (国民年金), paid by themselves or exempt</option>
+      <option value="c3">Dependent spouse of a company employee (第3号)</option>
+      <option value="o60">Age 60 to 64, living in Japan, had been in National Pension</option>
+      <option value="agr">Not in Japan's system, but in the system of an agreement country</option>
+      <option value="none">None of these</option>
+    </select>
+    <label class="f" for="ex">Did one of these also apply?</label>
+    <select id="ex">
+      <option value="no">No, or I don't know</option>
+      <option value="fv">First doctor's visit for the cause of death was while in a company pension, less than 5 years before</option>
+      <option value="dis">Was receiving a Disability Employees' Pension, Grade 1 or 2</option>
+      <option value="y25e">25 years or more of pension months, some in a company pension</option>
+      <option value="y25n">25 years or more of pension months, National Pension only</option>
+    </select>
+    <label class="f" for="un">Their unpaid months<span class="hint">Exempt months are not unpaid months. The result shows which 12 months to look at.</span></label>
+    <select id="un">
+      <option value="dk">I don't know yet</option>
+      <option value="no">No unpaid month in the 12-month window</option>
+      <option value="tt">Two-thirds or more of all their months are paid or exempt</option>
+      <option value="less">Unpaid months in the window, and less than two-thirds paid or exempt</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. You</h2>
+    <label class="f" for="who">You are their...</label>
+    <select id="who">
+      <option value="wife">Wife</option>
+      <option value="husband">Husband</option>
+      <option value="child">Child, not living with a surviving parent</option>
+      <option value="childp">Child, living with your other parent</option>
+      <option value="parent">Parent or grandparent</option>
+    </select>
+    <label class="f" for="bd">Your birth date</label>
+    <input id="bd" type="date">
+    <label class="f" for="kn">Children you live with<span class="hint">For a wife or husband. Count only unmarried children of the person who died (by birth or adoption), up to the March 31 after they turn 18.</span></label>
+    <input id="kn" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
+    <label class="f" for="kb">Youngest child's birth date</label>
+    <input id="kb" type="date">
+    <label class="f" for="sup">Your household</label>
+    <select id="sup">
+      <option value="yes">We lived together</option>
+      <option value="apart">We lived apart, but they sent money or I was on their health insurance</option>
+      <option value="no">Neither</option>
+    </select>
+    <label class="f" for="inc">Your own income in the year before</label>
+    <select id="inc">
+      <option value="ok">Under 8.5 million yen</option>
+      <option value="over">8.5 million yen or more</option>
+    </select>
+  </div>
+  <button id="make" type="button">Check</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>Your result</h2>
+    <div class="verdict" id="vd"><div class="t" id="vt"></div><div class="s" id="vs"></div></div>
+    <h3>The pensions</h3>
+    <div id="pen"></div>
+    <h3>The payment rule</h3>
+    <div id="pay"></div>
+    <h3>Dates and where to go</h3>
+    <div id="dates"></div>
+    <h3>Papers to collect</h3>
+    <div id="todo"></div>
+    <h3>Watch out</h3>
+    <div class="ng" id="warn"></div>
+    <button type="button" class="copy" id="copy">Copy as text</button>
+  </div>
+
+  <p class="note">A first guide based on the Japan Pension Service pages on survivors' pensions and its Survivors' Pension Guide for fiscal year 2026, checked December 2026. The Japan Pension Service decides. Please ask a pension office (年金事務所) about your own case. Children aged 18 or 19 with a Grade 1 or 2 disability, and grandchildren, are not covered by this page.<br>
+  Last updated: December 2026 · Japan Paperwork</p>
+</main>
+
+<script>
+(function () {
+  var Q = location.search, DEMO = Q.indexOf("demo") >= 0;
+  if (Q.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function v(id) { return $(id).value; }
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmt(d) { return MON[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(); }
+  function my(d) { return MON[d.getMonth()] + " " + d.getFullYear(); }
+  function yen(n) { return n.toLocaleString("en-US") + " yen"; }
+  function parse(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function mStart(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  function addY(d, n) { var r = new Date(d.getFullYear() + n, d.getMonth(), d.getDate()); return r.getMonth() !== d.getMonth() ? new Date(d.getFullYear() + n, d.getMonth() + 1, 0) : r; }
+  // in Japanese law an age is reached on the day before the birthday
+  function reach(b, n) { return new Date(b.getFullYear() + n, b.getMonth(), b.getDate() - 1); }
+  function end18(b) { var r = reach(b, 18); return new Date(r.getFullYear() + (r.getMonth() > 2 ? 1 : 0), 2, 31); }
+  var lines = [];
+  function put(box, d, title, sub) {
+    var el = document.createElement("div"); el.className = "item";
+    el.innerHTML = '<div class="d"></div><div class="t"></div><div class="s"></div>';
+    el.querySelector(".d").textContent = d; el.querySelector(".t").textContent = title; el.querySelector(".s").textContent = sub || "";
+    $(box).appendChild(el);
+    lines.push("- " + (d ? d + ": " : "") + title + (sub ? " / " + sub : ""));
+  }
+  function fail(m) { $("err").textContent = m; $("err").hidden = false; $("result").hidden = true; return false; }
+  function make() {
+    ["pen","pay","dates","todo"].forEach(function (i) { $(i).innerHTML = ""; });
+    lines = []; $("err").hidden = true;
+    var dd = parse(v("dd")), db = parse(v("db")), bd = parse(v("bd")), kb = parse(v("kb"));
+    var st = v("st"), ex = v("ex"), un = v("un"), who = v("who"), sup = v("sup"), inc = v("inc"), warn = [];
+    var spouse = who === "wife" || who === "husband", isChild = who === "child" || who === "childp";
+    var kn = spouse ? Math.floor(+v("kn") || 0) : 0;
+    var now = new Date(); now = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!dd || !db || !bd) return fail("Please enter the date of death and both birth dates.");
+    if (dd > now) return fail("The date of death is in the future. Please check.");
+    if (db > dd) return fail("Their birth date is after the date of death. Please check.");
+    if (st === "o60" && (dd < reach(db, 60) || dd >= reach(db, 65))) return fail("They were not 60 to 64 on that day. Please choose another pension status.");
+    if (kn < 0) return fail("Please check the number of children.");
+    if (kn > 0 && !kb) return fail("Please enter the youngest child's birth date.");
+    if (kn > 0 && dd > end18(kb)) return fail("The youngest child was past the March 31 after turning 18. Enter 0 children, or ask a pension office if the child has a disability and is under 20.");
+    if (isChild && dd > end18(bd)) return fail("You were past the March 31 after turning 18 on that day. A child can usually not claim then. If you have a disability and were under 20, ask a pension office.");
+
+    var y25 = ex === "y25e" || ex === "y25n", d65 = dd >= reach(db, 65), newlaw = dd >= new Date(2028, 3, 1);
+    // does the death open each pension?
+    var bRoute = y25 || st === "np" || st === "c3" || st === "o60" || (st === "epi" && !d65);
+    var eRoute = st === "epi" || ex === "fv" || ex === "dis" || ex === "y25e";
+    var agr = st === "agr" && !bRoute && !eRoute;
+    // payment rule
+    var bNeed = bRoute && !y25, eNeed = eRoute && ex !== "dis" && ex !== "y25e";
+    var one = !d65 && dd <= new Date(2036, 2, 31);
+    var rule = un === "tt" || (un === "no" && one) ? "yes" : un === "less" ? "no" : "ask";
+    // who gets it
+    var b = false, e = false, eChild = false, from60 = false, five = false;
+    if (bRoute && ((spouse && kn > 0) || who === "child")) b = true;
+    if (eRoute) {
+      if (who === "wife") { e = true; five = kn === 0 && dd < reach(bd, 30); }
+      else if (who === "husband") {
+        if (dd >= reach(bd, 55)) { e = true; from60 = dd < reach(bd, 60) && !b; }
+        else if (kn > 0) eChild = true;
+      }
+      else if (isChild) e = true;
+      else if (dd >= reach(bd, 55)) { e = true; from60 = dd < reach(bd, 60); }
+    }
+    if (bNeed && rule === "no") b = false;
+    if (eNeed && rule === "no") { e = false; eChild = false; }
+    var tied = sup !== "no" && inc === "ok";
+
+    var vt, vs;
+    if (agr) { vt = "Possible through the pension agreement."; vs = "That day may be treated as if they were insured in Japan. The amount is reduced to fit their Japanese months. Ask a pension office."; }
+    else if (b && e) { vt = "Both survivor's pensions look possible."; vs = "The Basic Pension and the Employees' Pension are paid together."; }
+    else if (b && eChild) { vt = "The Basic Pension for you, the Employees' Pension for your child."; vs = "You were under 55, so the Employees' part goes to the child."; }
+    else if (b) { vt = "The Survivors' Basic Pension looks possible."; vs = "This is the National Pension part."; }
+    else if (e) { vt = "The Survivors' Employees' Pension looks possible."; vs = "This is the company pension part."; }
+    else if (eChild) { vt = "The Employees' Pension may go to your child."; vs = "You were under 55, so it is not paid to you."; }
+    else { vt = "No survivor's pension with these answers."; vs = rule === "no" && (bNeed || eNeed) ? "The payment rule looks not met. Ask for a check of their record, and look at the other payments below." : "Look at the other payments below, and ask a pension office before you give up."; }
+    var any = b || e || eChild;
+    if (any && !tied) vs += "\nBut the support rule looks not met: " + (sup === "no" ? "you need to have shared a living with them." : "income of 8.5 million yen or more. If it will fall below that within about 5 years (for example, retirement), tell the office.");
+    else if (any && rule === "ask" && ((b && bNeed) || ((e || eChild) && eNeed))) vs += "\nCheck the payment rule next.";
+    $("vd").className = "verdict" + (!agr && (!any || !tied) ? " low" : "");
+    $("vt").textContent = vt; $("vs").textContent = vs;
+
+    // pensions
+    var start = my(mStart(dd, 1)), add = function (n) { return Math.min(n, 2) * 243800 + Math.max(n - 2, 0) * 81300; };
+    if (b && spouse) put("pen", "Survivors' Basic Pension (遺族基礎年金)", yen(847300 + add(kn)) + " a year", "Fiscal 2026 rate, with " + kn + (kn > 1 ? " children." : " child.") + (bd < new Date(1956, 3, 2) ? " Slightly less for you, because of your birth year." : "") + " Paid until " + fmt(end18(kb)) + ", when the youngest child ages out. It gets smaller as older children age out.");
+    if (b && who === "child") put("pen", "Survivors' Basic Pension (遺族基礎年金)", "847,300 yen a year, if you are the only child", "Fiscal 2026 rate. With brothers or sisters an amount is added and the total is shared. Paid until " + fmt(end18(bd)) + ".");
+    if (who === "childp" && bRoute) put("pen", "Survivors' Basic Pension (遺族基礎年金)", "Not paid while you live with your father or mother", "This rule changes in April 2028.");
+    if (e) {
+      var how = "About three-quarters of the earnings-related part of their company pension." + (ex === "y25e" && st !== "epi" ? "" : " Fewer than 300 months are counted as 300.");
+      if (from60) how += " You can claim now, but payment starts when you are 60 (" + my(mStart(reach(bd, 60), 1)) + ").";
+      if (five) how += " For a wife under 30 without a child, it ends after 5 years (" + my(addY(dd, 5)) + ").";
+      if (isChild) how += " Paid until " + fmt(end18(bd)) + ".";
+      if (who === "parent") how += " Only if there is no spouse, child or other person ahead of you.";
+      if (isChild) how += " If their wife, or their husband aged 55 or older, receives it with a child, it is not paid to you.";
+      put("pen", "Survivors' Employees' Pension (遺族厚生年金)", "Depends on their pay", how);
+    }
+    if (eChild) put("pen", "Survivors' Employees' Pension (遺族厚生年金)", "For the child, until " + fmt(end18(kb)), "Date for the youngest child. The child's own claim is needed.");
+    if (e && who === "wife" && kn === 0 && dd >= reach(bd, 40) && dd < reach(bd, 65)) put("pen", "Extra for a widow aged 40 to 64", "635,500 yen a year, until you are 65", ex === "y25e" ? "If they had 20 years or more in a company pension, in the 25-year case. Fiscal 2026 rate." : "中高齢寡婦加算. Fiscal 2026 rate.");
+    if (!b && !agr) {
+      put("pen", "Lump-sum death benefit (死亡一時金)", "120,000 to 320,000 yen, by " + fmt(addY(dd, 2)), "Ask if they paid National Pension themselves for 36 months or more and never received an old-age or disability basic pension.");
+      if (who === "wife" && dd < reach(bd, 65)) put("pen", "Widow's pension (寡婦年金)", "Between age 60 and 65", "Ask if you were married 10 years or more and he had 10 years or more of National Pension paid by himself or exempt. You choose this or the lump sum, not both.");
+    }
+
+    // payment rule
+    if (agr || (!bRoute && !eRoute)) put("pay", "Payment rule", "Ask a pension office", "Months in an agreement country may count.");
+    else if (!bNeed && !eNeed) put("pay", "Payment rule", "Not needed in this case", "The 25-year or disability pension route has no such check.");
+    else {
+      if (one) put("pay", "12-month window", my(mStart(dd, -13)) + " to " + my(mStart(dd, -2)), "No unpaid month in this window = rule met." + (un === "no" ? " You answered: no unpaid month." : ""));
+      else put("pay", "12-month window", "Not available", "It is only for a death before age 65, up to March 31, 2036.");
+      put("pay", "Two-thirds rule", un === "tt" ? "Met, by your answer" : un === "less" ? "Not met, by your answer" : "The other way to pass", "Two-thirds of all their months up to " + my(mStart(dd, -2)) + " paid or exempt.");
+      put("pay", "Checked as of", fmt(new Date(dd.getFullYear(), dd.getMonth(), dd.getDate() - 1)), "The day before the death. Paying old months later does not repair it.");
+    }
+
+    // dates
+    if (any) put("dates", "Counts from", start, "The month after the death, even if you claim later.");
+    if (any || agr) put("dates", "Claim limit", "5 years: " + fmt(addY(dd, 5)), "The right to a pension can expire 5 years after it arises. Claim early.");
+    var city = !eRoute && st !== "c3" && !agr;
+    put("dates", "Hand in at", city ? "Your city or ward office (市区町村役場)" : "A pension office (年金事務所)", city ? "For the Basic Pension only. A pension office can check the record too." : "Or a pension consultation center (街角の年金相談センター). Book a visit first.");
+
+    // papers
+    var six = "Issued after the death and within 6 months before you hand it in.";
+    put("todo", "1", "Claim form (年金請求書)", (eRoute || agr) ? "Form 105 (様式第105号)." : "Form 108 (様式第108号).");
+    put("todo", "2", "Proof of your relationship", "Family register (戸籍謄本) if there is a Japanese one. If not, ask which foreign papers they accept. " + six);
+    put("todo", "3", "Household residence record (住民票) and theirs (除票)", six);
+    put("todo", "4", "Your income papers", "Tax certificate (課税証明書) or withholding slip. My Number can replace this.");
+    put("todo", "5", "Copy of the death certificate (死亡診断書)", "The one handed to the city. Or a certificate of the death notice.");
+    put("todo", "6", "Bank book in your own name", "Your account, not theirs.");
+    if (kn > 0) put("todo", "7", "Children's papers", "Student ID or school certificate for a child in high school. Nothing for income before the end of junior high.");
+    if (sup === "apart") put("todo", "+", "Statement that you shared a living", "Because you lived apart. Bring proof of money sent or the health insurance.");
+
+    if (st === "epi" && d65 && !y25) warn.push("- They were 65 or older. The Basic Pension then usually needs 25 years of pension months. Ask the office.");
+    if (newlaw) warn.push("- New rules apply to deaths from April 2028. This page shows the older rules.");
+    else if (who === "husband" && !b && !e) warn.push("- The rules for husbands under 60 change in April 2028. This death is before that.");
+    if (spouse && any) warn.push("- Marrying again ends these pensions. So does living with a new partner as if married. Report it: 10 days (Employees'), 14 days (Basic).");
+    if (kn > 0) warn.push("- A stepchild who was not adopted by the person who died does not count.");
+    if (who === "childp" && bRoute && dd >= new Date(2026, 3, 1)) warn.push("- Ask before your parent takes the lump-sum death benefit. For a death from April 2026 to March 2028, taking it keeps your Basic Pension stopped, even after the 2028 change.");
+    if (agr) warn.push("- Not for the UK, South Korea, China and Italy. Their agreements do not add periods.");
+    if (who === "wife" && b && e) warn.push("- When the Basic Pension ends and you are 40 or older, ask about the extra for widows.");
+    warn.push("- Their own unpaid pension (未支給年金) is a separate claim, if they already received one.");
+    warn.push("- Death by a traffic accident or another person's act needs extra papers. Call first.");
+    warn.push("- This is about money only. Your residence status has its own notice and deadline.");
+    $("warn").textContent = warn.join("\n"); lines.push(warn.join("\n"));
+    lines.unshift(vt + " " + vs);
+    $("result").hidden = false;
+    return true;
+  }
+  $("copy").addEventListener("click", function () {
+    var b = this, txt = "My survivor's pension check\n" + lines.join("\n"), label = b.textContent;
+    var ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = label; }, 1500); };
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t);
+      t.select(); try { document.execCommand("copy"); ok(); } catch (err) {} document.body.removeChild(t);
+    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  });
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("dd").value = "2026-10-20"; $("db").value = "1984-02-11"; $("st").value = "epi"; $("un").value = "no";
+    $("who").value = "wife"; $("bd").value = "1988-04-10"; $("kn").value = "1"; $("kb").value = "2018-08-02";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
